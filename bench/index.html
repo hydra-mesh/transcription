@@ -101,6 +101,7 @@
     browser. Start downloads model weights from Hugging Face. Keep this tab
     visible.
   </p>
+  <p id="parallel"></p>
   <section>
     <div class="grid">
       <label
@@ -134,12 +135,17 @@
         >WASM threads<select id="threads">
           <option>1</option>
           <option>2</option>
+          <option>3</option>
           <option>4</option>
+          <option>6</option>
+          <option>8</option>
         </select></label
       >
       <label
         >Input<select id="mode">
           <option value="short">Feasibility · 2 clips</option>
+          <option value="joined">Joined · 20.52 + 25.08 s</option>
+          <option value="split">Same audio · 6 clips</option>
           <option value="all">Holdout · 8 clips</option>
           <option value="stream">Paced replay · 4 cycles</option>
         </select></label

@@ -92,3 +92,9 @@ python3 research/replay.py wrapper large-v3-turbo --threads 4 --synthetic /path/
 ```
 
 The wrapper uses runtime defaults even when the harness enables isolation. The harness is a reproduction aid, not part of the production API. Use a fresh build directory separate from the public deployment. Never publish .replay.
+
+## Follow-up • laptop CPU comparison
+
+The original root page still runs single-threaded on GitHub Pages. [Parallel mode](https://hydra-mesh.github.io/transcription/parallel/) registers a service worker restricted to that subdirectory. It adds COOP and COEP to same-scope documents and workers, including the ONNX pthread workers. It stores no requests. The page reloads once. Check for **Isolated** before measuring. Export before leaving and use **Remove test service worker** to unregister it. Browsers without isolation retain a single-thread path.
+
+On the i7-1360P, keep power mode, cooling, browser and background activity constant. Start with direct Turbo Q8, forced WASM and four threads. Compare 1, 3, 4, 6 and 8 requested threads serially. Repeat the best settings with full Q8. Use **Joined** for the same three Dutch and three English clips combined into one 20.52 s and one 25.08 s input (manifest indices 0/1/2 and 4/5/7). Compare **Same audio** for six separate calls with identical PCM. Window length can change both throughput and errors. The isolated-clip WER and joined WER use different alignment boundaries. Separate startup from inference and repeat in reverse order to check thermal effects. Use the existing paced replay for a separate short-window check. A long-window RTF below one alone does not qualify live latency. The benchmark cannot pin physical cores or measure CPU steal from JavaScript.

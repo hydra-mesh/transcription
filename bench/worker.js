@@ -93,7 +93,7 @@ async function load({ engine, model, device, threads, dtype }) {
   env.allowLocalModels = false
   env.remoteHost = root
   env.backends.onnx.wasm.numThreads = threads
-  env.backends.onnx.wasm.wasmPaths = new URL('./', location.href).href
+  env.backends.onnx.wasm.wasmPaths = new URL('./', import.meta.url).href
   const id = 'onnx-community/whisper-' + model + (turbo ? '' : '-ONNX')
   async function cachedGraphs() {
     try {

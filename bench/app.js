@@ -1,3 +1,4 @@
+import { order, joinClips } from './windows.js'
 import { score } from './score.js'
 const el = (id) => document.getElementById(id)
 const status = (t) => (el('status').textContent = t)
@@ -7,6 +8,51 @@ const settings = () =>
   Object.fromEntries(
     [...document.querySelectorAll('select')].map((s) => [s.id, s.value]),
   )
+const parallel = location.pathname.includes('/parallel/')
+async function isolation() {
+  const box = el('parallel')
+  if (!parallel) {
+    box.innerHTML =
+      '<a href="parallel/">Try multiple WASM threads</a> · Uses a service worker only on the parallel test page. Export results before switching.'
+    return
+  }
+  box.innerHTML =
+    '<a href="./">Standard mode</a> · <button id="remove">Remove test service worker</button>'
+  el('remove').onclick = async () => {
+    const scope = new URL('parallel/', document.baseURI).href
+    for (const reg of (await navigator.serviceWorker?.getRegistrations()) || [])
+      if (reg.scope === scope) await reg.unregister()
+    location.replace(document.baseURI)
+  }
+  if (
+    !crossOriginIsolated &&
+    !navigator.serviceWorker?.controller &&
+    !location.search.includes('attempted')
+  ) {
+    el('start').disabled = true
+    try {
+      await navigator.serviceWorker.register('./parallel/isolate.js', {
+        scope: './parallel/',
+      })
+      await Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise((_, reject) =>
+          setTimeout(() => reject(Error('Activation timeout')), 10000),
+        ),
+      ])
+      location.replace(location.pathname + '?attempted')
+      return
+    } catch (e) {
+      status('Isolation unavailable · ' + e)
+      el('start').disabled = false
+    }
+  }
+  if (crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined') {
+    el('threads').value = '4'
+    el('mode').value = 'joined'
+  } else box.append(' Isolation unavailable. Single thread only.')
+}
+await isolation()
 function refresh() {
   const { engine, model, dtype } = settings()
   const cpp = engine === 'cpp',
@@ -20,7 +66,8 @@ function refresh() {
   el('dtype').options[2].disabled = !cpp
   el('dtype').disabled = cpp
   el('model').disabled = el('device').disabled = wrapper
-  el('threads').disabled = wrapper || !crossOriginIsolated
+  el('threads').disabled =
+    wrapper || !crossOriginIsolated || typeof SharedArrayBuffer === 'undefined'
   const full = !wrapper && model === 'large-v3'
   const size = cpp
     ? full
@@ -81,9 +128,7 @@ async function benchmark() {
     const manifest = await (
       await fetch('test.json', { cache: 'no-store', signal })
     ).json()
-    const clips = [0, 4, 1, 5, 2, 6, 3, 7]
-      .slice(0, opts.mode === 'short' ? 2 : 8)
-      .map((i) => manifest[i])
+    let clips = order(opts.mode).map((i) => manifest[i])
     const ctx = new OfflineAudioContext(1, 1, 16000)
     for (const f of clips) {
       const bytes = await (
@@ -98,6 +143,7 @@ async function benchmark() {
         throw Error('Fixture integrity failure')
       f.pcm = (await ctx.decodeAudioData(bytes)).getChannelData(0)
     }
+    if (opts.mode === 'joined') clips = joinClips(clips)
     signal.throwIfAborted()
     if (opts.device === 'auto' && opts.engine !== 'wrapper') {
       const adapter = await navigator.gpu?.requestAdapter()
@@ -105,7 +151,9 @@ async function benchmark() {
         adapter && !adapter.info?.isFallbackAdapter ? 'webgpu' : 'wasm'
     }
     status('Loading model and runtime…')
-    worker = new Worker('./worker.js', { type: 'module' })
+    worker = new Worker(parallel ? './parallel/worker.js' : './worker.js', {
+      type: 'module',
+    })
     const load = await ask(opts)
     Object.assign(report, load.value, { loadMs: load.ms })
     report.configuredThreads = opts.engine === 'wrapper' ? null : opts.threads
@@ -163,7 +211,13 @@ async function benchmark() {
         ' / ' +
         opts.device +
         ' / ' +
-        opts.dtype,
+        opts.dtype +
+        ' / ' +
+        (opts.engine === 'wrapper' ? 'auto' : opts.threads + 'T') +
+        ' / ' +
+        opts.mode +
+        ' / ' +
+        opts.load,
       (load.ms / 1000).toFixed(1) + ' s',
     ]
     for (const lang of ['nl', 'en']) {
