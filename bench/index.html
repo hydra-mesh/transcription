@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisper benchmark · Hydra Mesh</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f2;color:#132f33;font:16px/1.5 system-ui;margin:6vh auto;padding:0 5%;max-width:1100px}header{font:bold 13px monospace;letter-spacing:2px;color:#007562}h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.05em;line-height:1.1;margin:.5em 0}section{background:white;border:1px solid #d4dfdc;border-radius:16px;padding:24px;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}select,button{padding:11px;border:1px solid #aebeba;border-radius:7px;background:white;color:inherit;font:inherit}select{width:100%;margin-top:5px}button{cursor:pointer;font-weight:600;margin:6px 6px 6px 0}button:disabled{opacity:.5;cursor:default}#start{background:#006b5b;color:white}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:9px;border-bottom:1px solid #dde5e2}a{color:#006b5b}small,label{font-size:14px}output{display:block;color:#006b5b;margin-top:12px}
+</style>
+<header>HYDRA MESH / PHASE 01</header>
+<h1>Whisper benchmark</h1>
+<p>Compare Dutch and English transcription on this device. Audio stays in the browser. Start downloads model weights from Hugging Face. Keep this tab visible.</p>
+<section>
+<div class="grid">
+<label>Runtime<select id="engine"><option value="direct">Transformers.js · ORT</option><option value="wrapper">browser-whisper</option><option value="cpp">whisper.cpp</option></select></label>
+<label>Checkpoint<select id="model"><option>large-v3-turbo</option><option>large-v3</option></select></label>
+<label>Backend<select id="device"><option value="wasm">CPU / WASM</option><option value="webgpu">WebGPU</option><option value="auto">Auto</option></select></label>
+<label>Precision<select id="dtype"><option>q8</option><option>q4</option><option>q5_0</option></select></label>
+<label>WASM threads<select id="threads"><option>1</option><option>2</option><option>4</option></select></label>
+<label>Input<select id="mode"><option value="short">Feasibility · 2 clips</option><option value="all">Holdout · 8 clips</option><option value="stream">Paced replay · 4 cycles</option></select></label>
+<label>Concurrent load<select id="load"><option>Idle</option><option>External LLM running</option></select></label>
+</div>
+<p id="info"></p>
+<small>Allow several GB of RAM. Run one configuration at a time. Repeat to measure cached startup. Start an external LLM separately before selecting that label.</small><br>
+<button id="start">Start benchmark</button><button id="cancel" disabled>Cancel & release</button><button id="save" disabled>Export JSON</button>
+<output id="status" aria-live="polite">Ready</output>
+</section>
+<section style="overflow:auto"><h2>Session results</h2>
+<table><thead><tr><th>Profile</th><th>Load</th><th>NL WER</th><th>EN WER</th><th>RTF</th><th>p95 lag</th></tr></thead><tbody id="rows"></tbody></table>
+<pre id="details"></pre></section>
+<small>Google <a href="https://huggingface.co/datasets/google/fleurs">FLEURS</a> test subset · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="notices.txt">Third-party notices</a> · <a href="https://github.com/hydra-mesh/transcription">Method &amp; source</a></small>
+<script type="module" src="app.js"></script></html>

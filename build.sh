@@ -1,0 +1,10 @@
+set -eu
+mkdir -p site
+cp bench/* site/
+cp node_modules/@huggingface/transformers/dist/transformers.min.js site/
+cp node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.{asyncify.,jspi.,}{mjs,wasm} site/
+mkdir -p site/cpp
+cp -r node_modules/@fugood/node-whisper-wasm/. site/cpp/
+cp node_modules/browser-whisper/dist/index.js site/wrapper.js
+python3 fixtures.py
+cat bench/*-license.txt node_modules/browser-whisper/{LICENSE,THIRD_PARTY_NOTICES.md} node_modules/@huggingface/transformers/LICENSE >site/notices.txt

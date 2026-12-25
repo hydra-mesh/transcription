@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@fugood/node-whisper-wasm": "1.2.0-rc.3",
+    "@huggingface/transformers": "4.3.1",
+    "browser-whisper": "2.0.0"
+  },
+  "private": true,
+  "scripts": {
+    "build": "bash build.sh",
+    "test": "node test.mjs && node --check bench/worker.js && node --check bench/app.js"
+  },
+  "type": "module"
+}
