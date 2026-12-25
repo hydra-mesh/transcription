@@ -1,2 +1,5 @@
 node_modules/
 site/
+.replay/
+*-test.tsv
+*-test.tar.gz

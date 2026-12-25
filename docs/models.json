@@ -1,0 +1,66 @@
+{
+  "ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-q5_0.bin": [
+    1081140203,
+    "d75795ecff3f83b5faa89d1900604ad8c780abd5739fae406de19f23ecd98ad1"
+  ],
+  "ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin": [
+    574041195,
+    "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/config.json": [
+    1288,
+    "a306bdf86d5f79595082755649214d8ba2b4e2cb2a7c124c6325c3acb7abf303"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/generation_config.json": [
+    3896,
+    "33ff6901e35fd6ff9d7ac219a7c88118d383dac59f4a48c1bca46b86a11e20c9"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/onnx/decoder_model_merged_quantized.onnx": [
+    1177130831,
+    "f0d0fd460448a18ef7835d2ba53fe40aeca244d18715e46fae68f149fb22e2d6"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/onnx/encoder_model_quantized.onnx": [
+    644795348,
+    "f438cff17ce55089f5046c7392421ec646cdf3081098a6510558578321a15c3f"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/preprocessor_config.json": [
+    340,
+    "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/tokenizer.json": [
+    3930645,
+    "5c1bf30c9e716e1477bedef846b01be0013daecb89e9e3ef7ab89b23c178df1b"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/tokenizer_config.json": [
+    282873,
+    "3c75940dfce3a294fca7041a5faff011677f1b68fa85e47511bb8cf6dccaded6"
+  ],
+  "onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/config.json": [
+    1332,
+    "35cd83669f75bc2867f3b3a4461850392d5e308cd6ea951c3700539883c28df1"
+  ],
+  "onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/generation_config.json": [
+    3897,
+    "16f95291d2f47c944d3c2b19390bba7965666555c1ea2a0bdc850d1fab45612f"
+  ],
+  "onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/onnx/decoder_model_merged_quantized.onnx": [
+    439936716,
+    "61481bd3be3a445d5a4b9070e8f8b2c6cc4fbbbbdc9f0e7ed048a132b8b84e0d"
+  ],
+  "onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/onnx/encoder_model_quantized.onnx": [
+    644822195,
+    "d2f853dc3254fdc0079f55dd4433ea716ac98ec5574d3b475f288f2a77cebba9"
+  ],
+  "onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/preprocessor_config.json": [
+    340,
+    "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711"
+  ],
+  "onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/tokenizer.json": [
+    2480617,
+    "6d8cbd7cd0d8d5815e478dac67b85a26bbe77c1f5e0c6d76d1ce2abc0e5f21ca"
+  ],
+  "onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/tokenizer_config.json": [
+    282843,
+    "844b642c73a91359722f47b35705f7174686df33d252695d8572cf9ac03a6389"
+  ]
+}
