@@ -17,3 +17,55 @@ export function laptopProfiles(load) {
     load,
   }))
 }
+
+export function precisionProfiles(threads) {
+  const full = 'large-v3'
+  const turbo = 'large-v3-turbo'
+  return [
+    [full, 'webgpu', 'q4'],
+    [full, 'wasm', 'q4'],
+    [turbo, 'wasm', 'q4'],
+    [turbo, 'webgpu', 'fp16'],
+    [turbo, 'webgpu', 'q4f16'],
+    [turbo, 'webgpu', 'q4'],
+    [turbo, 'wasm', 'q8'],
+  ].map(([model, device, dtype]) => ({
+    engine: 'direct',
+    model,
+    device,
+    threads,
+    dtype,
+    mode: 'joined',
+    load: 'Idle',
+    series: 2,
+  }))
+}
+
+// Choose independently for CPU and GPU. A quick screen never qualifies a device.
+export function replayCandidate(rows, device) {
+  const eligible = rows.filter(
+    (r) =>
+      r.status === 'completed' &&
+      r.device === device &&
+      r.mode === 'joined' &&
+      r.clips.length === 2 &&
+      r.clips.every(
+        (c) => c.ms < 1000 * c.seconds && c.words > 0 && c.wordErrors < c.words,
+      ),
+  )
+  const errors = (r) => r.clips.reduce((n, c) => n + c.wordErrors, 0)
+  return eligible.sort((a, b) => errors(a) - errors(b) || a.rtf - b.rtf)[0]
+}
+export function replayProfile(row) {
+  const { engine, model, device, threads, dtype } = row
+  return {
+    engine,
+    model,
+    device,
+    threads,
+    dtype,
+    series: 2,
+    mode: 'joined-paced',
+    load: 'SmolLM2-135M Q8 CPU 1T',
+  }
+}

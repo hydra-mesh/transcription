@@ -12,3 +12,4 @@ mkdir -p site/parallel
 sed '/<html lang="en">/a\  <base href="../" />' bench/index.html > site/parallel/index.html
 mv site/isolate.js site/parallel/isolate.js
 cp -r site/worker.js site/ort-* site/cpp site/wrapper.js site/transformers.min.js site/parallel/
+cp research/load.js site/parallel/load.js

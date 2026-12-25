@@ -1,7 +1,8 @@
-// Local experimental replay only. Use a single WASM thread for the competing model.
+// Experimental replay. Use a single WASM thread for the competing model.
 import { pipeline, env } from './transformers.min.js'
 env.allowLocalModels = false
-env.remoteHost = location.origin + '/hf/'
+if (!new URL(location.href).searchParams.has('hub'))
+  env.remoteHost = location.origin + '/hf/'
 env.backends.onnx.wasm.numThreads = 1
 env.backends.onnx.wasm.wasmPaths = new URL('./', location.href).href
 try {

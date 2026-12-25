@@ -1,4 +1,10 @@
-import { laptopProfiles } from './suite.js'
+import {
+  laptopProfiles,
+  precisionProfiles,
+  replayCandidate,
+  replayProfile,
+} from './suite.js?v=2'
+import { compete } from './competition.js'
 import { order, joinClips } from './windows.js'
 import { score } from './score.js'
 const el = (id) => document.getElementById(id)
@@ -46,7 +52,9 @@ async function isolation() {
           setTimeout(() => reject(Error('Activation timeout')), 10000),
         ),
       ])
-      location.replace(location.pathname + '?attempted')
+      const redirect = new URL(location.href)
+      redirect.searchParams.set('attempted', '1')
+      location.replace(redirect)
       return
     } catch (e) {
       status('Isolation unavailable · ' + e)
@@ -61,6 +69,20 @@ async function isolation() {
   } else box.append(' Isolation unavailable. Single thread only.')
 }
 await isolation()
+const isolated = crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined'
+const cpuThreads = isolated
+  ? Math.min(4, navigator.hardwareConcurrency || 4)
+  : 1
+if (parallel) {
+  el('planBox').hidden = false
+  el('plan').querySelector('[value=suite]').disabled = !isolated
+  if (new URL(location.href).searchParams.get('series') === '2')
+    el('plan').value = 'precision'
+}
+function profilesFor(opts) {
+  if (el('plan').value === 'precision') return precisionProfiles(cpuThreads)
+  return el('plan').value === 'suite' ? laptopProfiles(opts.load) : [opts]
+}
 function profileLabel(o) {
   return [
     o.model,
@@ -74,13 +96,24 @@ function profileLabel(o) {
   ].join(' · ')
 }
 function refresh() {
-  const suite = el('plan').value === 'suite'
+  const suite = el('plan').value !== 'single'
+  const second = el('plan').value === 'precision'
   el('custom').hidden = suite
   el('suite').hidden = !suite
-  el('start').textContent = suite ? 'Start 5 tests' : 'Start benchmark'
+  el('second').hidden = !second
+  el('loadBox').hidden = second
+  el('manualHint').hidden = second
+  el('size').textContent = second
+    ? 'About 5.39 GB of distinct weights including the LLM.'
+    : 'About 3.67 GB of distinct weights.'
+  el('start').textContent = second
+    ? 'Start series 2'
+    : suite
+      ? 'Start 5 tests'
+      : 'Start benchmark'
   if (suite) {
     el('queue').replaceChildren(
-      ...laptopProfiles(el('load').value).map((o) => {
+      ...profilesFor(settings()).map((o) => {
         const li = document.createElement('li')
         li.textContent = profileLabel(o)
         return li
@@ -112,7 +145,12 @@ function refresh() {
         : 1085
       : null
   el('info').textContent = suite
-    ? 'Isolated · WebGPU checked on test 5'
+    ? second
+      ? (isolated ? 'Isolated' : 'Single thread') +
+        ' · ' +
+        cpuThreads +
+        ' WASM thread(s) · WebGPU and shader-f16 checked before loading'
+      : 'Isolated · WebGPU checked on test 5'
     : (size ? '≈ ' + size + ' MB weights' : 'Q4 size unverified') +
       ' · ' +
       (crossOriginIsolated ? 'Isolated' : 'No isolation · single thread') +
@@ -161,6 +199,7 @@ async function runProfile(opts, clips, signal, step) {
     runtime: versions[opts.engine],
     browser: navigator.userAgent,
     isolated: crossOriginIsolated,
+    logicalProcessors: navigator.hardwareConcurrency,
     clips: [],
   }
 
@@ -191,6 +230,7 @@ async function runProfile(opts, clips, signal, step) {
           update('Loading ' + data.progress)
           return
         }
+        if (data.gpuFeatures) report.gpuFeatures = data.gpuFeatures
         finish(data.error ? Error(data.error) : null, data)
       }
       resetTimer()
@@ -209,60 +249,77 @@ async function runProfile(opts, clips, signal, step) {
         adapter && !adapter.info?.isFallbackAdapter ? 'webgpu' : 'wasm'
     }
     update('Loading model and runtime…')
-    worker = new Worker(parallel ? './parallel/worker.js' : './worker.js', {
-      type: 'module',
-    })
+    worker = new Worker(
+      parallel ? './parallel/worker.js?v=6' : './worker.js?v=6',
+      {
+        type: 'module',
+      },
+    )
     const load = await ask(opts)
     Object.assign(report, load.value, { loadMs: load.ms })
     report.configuredThreads = opts.engine === 'wrapper' ? null : opts.threads
-    const paced = opts.mode === 'stream'
-    const start = performance.now()
-    let audio = 0,
-      elapsed = 0
-    const count = clips.length * (paced ? 4 : 1)
-    for (let i = 0; i < count; i++) {
-      const { id, language, reference, pcm } = clips[i % clips.length]
-      const seconds = pcm.length / 16000
-      audio += seconds
-      const cache =
-        report.graphsBefore != null
-          ? ' · cached graphs before/after load ' +
-            report.graphsBefore +
-            '/2 → ' +
-            report.graphsAfter +
-            '/2'
-          : report.cacheHit == null
-            ? ' · cache unknown'
-            : report.cacheHit
-              ? ' · cache hit'
-              : ' · cache miss'
-      update(
-        'Clip ' + (i + 1) + ' / ' + count + ' · ' + report.provider + cache,
-      )
-      if (paced)
-        while (performance.now() - start < audio * 1000) {
-          signal.throwIfAborted()
-          await wait(30)
-        }
-      signal.throwIfAborted()
-      stage = language
-      const { value, ms } = await ask({ pcm, language })
-      elapsed += ms
-      const endMs = performance.now() - start
-      const lagMs = paced ? endMs - audio * 1000 : null
-      report.clips.push({
-        id,
-        language,
-        seconds,
-        ms,
-        lagMs,
-        endMs,
-        ...score(reference, value),
-      })
-      report.rtf = elapsed / (audio * 1000)
-      el('details').textContent = JSON.stringify(report, null, 2)
-      if (lagMs > 60000) throw Error('Stopped at 60 s backlog limit')
+    const underLoad = opts.mode === 'joined-paced'
+    const paced = opts.mode === 'stream' || underLoad
+    async function measure() {
+      stage = 'replay'
+      const start = performance.now()
+      let audio = 0,
+        elapsed = 0
+      const count = clips.length * (paced ? 4 : 1)
+      for (let i = 0; i < count; i++) {
+        signal.throwIfAborted()
+        const { id, language, reference, pcm } = clips[i % clips.length]
+        const seconds = pcm.length / 16000
+        audio += seconds
+        const cache =
+          report.graphsBefore != null
+            ? ' · cached graphs before/after load ' +
+              report.graphsBefore +
+              '/2 → ' +
+              report.graphsAfter +
+              '/2'
+            : report.cacheHit == null
+              ? ' · cache unknown'
+              : report.cacheHit
+                ? ' · cache hit'
+                : ' · cache miss'
+        update(
+          'Clip ' + (i + 1) + ' / ' + count + ' · ' + report.provider + cache,
+        )
+        if (paced)
+          while (performance.now() - start < audio * 1000) {
+            signal.throwIfAborted()
+            await wait(30)
+          }
+        signal.throwIfAborted()
+        stage = language
+        const { value, ms } = await ask({ pcm, language })
+        elapsed += ms
+
+        const endMs = performance.now() - start
+        const lagMs = paced ? endMs - audio * 1000 : null
+        report.clips.push({
+          id,
+          language,
+          seconds,
+          ms,
+          lagMs,
+          llmCycles: report.llmCycles,
+          endMs,
+          ...score(reference, value),
+        })
+        report.rtf = elapsed / (audio * 1000)
+        el('details').textContent = JSON.stringify(report, null, 2)
+        if (paced) report.maxLagMs = Math.max(report.maxLagMs || 0, lagMs)
+        if (lagMs > 60000) throw Error('Stopped at 60 s backlog limit')
+      }
     }
+    if (underLoad) {
+      stage = 'LLM'
+      update('Warming up SmolLM2 on CPU…')
+      await compete('./parallel/load.js?hub', signal, report, measure)
+    } else await measure()
+    const count = report.clips.length
     const cells = [
       opts.engine +
         ' / ' +
@@ -301,17 +358,29 @@ async function runProfile(opts, clips, signal, step) {
 
     report.status = 'completed'
   } catch (e) {
-    report.status = signal.aborted ? 'cancelled' : 'failed'
+    const unsupported =
+      /No non-fallback WebGPU adapter|Missing shader-f16/.test(e.message)
+    report.status = signal.aborted
+      ? 'cancelled'
+      : unsupported
+        ? 'unsupported'
+        : 'failed'
     report.stage = stage
     report.reason = signal.aborted
       ? 'cancelled'
-      : /No non-fallback WebGPU adapter/.test(e.message)
-        ? 'WebGPU unavailable'
-        : /10 minutes/.test(e.message)
-          ? 'worker timeout'
-          : stage === 'load'
-            ? 'model or runtime load failed'
-            : 'inference failed'
+      : /Missing shader-f16/.test(e.message)
+        ? 'Missing shader-f16'
+        : /Concurrent LLM/.test(e.message)
+          ? 'LLM load or generation failed'
+          : /60 s backlog/.test(e.message)
+            ? 'Backlog exceeded 60 seconds'
+            : /No non-fallback WebGPU adapter/.test(e.message)
+              ? 'WebGPU unavailable'
+              : /10 minutes/.test(e.message)
+                ? 'worker timeout'
+                : stage === 'load'
+                  ? 'model or runtime load failed'
+                  : 'inference failed'
     const row = el('rows').insertRow()
     row.insertCell().textContent = profileLabel(opts)
     const error = row.insertCell()
@@ -328,8 +397,9 @@ async function runProfile(opts, clips, signal, step) {
 async function benchmark() {
   const opts = settings()
   opts.threads = Number(opts.threads)
-  const suite = el('plan').value === 'suite'
-  const profiles = suite ? laptopProfiles(opts.load) : [opts]
+  const suite = el('plan').value !== 'single'
+  const second = el('plan').value === 'precision'
+  const profiles = profilesFor(opts)
   const signal = (abort = new AbortController()).signal
   const controls = [
     ...document.querySelectorAll('select,#start,#save,#remove'),
@@ -337,26 +407,53 @@ async function benchmark() {
   for (const control of controls) control.disabled = true
   el('cancel').disabled = false
   const batch = []
+  const screenCount = profiles.length
   try {
     if (suite) refresh()
     status('Preparing public test clips…')
     const clips = await prepare(profiles[0].mode, signal)
     for (const [i, profile] of profiles.entries()) {
       signal.throwIfAborted()
-      const item = suite ? el('queue').children[i] : null
-      const name = profileLabel(profile)
+      const item = suite
+        ? el('queue').querySelectorAll('li:not(.skipped)')[i]
+        : null
+      const name =
+        profileLabel(profile) +
+        (profile.mode === 'joined-paced' ? ' · paced + LLM' : '')
       if (item) item.textContent = name + ' · running'
+      const controller = new AbortController()
+      const cancel = () => controller.abort()
+      signal.addEventListener('abort', cancel, { once: true })
       const report = await runProfile(
         profile,
         clips,
-        signal,
-        suite ? i + 1 + '/5 · ' + name + ' · ' : '',
+        controller.signal,
+        suite ? i + 1 + '/' + profiles.length + ' · ' + name + ' · ' : '',
       )
+      signal.removeEventListener('abort', cancel)
+      controller.abort()
       batch.push(report)
       if (item)
         item.textContent =
           name + ' · ' + (report.reason || 'RTF ' + report.rtf.toFixed(3))
       signal.throwIfAborted()
+      if (second && i === screenCount - 1) {
+        for (const device of ['wasm', 'webgpu']) {
+          const candidate = replayCandidate(batch, device)
+          const li = document.createElement('li')
+          if (candidate) {
+            const next = replayProfile(candidate)
+            profiles.push(next)
+            li.textContent = profileLabel(next) + ' · paced + LLM'
+          } else {
+            li.className = 'skipped'
+            li.textContent =
+              device +
+              ' · replay skipped (no usable result faster than realtime in both languages)'
+          }
+          el('queue').append(li)
+        }
+      }
       if (i + 1 < profiles.length) await wait(1000)
     }
     const completed = batch.filter((r) => r.status === 'completed').length

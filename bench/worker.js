@@ -1,4 +1,4 @@
-let infer
+let infer, gpuFeatures
 async function load({ engine, model, device, threads, dtype }) {
   const turbo = model.endsWith('turbo')
   const revision =
@@ -18,6 +18,13 @@ async function load({ engine, model, device, threads, dtype }) {
       /swiftshader|llvmpipe/i.test(adapter.info?.description)
     )
       throw Error('No non-fallback WebGPU adapter')
+    gpuFeatures = {
+      shaderF16: adapter.features.has('shader-f16'),
+      maxBufferBytes: adapter.limits.maxBufferSize,
+      maxStorageBindingBytes: adapter.limits.maxStorageBufferBindingSize,
+    }
+    if ((dtype === 'fp16' || dtype === 'q4f16') && !gpuFeatures.shaderF16)
+      throw Error('Missing shader-f16')
     const submit = GPUQueue.prototype.submit
     GPUQueue.prototype.submit = function (...args) {
       submissions++
@@ -143,6 +150,7 @@ async function load({ engine, model, device, threads, dtype }) {
   }
   return {
     revision,
+    gpuFeatures,
     graphsBefore,
     graphsAfter: await cachedGraphs(),
     provider:
@@ -159,6 +167,10 @@ onmessage = async ({ data }) => {
       : await load(data)
     postMessage({ value, ms: performance.now() - start })
   } catch (e) {
-    postMessage({ error: String(e), ms: performance.now() - start })
+    postMessage({
+      gpuFeatures,
+      error: String(e),
+      ms: performance.now() - start,
+    })
   }
 }

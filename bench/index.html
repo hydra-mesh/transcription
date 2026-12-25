@@ -110,16 +110,25 @@
       >Benchmark
       <select id="plan">
         <option value="single">Single configuration</option>
+        <option value="precision">
+          Series 2 · Precision and sustained load
+        </option>
         <option value="suite">Laptop comparison · 5 tests</option>
       </select>
     </label>
     <div id="suite" hidden>
-      <p>Transformers.js · Joined Dutch and English · 45.6 s per test</p>
+      <p>Transformers.js · Joined Dutch and English · 45.6 s per screen</p>
+      <p id="second" hidden>
+        Seven screens, then up to two paced replays with a local SmolLM2-135M
+        model on one CPU thread. Each replay feeds 3 min 02 s of audio. Keep
+        this tab visible and close other heavy applications. Unsupported tests
+        are marked separately.
+      </p>
       <ol id="queue"></ol>
       <small
-        >About 3.67 GB of distinct weights. Cache misses may increase downloads.
-        Runs one model at a time and downloads one JSON file when finished. If
-        blocked, use Export JSON.</small
+        ><span id="size">About 3.67 GB of distinct weights.</span> Cache misses
+        may increase downloads. Runs one Whisper model at a time and downloads
+        one JSON file when finished. If blocked, use Export JSON.</small
       >
     </div>
     <div class="grid" id="custom">
@@ -170,7 +179,7 @@
         </select></label
       >
     </div>
-    <div>
+    <div id="loadBox">
       <label
         >Concurrent load<select id="load">
           <option>Idle</option>
@@ -180,7 +189,7 @@
     </div>
     <p id="info"></p>
     <small
-      >Allow several GB of RAM. Run one configuration at a time. Repeat to
+      id="manualHint">AllowAllow several GB of RAM. Run one configuration at a time. Repeat to
       measure cached startup. Start an external LLM separately before selecting
       that label.</small
     ><br />
@@ -216,5 +225,5 @@
       >Method &amp; source</a
     ></small
   >
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </html>

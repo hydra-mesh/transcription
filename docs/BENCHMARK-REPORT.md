@@ -110,3 +110,25 @@ Open [parallel mode](https://hydra-mesh.github.io/transcription/parallel/) in Ed
 Each test uses a new worker. The previous worker is terminated before the next test. A failed configuration or ten minutes without a worker response ends that configuration. Cancellation stops the entire series. One JSON array downloads after the series finishes, including failed entries. **Export JSON** retries the download or saves partial results after cancellation. Export before starting a new series or leaving the page. Select **Single configuration** to use the original controls.
 
 To check the orchestration with a simulated worker, run `python3 research/test_suite.py https://hydra-mesh.github.io/transcription/parallel/`. This test exercises the real audio preparation, sequential execution, two injected failures, download, cancellation and single mode. It is not a model performance test.
+
+## Series 2 • precision and concurrent inference
+
+Open [Series 2](https://hydra-mesh.github.io/transcription/parallel/?series=2) and click **Start series 2**. Keep the laptop on AC power, minimize other work and keep the tab visible. Use the same power mode and repeat on each target laptop and browser. The browser requests up to four WASM threads, capped by reported logical processors, or one without isolation. WebGPU runs require a non-fallback adapter and actual queue submissions. FP16 and Q4F16 require shader-f16. Unsupported profiles are recorded separately. The browser string, isolation, logical processors and selected GPU limits provide context. They do not identify the physical CPU or guarantee GPU-only execution.
+
+All seven screens use the same Joined input and the pinned Transformers.js runtime. Approximate decimal weight sizes below include encoder and merged decoder, excluding runtime, tokenizer, temporary copies and working memory.
+
+| Order | Checkpoint | Backend | Precision | MB |
+|---|---|---|---|---:|
+| 1 | Full | WebGPU | Q4 | 1,222 |
+| 2 | Full | WASM | Q4 | 1,222 |
+| 3 | Turbo | WASM | Q4 | 759 |
+| 4 | Turbo | WebGPU | FP16 | 1,619 |
+| 5 | Turbo | WebGPU | Q4F16 | 563 |
+| 6 | Turbo | WebGPU | Q4 | 759 |
+| 7 | Turbo | WASM | Q8 | 1,085 |
+
+The [additional weight manifest](precision-assets.json) records the Hub revisions, sizes and upstream LFS SHA-256 metadata. Shared files may be downloaded again when a cache write fails. The suite does not download all model variants on page open. FP32 is a reference format only. FP16 is a floating-point representation. Q8 uses eight-bit quantization. Q4 and Q4F16 both quantize selected weights to four bits and differ in floating-point precision elsewhere. These formats do not establish an accuracy ranking. Compare error counts within each checkpoint and language. Small differences on this short sample need independent confirmation.
+
+For each backend independently, consider only completed screens with both clip RTFs below 1 and fewer edits than reference words on each clip. Select the lowest total word error count, then lowest combined RTF. Skip that backend's replay if none qualifies. Each selected profile receives four paced cycles (182.4 s of audio) with [SmolLM2-135M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac) generating locally in a separate single-thread CPU worker. It generates up to 32 tokens per cycle with a fixed prompt. The timer starts after one warm-up generation. The run fails if the competing worker fails, makes no further progress or reaches its time limit. Clip lag is measured from the end of the input window to its result. The p95 of eight observations is the maximum. Repetition measures performance on known boundaries, not independent accuracy or real meeting latency. This CPU workload cannot reproduce GPU contention from Hydra's production LLM.
+
+One JSON array includes attempted screens and replays. Compare individual languages, throughput, maximum lag and LLM progress. Run the earlier series separately for thread scaling. Selection here applies only to experimental replay and never sets a production default. To test the sequence with simulated workers and time, run `python3 research/test_precision.py https://hydra-mesh.github.io/transcription/parallel/`.

@@ -45,3 +45,36 @@ assert.deepEqual(
   profiles.map((p) => p.device),
   ['wasm', 'wasm', 'wasm', 'wasm', 'webgpu'],
 )
+
+import {
+  precisionProfiles,
+  replayCandidate,
+  replayProfile,
+} from './bench/suite.js'
+const trials = precisionProfiles(4)
+assert.deepEqual(
+  trials.map((t) => t.dtype),
+  ['q4', 'q4', 'q4', 'fp16', 'q4f16', 'q4', 'q8'],
+)
+const measured = (p, ms, errors) => ({
+  ...p,
+  status: 'completed',
+  rtf: ms / 1000,
+  clips: [
+    { seconds: 1, ms, words: 10, wordErrors: errors },
+    { seconds: 1, ms: 200, words: 10, wordErrors: 0 },
+  ],
+})
+const rows = [
+  measured(trials[0], 1100, 0),
+  measured(trials[1], 400, 3),
+  measured(trials[2], 500, 2),
+  measured(trials[6], 300, 2),
+]
+assert.equal(replayCandidate(rows, 'webgpu'), undefined)
+assert.equal(replayCandidate(rows, 'wasm'), rows[3])
+assert.equal(replayProfile(rows[3]).mode, 'joined-paced')
+assert.equal(
+  replayCandidate([{ ...rows[2], status: 'failed' }], 'wasm'),
+  undefined,
+)

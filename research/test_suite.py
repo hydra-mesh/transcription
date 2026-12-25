@@ -45,7 +45,7 @@ with sync_playwright() as pw:
         "failed",
         "completed",
         "completed",
-        "failed",
+        "unsupported",
     ]
     assert [c["seconds"] for c in rows[0]["clips"]] == [20.52, 25.08]
     assert all(r["mode"] == "joined" and r["engine"] == "direct" for r in rows)
