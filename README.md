@@ -10,10 +10,10 @@ Turn timestamped mono PCM into accurate, committed transcript segments locally, 
 
 ## Status
 
-**Research and implementation planned.** No finished API, model qualification or deployment is claimed yet.
+**Phase 1 • [Benchmark report](docs/BENCHMARK-REPORT.md).** Browser experiments only. Hardware qualification is incomplete and the runtime and profiles await the owner’s decision.
 
 - [Implementation assignment and candidate libraries](docs/IMPLEMENTATION-NOTES.md)
-- Planned public benchmark and live transcription demo: https://hydra-mesh.github.io/transcription/
+- Experimental benchmark: https://hydra-mesh.github.io/transcription/
 - Related modules: [audio-fusion](https://github.com/hydra-mesh/audio-fusion), [device-profiler](https://github.com/hydra-mesh/device-profiler), [peer-network](https://github.com/hydra-mesh/peer-network).
 
 Start with [phase 1 of the implementation assignment](docs/IMPLEMENTATION-NOTES.md#execution-order-and-owner-decision). Benchmark the candidates using the [Dutch and English test material](docs/IMPLEMENTATION-NOTES.md#6-reproducible-benchmarks-and-datasets), publish the benchmark page and present the results and recommendation to the owner. Stop and wait for the owner’s explicit choice of runtime and profiles. Phase 2 delivers the selected library, automated tests and verified GitHub installation and API examples.

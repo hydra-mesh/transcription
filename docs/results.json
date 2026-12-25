@@ -1,0 +1,516 @@
+{
+  "cpu": "Intel Xeon Platinum 8370C @ 2.80 GHz",
+  "quotaCores": 4,
+  "limitGiB": 16,
+  "browser": "Debian Linux x86_64 Chromium 156.0.8078.79 headless",
+  "physicalWebGPU": "BLOCKED: requestAdapter returned null",
+  "runs": [
+    {
+      "engine": "Direct",
+      "model": "Full",
+      "threads": 1,
+      "isolated": false,
+      "load": "idle",
+      "peakChromiumRSS": 7212871680,
+      "clips": [
+        {
+          "id": "10042455874761876908",
+          "language": "nl",
+          "seconds": 6.48,
+          "ms": 125841.80000000005,
+          "words": 15,
+          "wordErrors": 2,
+          "chars": 87,
+          "charErrors": 1,
+          "wer": 0.13333333333333333,
+          "cer": 0.011494252873563218,
+          "rtf": 19.420030864197535
+        },
+        {
+          "id": "1003119935936341070",
+          "language": "en",
+          "seconds": 10.56,
+          "ms": 113440.70000000007,
+          "words": 19,
+          "wordErrors": 2,
+          "chars": 81,
+          "charErrors": 3,
+          "wer": 0.10526315789473684,
+          "cer": 0.037037037037037035,
+          "rtf": 10.742490530303035
+        }
+      ],
+      "startup": {
+        "value": {
+          "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+          "provider": "WASM"
+        },
+        "ms": 49547.10000000009
+      },
+      "status": "PARTIAL",
+      "combinedRTF": 14.042400234741791
+    },
+    {
+      "engine": "Direct",
+      "model": "Turbo",
+      "threads": 1,
+      "isolated": false,
+      "load": "idle",
+      "peakChromiumRSS": 4362477568,
+      "clips": [
+        {
+          "id": "10042455874761876908",
+          "language": "nl",
+          "seconds": 6.48,
+          "ms": 86454.70000000001,
+          "words": 15,
+          "wordErrors": 2,
+          "chars": 87,
+          "charErrors": 2,
+          "wer": 0.13333333333333333,
+          "cer": 0.022988505747126436,
+          "rtf": 13.341774691358026
+        },
+        {
+          "id": "1003119935936341070",
+          "language": "en",
+          "seconds": 10.56,
+          "ms": 89460,
+          "words": 19,
+          "wordErrors": 2,
+          "chars": 81,
+          "charErrors": 3,
+          "wer": 0.10526315789473684,
+          "cer": 0.037037037037037035,
+          "rtf": 8.471590909090908
+        }
+      ],
+      "startup": {
+        "value": {
+          "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+          "provider": "WASM"
+        },
+        "ms": 31723.900000000023
+      },
+      "status": "PARTIAL",
+      "combinedRTF": 10.323632629107982
+    },
+    {
+      "engine": "Direct",
+      "model": "Full",
+      "threads": 4,
+      "isolated": true,
+      "load": "idle",
+      "peakChromiumRSS": 7252762624,
+      "clips": [
+        {
+          "id": "10042455874761876908",
+          "language": "nl",
+          "seconds": 6.48,
+          "ms": 97758.55499999993,
+          "words": 15,
+          "wordErrors": 2,
+          "chars": 87,
+          "charErrors": 1,
+          "wer": 0.13333333333333333,
+          "cer": 0.011494252873563218,
+          "rtf": 15.086196759259247
+        },
+        {
+          "id": "1003119935936341070",
+          "language": "en",
+          "seconds": 10.56,
+          "ms": 81821.5,
+          "words": 19,
+          "wordErrors": 2,
+          "chars": 81,
+          "charErrors": 3,
+          "wer": 0.10526315789473684,
+          "cer": 0.037037037037037035,
+          "rtf": 7.748248106060606
+        },
+        {
+          "id": "dialogue",
+          "language": "nl-BE",
+          "seconds": 12,
+          "ms": 101774.3500000001,
+          "names": 1,
+          "switchHit": false,
+          "words": 28,
+          "wordErrors": 5,
+          "chars": 110,
+          "charErrors": 3,
+          "wer": 0.17857142857142858,
+          "cer": 0.02727272727272727,
+          "rtf": 8.481195833333341
+        }
+      ],
+      "startup": {
+        "value": {
+          "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+          "provider": "WASM"
+        },
+        "ms": 39260.81999999995
+      },
+      "status": "PARTIAL",
+      "combinedRTF": 10.538735622065724
+    },
+    {
+      "engine": "Direct",
+      "model": "Turbo",
+      "threads": 4,
+      "isolated": true,
+      "load": "idle",
+      "peakChromiumRSS": 4393426944,
+      "clips": [
+        {
+          "id": "10042455874761876908",
+          "language": "nl",
+          "seconds": 6.48,
+          "ms": 62830.12999999989,
+          "words": 15,
+          "wordErrors": 2,
+          "chars": 87,
+          "charErrors": 2,
+          "wer": 0.13333333333333333,
+          "cer": 0.022988505747126436,
+          "rtf": 9.696007716049365
+        },
+        {
+          "id": "1003119935936341070",
+          "language": "en",
+          "seconds": 10.56,
+          "ms": 58409.804999999935,
+          "words": 19,
+          "wordErrors": 2,
+          "chars": 81,
+          "charErrors": 3,
+          "wer": 0.10526315789473684,
+          "cer": 0.037037037037037035,
+          "rtf": 5.531231534090903
+        },
+        {
+          "id": "dialogue",
+          "language": "nl-BE",
+          "seconds": 12,
+          "ms": 65435.27000000002,
+          "names": 1,
+          "switchHit": true,
+          "words": 28,
+          "wordErrors": 3,
+          "chars": 110,
+          "charErrors": 3,
+          "wer": 0.10714285714285714,
+          "cer": 0.02727272727272727,
+          "rtf": 5.452939166666668
+        }
+      ],
+      "startup": {
+        "value": {
+          "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+          "provider": "WASM"
+        },
+        "ms": 31612.24500000011
+      },
+      "status": "PARTIAL",
+      "combinedRTF": 7.115019659624402
+    },
+    {
+      "engine": "Direct",
+      "model": "Full",
+      "threads": 4,
+      "isolated": true,
+      "load": "SmolLM2",
+      "peakChromiumRSS": 7343333376,
+      "clips": [
+        {
+          "id": "10042455874761876908",
+          "language": "nl",
+          "seconds": 6.48,
+          "ms": 113561.47999999998,
+          "words": 15,
+          "wordErrors": 2,
+          "chars": 87,
+          "charErrors": 1,
+          "wer": 0.13333333333333333,
+          "cer": 0.011494252873563218,
+          "rtf": 17.524919753086415
+        },
+        {
+          "id": "1003119935936341070",
+          "language": "en",
+          "seconds": 10.56,
+          "ms": 112099.86499999976,
+          "words": 19,
+          "wordErrors": 2,
+          "chars": 81,
+          "charErrors": 3,
+          "wer": 0.10526315789473684,
+          "cer": 0.037037037037037035,
+          "rtf": 10.61551751893937
+        }
+      ],
+      "startup": {
+        "value": {
+          "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+          "provider": "WASM"
+        },
+        "ms": 55594.91500000004
+      },
+      "loadCycles": 46,
+      "status": "PARTIAL",
+      "combinedRTF": 13.24303667840374
+    },
+    {
+      "engine": "Direct",
+      "model": "Turbo",
+      "threads": 4,
+      "isolated": true,
+      "load": "SmolLM2",
+      "peakChromiumRSS": 4988473344,
+      "clips": [
+        {
+          "id": "10042455874761876908",
+          "language": "nl",
+          "seconds": 6.48,
+          "ms": 73797.78500000015,
+          "words": 15,
+          "wordErrors": 2,
+          "chars": 87,
+          "charErrors": 2,
+          "wer": 0.13333333333333333,
+          "cer": 0.022988505747126436,
+          "rtf": 11.388547067901257
+        },
+        {
+          "id": "1003119935936341070",
+          "language": "en",
+          "seconds": 10.56,
+          "ms": 64261.544999999925,
+          "words": 19,
+          "wordErrors": 2,
+          "chars": 81,
+          "charErrors": 3,
+          "wer": 0.10526315789473684,
+          "cer": 0.037037037037037035,
+          "rtf": 6.085373579545448
+        }
+      ],
+      "startup": {
+        "value": {
+          "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+          "provider": "WASM"
+        },
+        "ms": 24895.66000000015
+      },
+      "loadCycles": 14,
+      "status": "PARTIAL",
+      "combinedRTF": 8.102073356807516
+    },
+    {
+      "engine": "Wrapper",
+      "model": "Turbo",
+      "threads": "auto",
+      "isolated": true,
+      "load": "idle",
+      "peakChromiumRSS": 5652877312,
+      "clips": [
+        {
+          "id": "10042455874761876908",
+          "language": "nl",
+          "seconds": 6.48,
+          "ms": 64847.34499999997,
+          "words": 15,
+          "wordErrors": 2,
+          "chars": 87,
+          "charErrors": 2,
+          "wer": 0.13333333333333333,
+          "cer": 0.022988505747126436,
+          "rtf": 10.007306327160489
+        },
+        {
+          "id": "1003119935936341070",
+          "language": "en",
+          "seconds": 10.56,
+          "ms": 66122.75,
+          "words": 19,
+          "wordErrors": 2,
+          "chars": 81,
+          "charErrors": 3,
+          "wer": 0.10526315789473684,
+          "cer": 0.037037037037037035,
+          "rtf": 6.261624053030302
+        },
+        {
+          "id": "dialogue",
+          "language": "nl-BE",
+          "seconds": 12,
+          "ms": 64512.47499999986,
+          "names": 1,
+          "switchHit": true,
+          "words": 28,
+          "wordErrors": 3,
+          "chars": 110,
+          "charErrors": 3,
+          "wer": 0.10714285714285714,
+          "cer": 0.02727272727272727,
+          "rtf": 5.3760395833333225
+        }
+      ],
+      "startup": {
+        "value": {
+          "revision": "main (wrapper default)",
+          "provider": "automatic, unverified"
+        },
+        "ms": 102526.39000000013
+      },
+      "status": "PARTIAL",
+      "combinedRTF": 7.686038438967135
+    },
+    {
+      "engine": "cpp",
+      "model": "Turbo",
+      "threads": 1,
+      "isolated": false,
+      "load": "idle",
+      "peakChromiumRSS": 3386519552,
+      "clips": [],
+      "startup": {
+        "value": {
+          "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+          "cacheHit": false,
+          "bytes": 574041195,
+          "provider": "WASM"
+        },
+        "ms": 22964
+      },
+      "status": "TIMEOUT",
+      "combinedRTF": null
+    },
+    {
+      "engine": "cpp",
+      "model": "Turbo",
+      "threads": 4,
+      "isolated": true,
+      "load": "idle",
+      "peakChromiumRSS": 3356483584,
+      "clips": [
+        {
+          "id": "10042455874761876908",
+          "language": "nl",
+          "seconds": 6.48,
+          "ms": 242759.04499999993,
+          "words": 15,
+          "wordErrors": 2,
+          "chars": 87,
+          "charErrors": 2,
+          "wer": 0.13333333333333333,
+          "cer": 0.022988505747126436,
+          "rtf": 37.46281558641974
+        },
+        {
+          "id": "1003119935936341070",
+          "language": "en",
+          "seconds": 10.56,
+          "ms": 264543.78000000026,
+          "words": 19,
+          "wordErrors": 2,
+          "chars": 81,
+          "charErrors": 3,
+          "wer": 0.10526315789473684,
+          "cer": 0.037037037037037035,
+          "rtf": 25.05149431818184
+        }
+      ],
+      "startup": {
+        "value": {
+          "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+          "cacheHit": false,
+          "bytes": 574041195,
+          "provider": "WASM"
+        },
+        "ms": 16304.310000000056
+      },
+      "status": "PARTIAL",
+      "combinedRTF": 29.771292546948366
+    },
+    {
+      "engine": "cpp",
+      "model": "Full",
+      "threads": 4,
+      "isolated": true,
+      "load": "idle",
+      "peakChromiumRSS": 5382492160,
+      "clips": [],
+      "startup": {
+        "error": "Error: Failed to initialize whisper context",
+        "ms": 28066.85499999998
+      },
+      "status": "FAIL_INIT",
+      "combinedRTF": null
+    },
+    {
+      "engine": "cpp",
+      "model": "Full",
+      "threads": 1,
+      "isolated": false,
+      "load": "idle",
+      "peakChromiumRSS": 5344653312,
+      "clips": [],
+      "startup": {
+        "error": "Error: Failed to initialize whisper context",
+        "ms": 22366.900000000373
+      },
+      "status": "FAIL_INIT",
+      "combinedRTF": null
+    },
+    {
+      "engine": "cpp",
+      "model": "Turbo",
+      "threads": 1,
+      "isolated": false,
+      "load": "idle",
+      "peakChromiumRSS": 3480887296,
+      "clips": [],
+      "startup": {
+        "value": {
+          "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+          "cacheHit": false,
+          "bytes": 574041195,
+          "provider": "WASM"
+        },
+        "ms": 8670.799999999814
+      },
+      "reload": {
+        "value": {
+          "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+          "cacheHit": false,
+          "bytes": 574041195,
+          "provider": "WASM"
+        },
+        "ms": 12501.80000000028
+      },
+      "status": "LOAD_ONLY"
+    }
+  ],
+  "reloadVerification": [
+    {
+      "value": {
+        "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+        "cacheHit": false,
+        "bytes": 574041195,
+        "provider": "WASM"
+      },
+      "ms": 11279.30000000028
+    },
+    {
+      "value": {
+        "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+        "cacheHit": false,
+        "bytes": 574041195,
+        "provider": "WASM"
+      },
+      "ms": 8048.899999999907
+    }
+  ]
+}

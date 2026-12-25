@@ -1,4 +1,24 @@
 {
+  "HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/config.json": [
+    861,
+    "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a"
+  ],
+  "HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/generation_config.json": [
+    132,
+    "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013"
+  ],
+  "HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/onnx/model_quantized.onnx": [
+    137147981,
+    "ecc1a19eece6494e2963cf74f78ace35916e8d0b803168ddd41db00979f18e39"
+  ],
+  "HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/tokenizer.json": [
+    2104556,
+    "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  ],
+  "HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac/tokenizer_config.json": [
+    3764,
+    "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df"
+  ],
   "ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-q5_0.bin": [
     1081140203,
     "d75795ecff3f83b5faa89d1900604ad8c780abd5739fae406de19f23ecd98ad1"
