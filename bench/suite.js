@@ -69,3 +69,39 @@ export function replayProfile(row) {
     load: 'SmolLM2-135M Q8 CPU 1T',
   }
 }
+
+// Compare identical audio at both granularities. Precision order is encoder, decoder.
+export function windowProfiles(threads) {
+  const full = 'large-v3',
+    turbo = 'large-v3-turbo'
+  const profile = (model, dtype, device = 'webgpu', mode = 'joined') => ({
+    series: 3,
+    engine: 'direct',
+    model,
+    device,
+    threads,
+    dtype,
+    mode,
+    load: 'Idle',
+  })
+  const mix = (encoder_model, decoder_model_merged) => ({
+    encoder_model,
+    decoder_model_merged,
+  })
+  const base = [
+    profile(full, 'q4f16'),
+    profile(full, 'fp16'),
+    profile(full, mix('fp16', 'q4f16')),
+    profile(full, mix('q4f16', 'fp16')),
+    profile(turbo, 'fp16'),
+    profile(turbo, 'q4f16'),
+  ]
+  return [
+    ...base,
+    ...base.map((o) => ({ ...o, mode: 'split-paced' })),
+    ...['npu', 'gpu', 'cpu'].map((type) =>
+      profile(turbo, 'fp16', 'webnn-' + type),
+    ),
+    profile(full, 'fp32', 'webgpu', 'preflight'),
+  ]
+}

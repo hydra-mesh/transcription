@@ -132,3 +132,24 @@ The [additional weight manifest](precision-assets.json) records the Hub revision
 For each backend independently, consider only completed screens with both clip RTFs below 1 and fewer edits than reference words on each clip. Select the lowest total word error count, then lowest combined RTF. Skip that backend's replay if none qualifies. Each selected profile receives four paced cycles (182.4 s of audio) with [SmolLM2-135M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac) generating locally in a separate single-thread CPU worker. It generates up to 32 tokens per cycle with a fixed prompt. The timer starts after one warm-up generation. The run fails if the competing worker fails, makes no further progress or reaches its time limit. Clip lag is measured from the end of the input window to its result. The p95 of eight observations is the maximum. Repetition measures performance on known boundaries, not independent accuracy or real meeting latency. This CPU workload cannot reproduce GPU contention from Hydra's production LLM.
 
 One JSON array includes attempted screens and replays. Compare individual languages, throughput, maximum lag and LLM progress. Run the earlier series separately for thread scaling. Selection here applies only to experimental replay and never sets a production default. To test the sequence with simulated workers and time, run `python3 research/test_precision.py https://hydra-mesh.github.io/transcription/parallel/`.
+
+## Series 3 • full Large V3, window length and WebNN
+
+Open [Series 3](https://hydra-mesh.github.io/transcription/parallel/?series=3) and select **Start series 3** once. Keep the tab visible and use AC power. Expect about 6.25 GB of distinct weights with an empty cache. Blocks already cached from series 2 can be reused. Save the single exported whisper-series-3.json. Export JSON retries a blocked download.
+
+| WebGPU encoder → merged decoder | Weights (decimal GB) |
+|---|---:|
+| Large V3 Q4F16 → Q4F16 | 0.98 |
+| Large V3 FP16 → FP16 | 3.09 |
+| Large V3 FP16 → Q4F16 | 1.88 |
+| Large V3 Q4F16 → FP16 | 2.19 |
+| Turbo FP16 → FP16 | 1.62 |
+| Turbo Q4F16 → Q4F16 | 0.56 |
+
+Each profile runs with the two joined windows from series 2, then in a second pass with the same six FLEURS utterances at their original boundaries. The short pass releases Dutch at 6.48, 4.38 and 9.66 seconds per window and English at 10.56, 8.76 and 5.76 seconds. It starts a fresh worker per profile and records each lag from scheduled window end, stopping above 60 seconds of lag. With six samples p95 equals maximum. RTF excludes loading and pacing. Compare word errors, time per window and backlog separately. Padding may leave encoder work nearly constant. These known utterance boundaries cannot measure arbitrary cuts, live speech detection or time to first partial text. No concurrent LLM in this series.
+
+Three additional joined Turbo FP16 runs request WebNN NPU, GPU and CPU contexts independently. An unavailable worker context skips the model load. A completed run requires an observed MLContext dispatch on every clip. The browser may ignore device hints or share work with WASM. Physical NPU execution remains unverified. A rejected graph or no dispatch after context creation counts as a failure.
+
+The final FP32 row is an untested size check. The pinned full model needs external weight files of 2,547,875,840 and 3,626,086,400 bytes, each beyond this benchmark's conservative 2 GiB per-file budget. Its combined weights exceed the 4 GiB WASM32 address space. A different loading strategy would need separate validation. The adapter's per-buffer limit alone says little about total available GPU memory. Full FP16 uses two self-contained graphs below 2 GiB each but compilation and temporary copies can still exhaust memory. See [asset metadata](precision-assets.json) and [ORT large model constraints](https://onnxruntime.ai/docs/tutorials/web/large-models.html).
+
+Run python research/test_windows.py with the parallel page URL as argument to check sequencing, mixed dtype selection, dispatch checks and export with simulated hardware, pipeline and clock. This is a functional test only.

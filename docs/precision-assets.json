@@ -30,5 +30,37 @@
   "onnx-community/whisper-large-v3-turbo/resolve/360ebcde2559d60bb474678be3c1de9ef347d01a/onnx/encoder_model_q4f16.onnx": [
     369974078,
     "aafd3383f1aa372db0825a885730ebbbae7e34871ec0460428663c69641a63d0"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/onnx/decoder_model_merged.onnx": [
+    2305652,
+    "31c3d7df27dad36be97dc6f5396ae96fdc9eafa51f7a6de816beb2ce71757bad"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/onnx/decoder_model_merged.onnx_data": [
+    3626086400,
+    "69700fe5f05cae25e834e9f226e678aebbc18af13c5526ad81829489c357515d"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/onnx/decoder_model_merged_fp16.onnx": [
+    1815335624,
+    "3041142b357aa6830e3eea8746caf88fa8960a6966fcdfa3b67f7d592a2e6267"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/onnx/decoder_model_merged_q4f16.onnx": [
+    609555323,
+    "d33414bdd855ac19f45f3515e281b3fedbc648ab958c0c70bc2940b0bb52ca40"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/onnx/encoder_model.onnx": [
+    412412,
+    "484baaed2f03c4e521650eba3f5228bd59728cbc18edb5aa1c5223a6b94ca491"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/onnx/encoder_model.onnx_data": [
+    2547875840,
+    "8983477ea590e9a4f5f755b5117a8d7f952da3dc28e993dea0594d7693d411da"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/onnx/encoder_model_fp16.onnx": [
+    1274316249,
+    "0dd32090292abfb3494506ea2d956f46ae999555df4bbd7a7ef50b26d0c8caa1"
+  ],
+  "onnx-community/whisper-large-v3-ONNX/resolve/3b6257ad5e67aa523c7c07f4fea04d445eecc4a6/onnx/encoder_model_q4f16.onnx": [
+    369947724,
+    "196d857222ea98349e2fc3cb83d9ec106371cd1c82d10037ee1bdbb5a5466dc7"
   ]
 }

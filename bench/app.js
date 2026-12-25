@@ -1,9 +1,10 @@
 import {
+  windowProfiles,
   laptopProfiles,
   precisionProfiles,
   replayCandidate,
   replayProfile,
-} from './suite.js?v=2'
+} from './suite.js?v=3'
 import { compete } from './competition.js'
 import { order, joinClips } from './windows.js'
 import { score } from './score.js'
@@ -78,10 +79,20 @@ if (parallel) {
   el('plan').querySelector('[value=suite]').disabled = !isolated
   if (new URL(location.href).searchParams.get('series') === '2')
     el('plan').value = 'precision'
+  if (new URL(location.href).searchParams.get('series') === '3')
+    el('plan').value = 'windows'
 }
 function profilesFor(opts) {
+  if (el('plan').value === 'windows') return windowProfiles(cpuThreads)
   if (el('plan').value === 'precision') return precisionProfiles(cpuThreads)
   return el('plan').value === 'suite' ? laptopProfiles(opts.load) : [opts]
+}
+function precision(dtype) {
+  return (
+    typeof dtype === 'string'
+      ? dtype
+      : dtype.encoder_model + ' → ' + dtype.decoder_model_merged
+  ).toUpperCase()
 }
 function profileLabel(o) {
   return [
@@ -90,27 +101,37 @@ function profileLabel(o) {
       ? 'CPU / WASM'
       : o.device === 'webgpu'
         ? 'WebGPU'
-        : 'auto',
-    o.dtype.toUpperCase(),
+        : o.device,
+    precision(o.dtype),
     o.engine === 'wrapper' ? 'auto' : o.threads + ' threads',
-  ].join(' · ')
+    o.series === 3 ? o.mode : '',
+  ]
+    .filter(Boolean)
+    .join(' · ')
 }
 function refresh() {
   const suite = el('plan').value !== 'single'
   const second = el('plan').value === 'precision'
+  const third = el('plan').value === 'windows'
+  el('third').hidden = !third
+  el('joinedHint').hidden = third
   el('custom').hidden = suite
   el('suite').hidden = !suite
   el('second').hidden = !second
-  el('loadBox').hidden = second
-  el('manualHint').hidden = second
-  el('size').textContent = second
-    ? 'About 5.39 GB of distinct weights including the LLM.'
-    : 'About 3.67 GB of distinct weights.'
-  el('start').textContent = second
-    ? 'Start series 2'
-    : suite
-      ? 'Start 5 tests'
-      : 'Start benchmark'
+  el('loadBox').hidden = second || third
+  el('manualHint').hidden = second || third
+  el('size').textContent = third
+    ? 'About 6.25 GB of distinct weights. Allow extra RAM for loading.'
+    : second
+      ? 'About 5.39 GB of distinct weights including the LLM.'
+      : 'About 3.67 GB of distinct weights.'
+  el('start').textContent = third
+    ? 'Start series 3'
+    : second
+      ? 'Start series 2'
+      : suite
+        ? 'Start 5 tests'
+        : 'Start benchmark'
   if (suite) {
     el('queue').replaceChildren(
       ...profilesFor(settings()).map((o) => {
@@ -145,7 +166,7 @@ function refresh() {
         : 1085
       : null
   el('info').textContent = suite
-    ? second
+    ? second || third
       ? (isolated ? 'Isolated' : 'Single thread') +
         ' · ' +
         cpuThreads +
@@ -230,6 +251,7 @@ async function runProfile(opts, clips, signal, step) {
           update('Loading ' + data.progress)
           return
         }
+        if (data.webnn) report.webnn = data.webnn
         if (data.gpuFeatures) report.gpuFeatures = data.gpuFeatures
         finish(data.error ? Error(data.error) : null, data)
       }
@@ -243,6 +265,13 @@ async function runProfile(opts, clips, signal, step) {
   }
   try {
     signal.throwIfAborted()
+    if (opts.mode === 'preflight') {
+      report.status = 'untested'
+      report.externalDataBytes = [2547875840, 3626086400]
+      report.reason =
+        'FP32 skipped · both external files exceed the 2 GiB loader budget'
+      return report
+    }
     if (opts.device === 'auto' && opts.engine !== 'wrapper') {
       const adapter = await navigator.gpu?.requestAdapter()
       opts.device =
@@ -250,7 +279,7 @@ async function runProfile(opts, clips, signal, step) {
     }
     update('Loading model and runtime…')
     worker = new Worker(
-      parallel ? './parallel/worker.js?v=6' : './worker.js?v=6',
+      parallel ? './parallel/worker.js?v=7' : './worker.js?v=7',
       {
         type: 'module',
       },
@@ -259,13 +288,15 @@ async function runProfile(opts, clips, signal, step) {
     Object.assign(report, load.value, { loadMs: load.ms })
     report.configuredThreads = opts.engine === 'wrapper' ? null : opts.threads
     const underLoad = opts.mode === 'joined-paced'
-    const paced = opts.mode === 'stream' || underLoad
+    const paced =
+      opts.mode === 'stream' || underLoad || opts.mode === 'split-paced'
     async function measure() {
       stage = 'replay'
       const start = performance.now()
       let audio = 0,
         elapsed = 0
-      const count = clips.length * (paced ? 4 : 1)
+      const count =
+        clips.length * (paced && opts.mode !== 'split-paced' ? 4 : 1)
       for (let i = 0; i < count; i++) {
         signal.throwIfAborted()
         const { id, language, reference, pcm } = clips[i % clips.length]
@@ -327,7 +358,7 @@ async function runProfile(opts, clips, signal, step) {
         ' / ' +
         opts.device +
         ' / ' +
-        opts.dtype +
+        precision(opts.dtype) +
         ' / ' +
         (opts.engine === 'wrapper' ? 'auto' : opts.threads + 'T') +
         ' / ' +
@@ -359,7 +390,9 @@ async function runProfile(opts, clips, signal, step) {
     report.status = 'completed'
   } catch (e) {
     const unsupported =
-      /No non-fallback WebGPU adapter|Missing shader-f16/.test(e.message)
+      /WebNN unavailable|No non-fallback WebGPU adapter|Missing shader-f16/.test(
+        e.message,
+      )
     report.status = signal.aborted
       ? 'cancelled'
       : unsupported
@@ -368,19 +401,23 @@ async function runProfile(opts, clips, signal, step) {
     report.stage = stage
     report.reason = signal.aborted
       ? 'cancelled'
-      : /Missing shader-f16/.test(e.message)
-        ? 'Missing shader-f16'
-        : /Concurrent LLM/.test(e.message)
-          ? 'LLM load or generation failed'
-          : /60 s backlog/.test(e.message)
-            ? 'Backlog exceeded 60 seconds'
-            : /No non-fallback WebGPU adapter/.test(e.message)
-              ? 'WebGPU unavailable'
-              : /10 minutes/.test(e.message)
-                ? 'worker timeout'
-                : stage === 'load'
-                  ? 'model or runtime load failed'
-                  : 'inference failed'
+      : /WebNN unavailable/.test(e.message)
+        ? 'WebNN unavailable for requested target'
+        : /No WebNN dispatch/.test(e.message)
+          ? 'No WebNN dispatch observed'
+          : /Missing shader-f16/.test(e.message)
+            ? 'Missing shader-f16'
+            : /Concurrent LLM/.test(e.message)
+              ? 'LLM load or generation failed'
+              : /60 s backlog/.test(e.message)
+                ? 'Backlog exceeded 60 seconds'
+                : /No non-fallback WebGPU adapter/.test(e.message)
+                  ? 'WebGPU unavailable'
+                  : /10 minutes/.test(e.message)
+                    ? 'worker timeout'
+                    : stage === 'load'
+                      ? 'model or runtime load failed'
+                      : 'inference failed'
     const row = el('rows').insertRow()
     row.insertCell().textContent = profileLabel(opts)
     const error = row.insertCell()
@@ -411,7 +448,9 @@ async function benchmark() {
   try {
     if (suite) refresh()
     status('Preparing public test clips…')
-    const clips = await prepare(profiles[0].mode, signal)
+    const third = profiles[0].series === 3
+    const clips = await prepare(third ? 'split' : profiles[0].mode, signal)
+    const joined = third ? joinClips(clips) : clips
     for (const [i, profile] of profiles.entries()) {
       signal.throwIfAborted()
       const item = suite
@@ -426,7 +465,7 @@ async function benchmark() {
       signal.addEventListener('abort', cancel, { once: true })
       const report = await runProfile(
         profile,
-        clips,
+        profile.mode === 'joined' ? joined : clips,
         controller.signal,
         suite ? i + 1 + '/' + profiles.length + ' · ' + name + ' · ' : '',
       )
@@ -483,7 +522,8 @@ function download(rows) {
   link.href = URL.createObjectURL(
     new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' }),
   )
-  link.download = 'whisper-benchmark.json'
+  link.download =
+    rows[0]?.series === 3 ? 'whisper-series-3.json' : 'whisper-benchmark.json'
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 1000)
 }

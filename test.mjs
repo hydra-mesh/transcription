@@ -78,3 +78,24 @@ assert.equal(
   replayCandidate([{ ...rows[2], status: 'failed' }], 'wasm'),
   undefined,
 )
+
+const { windowProfiles } = await import('./bench/suite.js')
+const windows = windowProfiles(4)
+assert.equal(windows.length, 16)
+assert.deepEqual(
+  windows.slice(6, 12),
+  windows.slice(0, 6).map((o) => ({ ...o, mode: 'split-paced' })),
+)
+assert.deepEqual(windows[2].dtype, {
+  encoder_model: 'fp16',
+  decoder_model_merged: 'q4f16',
+})
+assert.deepEqual(windows[3].dtype, {
+  encoder_model: 'q4f16',
+  decoder_model_merged: 'fp16',
+})
+assert.deepEqual(
+  windows.slice(12, 15).map((o) => o.device),
+  ['webnn-npu', 'webnn-gpu', 'webnn-cpu'],
+)
+assert.equal(windows.at(-1).mode, 'preflight')

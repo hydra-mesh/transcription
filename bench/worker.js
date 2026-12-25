@@ -1,4 +1,4 @@
-let infer, gpuFeatures
+let infer, gpuFeatures, webnn
 async function load({ engine, model, device, threads, dtype }) {
   const turbo = model.endsWith('turbo')
   const revision =
@@ -9,6 +9,29 @@ async function load({ engine, model, device, threads, dtype }) {
         : '3b6257ad5e67aa523c7c07f4fea04d445eecc4a6'
   const root = 'https://huggingface.co/'
   let submissions = 0
+  let session_options
+  if (device.startsWith('webnn-')) {
+    const deviceType = device.slice(6)
+    webnn = { requested: deviceType, contextCreated: false, dispatches: 0 }
+    let context
+    try {
+      context = await navigator.ml.createContext({ deviceType })
+    } catch {
+      throw Error('WebNN unavailable')
+    }
+    webnn.contextCreated = true
+    const dispatch = context.dispatch
+    if (!dispatch) throw Error('No WebNN dispatch')
+    context.dispatch = function (...args) {
+      const result = dispatch.apply(this, args)
+      webnn.dispatches++
+      return result
+    }
+    session_options = {
+      executionProviders: [{ name: 'webnn', context }],
+      freeDimensionOverrides: { batch_size: 1 },
+    }
+  }
   if (device === 'webgpu') {
     const adapter = await navigator.gpu?.requestAdapter()
     if (
@@ -23,7 +46,10 @@ async function load({ engine, model, device, threads, dtype }) {
       maxBufferBytes: adapter.limits.maxBufferSize,
       maxStorageBindingBytes: adapter.limits.maxStorageBufferBindingSize,
     }
-    if ((dtype === 'fp16' || dtype === 'q4f16') && !gpuFeatures.shaderF16)
+    if (
+      (typeof dtype === 'object' || dtype === 'fp16' || dtype === 'q4f16') &&
+      !gpuFeatures.shaderF16
+    )
       throw Error('Missing shader-f16')
     const submit = GPUQueue.prototype.submit
     GPUQueue.prototype.submit = function (...args) {
@@ -105,7 +131,12 @@ async function load({ engine, model, device, threads, dtype }) {
   async function cachedGraphs() {
     try {
       const keys = await (await caches.open(env.cacheKey)).keys()
-      const suffix = dtype === 'q8' ? 'quantized' : dtype
+      const suffix = (name) =>
+        typeof dtype === 'object'
+          ? dtype[name]
+          : dtype === 'q8'
+            ? 'quantized'
+            : dtype
       return ['encoder_model', 'decoder_model_merged'].filter((name) =>
         keys.some(
           (k) =>
@@ -117,7 +148,7 @@ async function load({ engine, model, device, threads, dtype }) {
               '/onnx/' +
               name +
               '_' +
-              suffix +
+              suffix(name) +
               '.onnx',
         ),
       ).length
@@ -130,6 +161,7 @@ async function load({ engine, model, device, threads, dtype }) {
     revision,
     device,
     dtype,
+    session_options,
     progress_callback: (p) => {
       if (p.status === 'progress')
         postMessage({ progress: p.file + ' ' + Math.round(p.progress) + '%' })
@@ -137,6 +169,7 @@ async function load({ engine, model, device, threads, dtype }) {
   })
   infer = async (pcm, language) => {
     const start = submissions
+    const before = webnn?.dispatches
     const out = await pipe(pcm, {
       language,
       task: 'transcribe',
@@ -146,6 +179,7 @@ async function load({ engine, model, device, threads, dtype }) {
     })
     if (device === 'webgpu' && submissions === start)
       throw Error('No WebGPU queue submissions during inference')
+    if (webnn && webnn.dispatches === before) throw Error('No WebNN dispatch')
     return out.text
   }
   return {
@@ -153,8 +187,9 @@ async function load({ engine, model, device, threads, dtype }) {
     gpuFeatures,
     graphsBefore,
     graphsAfter: await cachedGraphs(),
-    provider:
-      device === 'wasm'
+    provider: webnn
+      ? 'WebNN dispatch checked per call · target requested, physical device unverified'
+      : device === 'wasm'
         ? 'WASM'
         : 'WebGPU (check queue per call, mixed ops possible)',
   }
@@ -165,10 +200,11 @@ onmessage = async ({ data }) => {
     const value = data.pcm
       ? await infer(data.pcm, data.language)
       : await load(data)
-    postMessage({ value, ms: performance.now() - start })
+    postMessage({ value, webnn, ms: performance.now() - start })
   } catch (e) {
     postMessage({
       gpuFeatures,
+      webnn,
       error: String(e),
       ms: performance.now() - start,
     })

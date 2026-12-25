@@ -110,6 +110,7 @@
       >Benchmark
       <select id="plan">
         <option value="single">Single configuration</option>
+        <option value="windows">Series 3 · Large V3 and short windows</option>
         <option value="precision">
           Series 2 · Precision and sustained load
         </option>
@@ -117,7 +118,16 @@
       </select>
     </label>
     <div id="suite" hidden>
-      <p>Transformers.js · Joined Dutch and English · 45.6 s per screen</p>
+      <p id="joinedHint">
+        Transformers.js · Joined Dutch and English · 45.6 s per screen
+      </p>
+      <p id="third" hidden>
+        Compare full Large V3 and Turbo on 45.6 s of Dutch and English. First
+        two long windows, then six individual utterances (4.38–10.56 s) at
+        real-time pace. Mixed precision lists encoder first. Keep this tab
+        visible. WebNN requests Turbo FP16 on each available target. FP32 is a
+        size check only.
+      </p>
       <p id="second" hidden>
         Seven screens, then up to two paced replays with a local SmolLM2-135M
         model on one CPU thread. Each replay feeds 3 min 02 s of audio. Keep
@@ -188,8 +198,8 @@
       >
     </div>
     <p id="info"></p>
-    <small
-      id="manualHint">Allow several GB of RAM. Run one configuration at a time. Repeat to
+    <small id="manualHint"
+      >Allow several GB of RAM. Run one configuration at a time. Repeat to
       measure cached startup. Start an external LLM separately before selecting
       that label.</small
     ><br />
@@ -225,5 +235,5 @@
       >Method &amp; source</a
     ></small
   >
-  <script type="module" src="app.js?v=6"></script>
+  <script type="module" src="app.js?v=7"></script>
 </html>
