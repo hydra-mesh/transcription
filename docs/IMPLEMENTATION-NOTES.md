@@ -2,6 +2,16 @@
 
 Status: implementation brief, not documentation of a finished library.
 
+## Execution order and owner decision
+
+**Phase 1 — benchmark and report.** Build only the experimental adapters and GitHub Pages benchmark needed to compare the candidates in section 3. Run large-v3 and large-v3-turbo on matched inputs, first in short feasibility runs, then with continuous real-time audio on the viable profiles. Measure CPU/WASM and physical WebGPU separately, idle and under documented concurrent LLM load. Publish the benchmark for the owner's laptops. Record blocked or untested cases and give exact reproduction steps.
+
+Deliver the benchmark URL, reproducible report and a per-device comparison table. Include word error rate per language, Flemish conversation and name accuracy, boundary omissions/duplicates, real-time factor, backlog over time, p95 time to committed text, cold/cached startup and measurable peak memory. Explain when CPU leaves the GPU available for Hydra's LLM and what quality large-v3 gains or loses against turbo. Identify actual backends, measurement limits and remaining hardware tests. Recommend a runtime and profiles.
+
+**Stop after presenting the report. Ask the owner to choose the runtime and profiles and wait for an explicit reply.** This gate applies to all later sections.
+
+**Phase 2 — implement the owner's choice.** Deliver the production library, tests, GitHub installation, documentation and live demo using the chosen build. Verify installation in a separate consumer and demonstrate timestamped PCM from audio-fusion through committed segments and replay from the last committed sample. Hydra owns device assignment and failover.
+
 ## 1. Objective and non-negotiable requirements
 
 Create a small, reusable, browser-first TypeScript/JavaScript library for continuous, high-quality local speech transcription. Hydra uses it to convert an enhanced mono PCM stream from a multi-device microphone system into committed, timestamped transcript segments. The library must also work as a standalone ASR component, independently of Hydra and its networking, audio fusion, LLM and scheduler.
@@ -12,7 +22,7 @@ The owner has selected exactly two production model families for qualification: 
 
 Hydra wants the **highest practical transcript quality with sustained real-time performance and headroom for competing workloads**. Resource use must be controllable: choose CPU vs GPU rather than always using the GPU, select precision/quantization, set best-effort memory and CPU thread budgets, change profiles safely, reuse cached artifacts and expose real throughput/backlog/load times and backend failures. Hardware resources are heterogeneous and change as other workloads run. The library is not itself a cluster scheduler, distributed Whisper engine or a room system.
 
-Deliver an actual tested library, not just an exploration or wrapper demonstration. Research existing components, validate them experimentally, select the best practical implementation, implement any missing capabilities, test the consumer API, document the code as implemented, publish and smoke-test the benchmark page on GitHub Pages.
+Deliver an actual tested library, not just an exploration or wrapper demonstration. Research existing components, validate them experimentally, report the comparison, wait for the owner’s selection, then implement any missing capabilities, test the consumer API, document the code as implemented, publish and smoke-test the benchmark page on GitHub Pages.
 
 ## 2. Ownership and dependency boundaries
 
@@ -23,7 +33,7 @@ Deliver an actual tested library, not just an exploration or wrapper demonstrati
 - Reuse existing Hydra feasibility prototypes and verified browser/ASR results if available; inspect docs/research/WHISPER.md and reports/benchmark code in the original repository. Avoid repeating already qualified smoke tests merely because of a new repo. Keep new implementation in this repository. Share exact dependency revisions, format contracts and reproducible machine-readable results with Hydra. Request missing generic features in the owning repo, not by cloning a competing implementation.
 - No npm registry publishing or account credentials are needed; use GitHub-based installation and pinned commits/tags. MIT/Apache/BSD or other compatible reuse only after verifying software, model, WASM and dataset licenses/attribution. Existing project license decisions remain the owner's; retain all required notices.
 
-## 3. Investigate existing libraries and choose one production implementation
+## 3. Compare candidates for the owner’s production decision
 
 Compare promising candidates with matched checkpoints, precision, input, decoding settings and actual browser execution. References below are hypotheses to test, not a mandatory stack. Keep the experiment bounded: small proofs first, fail fast on fundamental compile/runtime/compatibility limitations, then full models and sustained test. Avoid rebuilding an engine merely to check a technology box.
 
@@ -63,7 +73,14 @@ Whisper consumes bounded windows, not an indefinitely growing transcript/audio t
 
 Use licensed public, generated, or consent-safe data; document source, revision/license, exact sample IDs and ground truth with a holdout subset. Do not commit full corpora, privately recorded D&D audio, transcript excerpts, frame dumps, conversation content or identifiers. Public corpus downloads on demand and deterministic small permitted fixtures are appropriate. If the original private D&D Notulist project is accessible with authorization in a genuinely local/private environment, use only anonymous aggregate comparisons and never copy its recordings or transcripts here or to remote services. Public alternatives preferred. CRD3 is a text benchmark for notes, not an audio ASR corpus.
 
-Candidate evaluation sets: Dutch split of [FLEURS](https://huggingface.co/datasets/google/fleurs), Dutch speech in [Multilingual LibriSpeech](https://huggingface.co/datasets/facebook/multilingual_librispeech) and/or accessible licensed Dutch Common Voice subsets. Verify availability/terms and exact split; read speech alone is insufficient for a D&D meeting. Include synthetic/consent-safe Flemish conversation, code-switching, fantasy names, room/noise/quiet speakers/simultaneous speech, long pauses, sentence boundaries, variable lengths. Reuse appropriate raw vs enhanced public PCM fixtures from audio-fusion when available, holding input identical across models/runtimes. Report overlap-aware/quiet-speech limitations rather than claiming perfect mono recognition.
+Start with [Google FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0). Use the test split for each language:
+
+| Language | Source audio and split files | Reference transcript manifest |
+| --- | --- | --- |
+| Dutch | [nl_nl](https://huggingface.co/datasets/google/fleurs/tree/main/data/nl_nl) | [test.tsv](https://huggingface.co/datasets/google/fleurs/blob/main/data/nl_nl/test.tsv) |
+| English | [en_us](https://huggingface.co/datasets/google/fleurs/tree/main/data/en_us) | [test.tsv](https://huggingface.co/datasets/google/fleurs/blob/main/data/en_us/test.tsv) |
+
+Pin the dataset revision and sample IDs in the benchmark manifest, document scoring normalization and attribution, tune on development data, and score each held-out language separately. For spontaneous Flemish, consider the [Corpus Gesproken Nederlands](https://taalmaterialen.ivdnt.org/download/tstc-corpus-gesproken-nederlands/) subject to its access and reuse terms. Other Dutch sources include [Multilingual LibriSpeech](https://huggingface.co/datasets/facebook/multilingual_librispeech) and/or accessible licensed Dutch Common Voice subsets. Verify availability/terms and exact split; read speech alone is insufficient for a D&D meeting. Include synthetic/consent-safe Flemish conversation, code-switching, fantasy names, room/noise/quiet speakers/simultaneous speech, long pauses, sentence boundaries, variable lengths. Reuse appropriate raw vs enhanced public PCM fixtures from audio-fusion when available, holding input identical across models/runtimes. Report overlap-aware/quiet-speech limitations rather than claiming perfect mono recognition.
 
 Compare actual large-v3 and turbo on CPU and GPU, candidate runtimes, quantizations and thread counts/configurations where meaningful. Use same exact inputs, token normalization, language and decoding strategy for a comparison; report mismatches. Evaluate:
 
