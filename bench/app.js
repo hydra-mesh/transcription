@@ -1,12 +1,18 @@
+import { laptopProfiles } from './suite.js'
 import { order, joinClips } from './windows.js'
 import { score } from './score.js'
 const el = (id) => document.getElementById(id)
 const status = (t) => (el('status').textContent = t)
 const results = []
-let worker, abort
+let worker,
+  abort,
+  exportRows = results
 const settings = () =>
   Object.fromEntries(
-    [...document.querySelectorAll('select')].map((s) => [s.id, s.value]),
+    [...document.querySelectorAll('#custom select, #load')].map((s) => [
+      s.id,
+      s.value,
+    ]),
   )
 const parallel = location.pathname.includes('/parallel/')
 async function isolation() {
@@ -50,10 +56,37 @@ async function isolation() {
   if (crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined') {
     el('threads').value = '4'
     el('mode').value = 'joined'
+    el('planBox').hidden = false
+    el('plan').value = 'suite'
   } else box.append(' Isolation unavailable. Single thread only.')
 }
 await isolation()
+function profileLabel(o) {
+  return [
+    o.model,
+    o.device === 'wasm'
+      ? 'CPU / WASM'
+      : o.device === 'webgpu'
+        ? 'WebGPU'
+        : 'auto',
+    o.dtype.toUpperCase(),
+    o.engine === 'wrapper' ? 'auto' : o.threads + ' threads',
+  ].join(' · ')
+}
 function refresh() {
+  const suite = el('plan').value === 'suite'
+  el('custom').hidden = suite
+  el('suite').hidden = !suite
+  el('start').textContent = suite ? 'Start 5 tests' : 'Start benchmark'
+  if (suite) {
+    el('queue').replaceChildren(
+      ...laptopProfiles(el('load').value).map((o) => {
+        const li = document.createElement('li')
+        li.textContent = profileLabel(o)
+        return li
+      }),
+    )
+  }
   const { engine, model, dtype } = settings()
   const cpp = engine === 'cpp',
     wrapper = engine === 'wrapper'
@@ -78,22 +111,46 @@ function refresh() {
         ? 1822
         : 1085
       : null
-  el('info').textContent =
-    (size ? '≈ ' + size + ' MB weights' : 'Q4 size unverified') +
-    ' · ' +
-    (crossOriginIsolated ? 'Isolated' : 'No isolation · single thread') +
-    ' · ' +
-    (navigator.gpu
-      ? 'WebGPU API present, adapter checked on start'
-      : 'No WebGPU API') +
-    (wrapper ? ' · automatic fallback and revision, backend unverified' : '')
+  el('info').textContent = suite
+    ? 'Isolated · WebGPU checked on test 5'
+    : (size ? '≈ ' + size + ' MB weights' : 'Q4 size unverified') +
+      ' · ' +
+      (crossOriginIsolated ? 'Isolated' : 'No isolation · single thread') +
+      ' · ' +
+      (navigator.gpu
+        ? 'WebGPU API present, adapter checked on start'
+        : 'No WebGPU API') +
+      (wrapper ? ' · automatic fallback and revision, backend unverified' : '')
 }
 document.querySelectorAll('select').forEach((s) => (s.onchange = refresh))
 refresh()
+el('start').disabled = false
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
-async function benchmark() {
-  const opts = settings()
-  opts.threads = Number(opts.threads)
+async function prepare(mode, signal) {
+  const manifest = await (
+    await fetch('test.json', { cache: 'no-store', signal })
+  ).json()
+  let clips = order(mode).map((i) => manifest[i])
+  const ctx = new OfflineAudioContext(1, 1, 16000)
+  for (const f of clips) {
+    const bytes = await (
+      await fetch(f.id + '.wav', { cache: 'no-store', signal })
+    ).arrayBuffer()
+    const hash = await crypto.subtle.digest('SHA-256', bytes)
+    if (
+      Array.from(new Uint8Array(hash), (x) =>
+        x.toString(16).padStart(2, '0'),
+      ).join('') !== f.sha256
+    )
+      throw Error('Fixture integrity failure')
+    f.pcm = (await ctx.decodeAudioData(bytes)).getChannelData(0)
+  }
+  if (mode === 'joined') clips = joinClips(clips)
+  return clips
+}
+async function runProfile(opts, clips, signal, step) {
+  const update = (text) => status(step + text)
+  let stage = 'load'
   const versions = {
     direct: 'Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0',
     wrapper: 'browser-whisper 2.0.0',
@@ -106,51 +163,52 @@ async function benchmark() {
     isolated: crossOriginIsolated,
     clips: [],
   }
-  const signal = (abort = new AbortController()).signal
+
   function ask(data) {
+    signal.throwIfAborted()
     return new Promise((resolve, reject) => {
-      const cancel = () => reject(Error('Cancelled'))
-      signal.addEventListener('abort', cancel, { once: true })
-      worker.onerror = (e) => reject(Error(e.message))
-      worker.onmessage = ({ data }) => {
-        if ('progress' in data) return status('Loading ' + data.progress)
+      let timer
+      const finish = (error, result) => {
+        clearTimeout(timer)
         signal.removeEventListener('abort', cancel)
-        if (data.error) reject(Error(data.error))
-        else resolve(data)
+        if (error) reject(error)
+        else resolve(result)
       }
-      worker.postMessage(data)
+      const cancel = () => finish(Error('Cancelled'))
+      const resetTimer = () => {
+        clearTimeout(timer)
+        timer = setTimeout(
+          () => finish(Error('No worker response for 10 minutes')),
+          600000,
+        )
+      }
+      signal.addEventListener('abort', cancel, { once: true })
+      worker.onerror = (e) => finish(Error(e.message))
+      worker.onmessageerror = () => finish(Error('Invalid worker response'))
+      worker.onmessage = ({ data }) => {
+        if ('progress' in data) {
+          resetTimer()
+          update('Loading ' + data.progress)
+          return
+        }
+        finish(data.error ? Error(data.error) : null, data)
+      }
+      resetTimer()
+      try {
+        worker.postMessage(data)
+      } catch (e) {
+        finish(e)
+      }
     })
   }
-  el('start').disabled = true
-  el('cancel').disabled = false
   try {
-    status('Preparing public test clips…')
-    const manifest = await (
-      await fetch('test.json', { cache: 'no-store', signal })
-    ).json()
-    let clips = order(opts.mode).map((i) => manifest[i])
-    const ctx = new OfflineAudioContext(1, 1, 16000)
-    for (const f of clips) {
-      const bytes = await (
-        await fetch(f.id + '.wav', { cache: 'no-store', signal })
-      ).arrayBuffer()
-      const hash = await crypto.subtle.digest('SHA-256', bytes)
-      if (
-        Array.from(new Uint8Array(hash), (x) =>
-          x.toString(16).padStart(2, '0'),
-        ).join('') !== f.sha256
-      )
-        throw Error('Fixture integrity failure')
-      f.pcm = (await ctx.decodeAudioData(bytes)).getChannelData(0)
-    }
-    if (opts.mode === 'joined') clips = joinClips(clips)
     signal.throwIfAborted()
     if (opts.device === 'auto' && opts.engine !== 'wrapper') {
       const adapter = await navigator.gpu?.requestAdapter()
       opts.device =
         adapter && !adapter.info?.isFallbackAdapter ? 'webgpu' : 'wasm'
     }
-    status('Loading model and runtime…')
+    update('Loading model and runtime…')
     worker = new Worker(parallel ? './parallel/worker.js' : './worker.js', {
       type: 'module',
     })
@@ -178,7 +236,7 @@ async function benchmark() {
             : report.cacheHit
               ? ' · cache hit'
               : ' · cache miss'
-      status(
+      update(
         'Clip ' + (i + 1) + ' / ' + count + ' · ' + report.provider + cache,
       )
       if (paced)
@@ -187,6 +245,7 @@ async function benchmark() {
           await wait(30)
         }
       signal.throwIfAborted()
+      stage = language
       const { value, ms } = await ask({ pcm, language })
       elapsed += ms
       const endMs = performance.now() - start
@@ -239,28 +298,93 @@ async function benchmark() {
     )
     const row = el('rows').insertRow()
     for (const c of cells) row.insertCell().textContent = c
-    status('Finished · worker released')
+
     report.status = 'completed'
   } catch (e) {
-    status(String(e))
     report.status = signal.aborted ? 'cancelled' : 'failed'
+    report.stage = stage
+    report.reason = signal.aborted
+      ? 'cancelled'
+      : /No non-fallback WebGPU adapter/.test(e.message)
+        ? 'WebGPU unavailable'
+        : /10 minutes/.test(e.message)
+          ? 'worker timeout'
+          : stage === 'load'
+            ? 'model or runtime load failed'
+            : 'inference failed'
+    const row = el('rows').insertRow()
+    row.insertCell().textContent = profileLabel(opts)
+    const error = row.insertCell()
+    error.colSpan = 5
+    error.textContent = signal.aborted ? 'Cancelled' : String(e)
   } finally {
     worker?.terminate()
+    worker = null
     results.push(report)
     el('details').textContent = JSON.stringify(report, null, 2)
+  }
+  return report
+}
+async function benchmark() {
+  const opts = settings()
+  opts.threads = Number(opts.threads)
+  const suite = el('plan').value === 'suite'
+  const profiles = suite ? laptopProfiles(opts.load) : [opts]
+  const signal = (abort = new AbortController()).signal
+  const controls = [
+    ...document.querySelectorAll('select,#start,#save,#remove'),
+  ].filter((c) => !c.disabled)
+  for (const control of controls) control.disabled = true
+  el('cancel').disabled = false
+  const batch = []
+  try {
+    if (suite) refresh()
+    status('Preparing public test clips…')
+    const clips = await prepare(profiles[0].mode, signal)
+    for (const [i, profile] of profiles.entries()) {
+      signal.throwIfAborted()
+      const item = suite ? el('queue').children[i] : null
+      const name = profileLabel(profile)
+      if (item) item.textContent = name + ' · running'
+      const report = await runProfile(
+        profile,
+        clips,
+        signal,
+        suite ? i + 1 + '/5 · ' + name + ' · ' : '',
+      )
+      batch.push(report)
+      if (item)
+        item.textContent =
+          name + ' · ' + (report.reason || 'RTF ' + report.rtf.toFixed(3))
+      signal.throwIfAborted()
+      if (i + 1 < profiles.length) await wait(1000)
+    }
+    const completed = batch.filter((r) => r.status === 'completed').length
+    status(
+      completed +
+        '/' +
+        batch.length +
+        ' completed · workers released' +
+        (suite ? ' · JSON ready' : ''),
+    )
+    if (suite) download(batch)
+  } catch (e) {
+    status(signal.aborted ? 'Cancelled · remaining tests stopped' : String(e))
+  } finally {
+    if (batch.length) exportRows = suite ? batch : results
+    for (const control of controls) control.disabled = false
+    el('save').disabled = !exportRows.length
     el('cancel').disabled = true
-    el('save').disabled = el('start').disabled = false
+    abort = null
   }
 }
 el('start').onclick = benchmark
-el('cancel').onclick = () => {
-  abort.abort()
-  worker?.terminate()
-}
-el('save').onclick = () => {
+el('cancel').onclick = () => abort?.abort()
+el('save').onclick = () => download(exportRows)
+function download(rows) {
   const link = document.createElement('a')
   link.href = URL.createObjectURL(
-    new Blob([JSON.stringify(results, null, 2)], { type: 'application/json' }),
+    new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' }),
   )
   link.download = 'whisper-benchmark.json'
   link.click()

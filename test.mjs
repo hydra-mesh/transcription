@@ -28,3 +28,20 @@ assert.throws(
     joinClips([...fixture, { language: 'nl', pcm: new Float32Array(480000) }]),
   /length/,
 )
+
+import { laptopProfiles } from './bench/suite.js'
+const profiles = laptopProfiles('Idle')
+assert.equal(profiles.length, 5)
+assert.ok(
+  profiles.every(
+    (p) => p.mode === 'joined' && p.engine === 'direct' && p.load === 'Idle',
+  ),
+)
+assert.deepEqual(
+  profiles.map((p) => p.threads),
+  [8, 6, 4, 8, 4],
+)
+assert.deepEqual(
+  profiles.map((p) => p.device),
+  ['wasm', 'wasm', 'wasm', 'wasm', 'webgpu'],
+)

@@ -35,6 +35,9 @@
       padding: 24px;
       margin: 24px 0;
     }
+    [hidden] {
+      display: none !important;
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -103,7 +106,23 @@
   </p>
   <p id="parallel"></p>
   <section>
-    <div class="grid">
+    <label id="planBox" hidden
+      >Benchmark
+      <select id="plan">
+        <option value="single">Single configuration</option>
+        <option value="suite">Laptop comparison · 5 tests</option>
+      </select>
+    </label>
+    <div id="suite" hidden>
+      <p>Transformers.js · Joined Dutch and English · 45.6 s per test</p>
+      <ol id="queue"></ol>
+      <small
+        >About 3.67 GB of distinct weights. Cache misses may increase downloads.
+        Runs one model at a time and downloads one JSON file when finished. If
+        blocked, use Export JSON.</small
+      >
+    </div>
+    <div class="grid" id="custom">
       <label
         >Runtime<select id="engine">
           <option value="direct">Transformers.js · ORT</option>
@@ -150,6 +169,8 @@
           <option value="stream">Paced replay · 4 cycles</option>
         </select></label
       >
+    </div>
+    <div>
       <label
         >Concurrent load<select id="load">
           <option>Idle</option>
@@ -163,7 +184,7 @@
       measure cached startup. Start an external LLM separately before selecting
       that label.</small
     ><br />
-    <button id="start">Start benchmark</button
+    <button id="start" disabled>Start benchmark</button
     ><button id="cancel" disabled>Cancel & release</button
     ><button id="save" disabled>Export JSON</button>
     <output id="status" aria-live="polite">Ready</output>
@@ -195,5 +216,5 @@
       >Method &amp; source</a
     ></small
   >
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=5"></script>
 </html>
