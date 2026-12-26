@@ -25,3 +25,7 @@ bundle=node_modules/@huggingface/transformers/dist/transformers.js
 grep -q 'var InferenceSession2 = ONNX.InferenceSession;' "$bundle"
 cp "$bundle" site/parallel/transformers-fp16.js
 printf '\n// Hydra phase 1 exposes the session factory for sequential graph loading.\nexport { InferenceSession2 as LabSession };\n' >> site/parallel/transformers-fp16.js
+# The series 6 worker uses the pinned model's own forward pass and cache helpers.
+printf '\nexport { encoder_forward as labEncode, getPastKeyValues as labCache };\n' >> site/parallel/transformers-fp16.js
+cp bench/{series6.html,series6.js,trace.js} site/parallel/
+cp research/series6/{cpu.json,*.bin} site/parallel/

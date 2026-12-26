@@ -138,7 +138,9 @@ async function load({
     !['disabled', 'basic', 'extended', 'all'].includes(optimizations)
   )
     throw Error('Invalid load configuration')
-  const { pipeline, env, LabSession } = await import('./transformers-fp16.js')
+  const { pipeline, env, LabSession } = await import(
+    './transformers-fp16.js?v=6'
+  )
   env.allowLocalModels = false
   env.remoteHost = root
   // Pin discovery too. The pipeline metadata probe otherwise resolves config on main.
@@ -214,3 +216,6 @@ self.onmessage = async ({ data }) => {
     gpuFeatures,
   })
 }
+
+// Expose the same pipeline and queue counter to the numerical comparison worker.
+export { load, pipe, submissions, revision, stage }

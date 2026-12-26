@@ -1,5 +1,9 @@
 # Browser experiments
 
+## Series 6 · compare intermediate values
+
+[Run series 6](https://hydra-mesh.github.io/transcription/parallel/series6.html) on the same laptop. A single worker compares Dutch features, encoder states and three forced decoder traces, then transcribes freely. See [the reference and interpretation](../research/series6/README.md).
+
 ## Series 5 · reproduce the Dutch error
 
 [Start series 5](https://hydra-mesh.github.io/transcription/parallel/series5.html) in the same Edge profile as series 4. Keep this tab visible. The previous run reported 31 edits on 53 Dutch words and 4 on 55 English words. These numbers alone cannot tell us whether words were omitted, substituted or repeated.

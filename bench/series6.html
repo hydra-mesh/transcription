@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-series="6">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Large V3 FP16 · Series 6</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 820px;
+      margin: 6vh auto;
+      padding: 0 22px;
+      background: #f3f5f2;
+      color: #132f33;
+      font: 16px/1.55 system-ui;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+    }
+    a {
+      color: #006b5b;
+    }
+    h1 {
+      font-size: clamp(34px, 6vw, 56px);
+      letter-spacing: -0.05em;
+      line-height: 1.06;
+      margin: 34px 0 16px;
+    }
+    section {
+      padding: 22px;
+      border: 1px solid #cad6d0;
+      background: white;
+      border-radius: 16px;
+      margin: 24px 0;
+    }
+    button {
+      color: white;
+      background: #006b5b;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #e2ebe6;
+      color: #677570;
+      cursor: default;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #stop:enabled {
+      background: #934227;
+    }
+    #status {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+    }
+    small {
+      display: block;
+      color: #475f5e;
+    }
+    li {
+      margin: 8px 0;
+    }
+  </style>
+  <header>HYDRA MESH / SERIES 06 <a href="../">All tests</a></header>
+  <h1>Where does Dutch decoding diverge?</h1>
+  <p>
+    Compare Large V3 FP16 on WebGPU with a verified CPU run of the same 20.52
+    seconds of Dutch speech. Each replay uses the same 92 decoder inputs, even
+    after the scores diverge.
+  </p>
+  <section>
+    <nav>
+      <button id="start">Start series 6</button
+      ><button id="stop" disabled>Stop</button
+      ><button id="save" disabled>Export JSON</button>
+    </nav>
+    <p id="status" role="status">
+      Ready · physical WebGPU with shader-f16 required
+    </p>
+    <progress
+      id="steps"
+      max="276"
+      value="0"
+      style="width: 100%; accent-color: #006b5b"
+    ></progress>
+    <ol id="rows"></ol>
+    <p id="text"></p>
+    <small
+      >Keep this tab visible. Use the same browser profile to reuse cached
+      weights. Allow 10 MB for CPU reference data and up to 3.1 GB for model
+      files if missing. The final JSON downloads automatically.</small
+    >
+  </section>
+  <p>
+    We compare the decoder with CPU encoder output, then run the GPU encoder on
+    fixed CPU features and on browser audio features. A final free transcription
+    checks the actual symptom. Differences in raw scores need not change the
+    words.
+  </p>
+  <p>
+    No microphone or uploads. This tab keeps a temporary checkpoint including
+    the transcript of the public FLEURS clip. Reload here after an interruption
+    to try exporting it.
+  </p>
+  <details>
+    <summary>Numerical details and transcripts</summary>
+    <pre id="details"></pre>
+  </details>
+  <p><a href="series5.html">Series 5 · transcript comparison</a></p>
+  <script type="module" src="./series6.js"></script>
+</html>

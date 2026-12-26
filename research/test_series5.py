@@ -46,7 +46,7 @@ def check(browser, url, source, scenario):
         lambda r: r.fulfill(content_type="text/javascript", body=GPU + source),
     )
     page.route(
-        "**/transformers-fp16.js",
+        "**/transformers-fp16.js*",
         lambda r: r.fulfill(
             content_type="text/javascript", body=f"const scenario='{scenario}';" + FAKE
         ),
