@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "isolated": true,
+  "ort": "1.31.0-dev.20260914-8d85527a0",
+  "rows": [
+    {
+      "backend": "wasm",
+      "precision": "q8",
+      "threads": 4,
+      "status": "complete",
+      "stages": {
+        "decoder": {
+          "rows": 1,
+          "scale": 1,
+          "buildMs": 3836.02499999851,
+          "setupMs": 12305.040000000969,
+          "warmMs": 1199.664999999106,
+          "samples": [
+            185.23000000044703
+          ],
+          "bytes": 38946036,
+          "submissions": 0
+        },
+        "cross": {
+          "rows": 100,
+          "scale": 15,
+          "buildMs": 597.2900000009686,
+          "setupMs": 40.62999999895692,
+          "warmMs": 185.32000000029802,
+          "samples": [
+            214.38499999977648
+          ],
+          "bytes": 3277117,
+          "submissions": 0
+        },
+        "head": {
+          "rows": 1,
+          "scale": 1,
+          "buildMs": 291.8849999997765,
+          "setupMs": 46.46000000089407,
+          "warmMs": 69.85999999940395,
+          "samples": [
+            28.755000000819564,
+            10.924999998882413,
+            15.96000000089407,
+            38.600000001490116,
+            12.629999998956919
+          ],
+          "bytes": 5243197,
+          "submissions": 0
+        },
+        "encoder": {
+          "rows": 100,
+          "scale": 15,
+          "buildMs": 2218.9550000000745,
+          "setupMs": 280.304999999702,
+          "warmMs": 1527.7050000000745,
+          "samples": [
+            1716.2550000008196
+          ],
+          "bytes": 33999173,
+          "submissions": 0
+        }
+      }
+    },
+    {
+      "backend": "wasm",
+      "precision": "q8",
+      "threads": 1,
+      "status": "complete",
+      "stages": {
+        "decoder": {
+          "rows": 1,
+          "scale": 1,
+          "buildMs": 4150.519999999553,
+          "setupMs": 10556.365000000224,
+          "warmMs": 877.6850000005215,
+          "samples": [
+            149.09500000067055
+          ],
+          "bytes": 38946036,
+          "submissions": 0
+        },
+        "cross": {
+          "rows": 100,
+          "scale": 15,
+          "buildMs": 436.43500000052154,
+          "setupMs": 92.11500000022352,
+          "warmMs": 296.89000000059605,
+          "samples": [
+            296.7000000011176
+          ],
+          "bytes": 3277117,
+          "submissions": 0
+        },
+        "head": {
+          "rows": 1,
+          "scale": 1,
+          "buildMs": 390.91499999910593,
+          "setupMs": 72.65000000037253,
+          "warmMs": 224.1100000012666,
+          "samples": [
+            153.55499999970198
+          ],
+          "bytes": 5243197,
+          "submissions": 0
+        },
+        "encoder": {
+          "rows": 100,
+          "scale": 15,
+          "buildMs": 6289.549999998882,
+          "setupMs": 470.68500000052154,
+          "warmMs": 2390.199999999255,
+          "samples": [
+            1085.8950000014156
+          ],
+          "bytes": 33999173,
+          "submissions": 0
+        }
+      }
+    },
+    {
+      "backend": "wasm",
+      "precision": "q4",
+      "threads": 4,
+      "status": "deadline",
+      "stages": {},
+      "stage": "decoder"
+    }
+  ],
+  "device": {
+    "schema": 1,
+    "version": 1,
+    "status": "complete",
+    "wasm": {
+      "available": true,
+      "simd": true,
+      "threads": true
+    },
+    "webgpu": {
+      "status": "unavailable",
+      "reason": "no-adapter"
+    },
+    "cpu": {
+      "status": "measured",
+      "value": {
+        "setupMs": 0.015000000596046448,
+        "workingSetBytes": 16384,
+        "javascript": {
+          "status": "measured",
+          "value": {
+            "unit": "elements/s",
+            "samples": [
+              14793679.459234506,
+              182044443.80395207,
+              168041026.18677062
+            ],
+            "min": 14793679.459234506,
+            "max": 182044443.80395207,
+            "median": 168041026.18677062
+          }
+        },
+        "wasmScalar": {
+          "status": "measured",
+          "value": {
+            "unit": "elements/s",
+            "samples": [
+              364088889.49170524,
+              304818604.8624256,
+              451972409.38057375
+            ],
+            "min": 304818604.8624256,
+            "max": 451972409.38057375,
+            "median": 364088889.49170524
+          }
+        },
+        "wasmSimd": {
+          "status": "measured",
+          "value": {
+            "unit": "elements/s",
+            "samples": [
+              862138540.5564845,
+              547559268.9188521,
+              462437045.1887743
+            ],
+            "min": 462437045.1887743,
+            "max": 862138540.5564845,
+            "median": 547559268.9188521
+          }
+        }
+      }
+    },
+    "gpu": {
+      "status": "unavailable",
+      "reason": "no-adapter"
+    },
+    "logicalProcessors": {
+      "status": "reported",
+      "value": 5
+    }
+  },
+  "projections": [
+    {
+      "model": "large-v3",
+      "backend": "wasm",
+      "threads": 4,
+      "encoder": "q8",
+      "decoder": "q8",
+      "windowSeconds": 20,
+      "tokens": 60,
+      "encoderMs": 823802.4000003934,
+      "decoderMs": 470672.1035170553,
+      "componentRtf": 64.72372517587243,
+      "evidence": "uncalibrated",
+      "loadVerified": false
+    },
+    {
+      "model": "large-v3-turbo",
+      "backend": "wasm",
+      "threads": 4,
+      "encoder": "q8",
+      "decoder": "q8",
+      "windowSeconds": 20,
+      "tokens": 60,
+      "encoderMs": 823802.4000003934,
+      "decoderMs": 69444.00351639815,
+      "componentRtf": 44.662320175839575,
+      "evidence": "uncalibrated",
+      "loadVerified": false
+    },
+    {
+      "model": "large-v3",
+      "backend": "wasm",
+      "threads": 1,
+      "encoder": "q8",
+      "decoder": "q8",
+      "windowSeconds": 20,
+      "tokens": 60,
+      "encoderMs": 521229.6000006795,
+      "decoderMs": 545342.7109879255,
+      "componentRtf": 53.32861554943025,
+      "evidence": "uncalibrated",
+      "loadVerified": false
+    },
+    {
+      "model": "large-v3-turbo",
+      "backend": "wasm",
+      "threads": 1,
+      "encoder": "q8",
+      "decoder": "q8",
+      "windowSeconds": 20,
+      "tokens": 60,
+      "encoderMs": 521229.6000006795,
+      "decoderMs": 170249.11098632967,
+      "componentRtf": 34.57393554935045,
+      "evidence": "uncalibrated",
+      "loadVerified": false
+    }
+  ],
+  "elapsedMs": 60023.324999999255,
+  "status": "partial",
+  "context": "Shared Linux VM during concurrent native and browser inference. Not a calibrated estimate."
+}

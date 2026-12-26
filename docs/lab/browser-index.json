@@ -1,0 +1,502 @@
+{
+  "schema": 1,
+  "scope": "diagnostic only; score each window policy separately; split and joined reuse the same speech",
+  "scoring": "worst observed equal-language mean WER across unique outcomes; ties share a sample tier; no speed input",
+  "corpus": "FLEURS test nl_nl + en_us",
+  "ids": [
+    "10042455874761876908",
+    "1004717084892689357",
+    "10152288169439514825",
+    "1003119935936341070",
+    "10052240106321793346",
+    "10197164397713068203"
+  ],
+  "words": [
+    53,
+    55
+  ],
+  "groups": {
+    "joined": [
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+        "target": "wasm",
+        "precision": "q8",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            2,
+            4
+          ]
+        ],
+        "macroWER": 0.055232,
+        "sampleTier": 1,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+        "target": "webgpu",
+        "precision": "q8",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            2,
+            4
+          ]
+        ],
+        "macroWER": 0.055232,
+        "sampleTier": 1,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+        "target": "webgpu",
+        "precision": "q8",
+        "requestedThreads": 8,
+        "editsNL_EN": [
+          [
+            2,
+            4
+          ]
+        ],
+        "macroWER": 0.055232,
+        "sampleTier": 1,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "wrapper",
+        "runtime": "browser-whisper 2.0.0",
+        "revision": "main (wrapper default)",
+        "target": "auto",
+        "precision": "q8",
+        "requestedThreads": null,
+        "editsNL_EN": [
+          [
+            2,
+            4
+          ]
+        ],
+        "macroWER": 0.055232,
+        "sampleTier": 1,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+        "target": "wasm",
+        "precision": "q8",
+        "requestedThreads": 8,
+        "editsNL_EN": [
+          [
+            2,
+            4
+          ]
+        ],
+        "macroWER": 0.055232,
+        "sampleTier": 1,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+        "target": "wasm",
+        "precision": "q8",
+        "requestedThreads": 6,
+        "editsNL_EN": [
+          [
+            2,
+            4
+          ]
+        ],
+        "macroWER": 0.055232,
+        "sampleTier": 1,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+        "target": "wasm",
+        "precision": "q8",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            2,
+            5
+          ]
+        ],
+        "macroWER": 0.064322,
+        "sampleTier": 2,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+        "target": "wasm",
+        "precision": "q8",
+        "requestedThreads": 8,
+        "editsNL_EN": [
+          [
+            2,
+            5
+          ]
+        ],
+        "macroWER": 0.064322,
+        "sampleTier": 2,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+        "target": "webgpu",
+        "precision": "q4",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            2,
+            5
+          ]
+        ],
+        "macroWER": 0.064322,
+        "sampleTier": 2,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+        "target": "wasm",
+        "precision": "q4",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            2,
+            5
+          ]
+        ],
+        "macroWER": 0.064322,
+        "sampleTier": 2,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+        "target": "webgpu",
+        "precision": "fp16",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            2,
+            5
+          ]
+        ],
+        "macroWER": 0.064322,
+        "sampleTier": 2,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+        "target": "webgpu",
+        "precision": "q4f16",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            2,
+            6
+          ]
+        ],
+        "macroWER": 0.073413,
+        "sampleTier": 3,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+        "target": "webgpu",
+        "precision": "fp16 → q4f16",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            3,
+            5
+          ]
+        ],
+        "macroWER": 0.073756,
+        "sampleTier": 4,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+        "target": "webgpu",
+        "precision": "q4",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            3,
+            6
+          ]
+        ],
+        "macroWER": 0.082847,
+        "sampleTier": 5,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+        "target": "wasm",
+        "precision": "q4",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            3,
+            6
+          ]
+        ],
+        "macroWER": 0.082847,
+        "sampleTier": 5,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+        "target": "webgpu",
+        "precision": "q4f16",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            3,
+            6
+          ]
+        ],
+        "macroWER": 0.082847,
+        "sampleTier": 5,
+        "validatedTier": null
+      }
+    ],
+    "joined-paced": [
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+        "target": "webgpu",
+        "precision": "fp16",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            2,
+            5
+          ]
+        ],
+        "macroWER": 0.064322,
+        "sampleTier": 1,
+        "validatedTier": null
+      }
+    ],
+    "split-paced": [
+      {
+        "checkpoint": "large-v3",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+        "target": "webgpu",
+        "precision": "fp16 → q4f16",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            2,
+            4
+          ]
+        ],
+        "macroWER": 0.055232,
+        "sampleTier": 1,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+        "target": "webgpu",
+        "precision": "fp16",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            2,
+            5
+          ]
+        ],
+        "macroWER": 0.064322,
+        "sampleTier": 2,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3-turbo",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "360ebcde2559d60bb474678be3c1de9ef347d01a",
+        "target": "webgpu",
+        "precision": "q4f16",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            2,
+            5
+          ]
+        ],
+        "macroWER": 0.064322,
+        "sampleTier": 2,
+        "validatedTier": null
+      },
+      {
+        "checkpoint": "large-v3",
+        "engine": "direct",
+        "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+        "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+        "target": "webgpu",
+        "precision": "q4f16",
+        "requestedThreads": 4,
+        "editsNL_EN": [
+          [
+            3,
+            5
+          ]
+        ],
+        "macroWER": 0.073756,
+        "sampleTier": 3,
+        "validatedTier": null
+      }
+    ]
+  },
+  "unscored": [
+    {
+      "checkpoint": "large-v3",
+      "engine": "direct",
+      "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+      "revision": null,
+      "target": "webgpu",
+      "precision": "fp16",
+      "requestedThreads": 4,
+      "mode": "joined",
+      "status": "failed",
+      "reason": "model or runtime load failed"
+    },
+    {
+      "checkpoint": "large-v3",
+      "engine": "direct",
+      "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+      "revision": null,
+      "target": "webgpu",
+      "precision": "q4f16 → fp16",
+      "requestedThreads": 4,
+      "mode": "joined",
+      "status": "failed",
+      "reason": "model or runtime load failed"
+    },
+    {
+      "checkpoint": "large-v3",
+      "engine": "direct",
+      "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+      "revision": null,
+      "target": "webgpu",
+      "precision": "fp16",
+      "requestedThreads": 4,
+      "mode": "split-paced",
+      "status": "failed",
+      "reason": "model or runtime load failed"
+    },
+    {
+      "checkpoint": "large-v3",
+      "engine": "direct",
+      "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+      "revision": null,
+      "target": "webgpu",
+      "precision": "q4f16 → fp16",
+      "requestedThreads": 4,
+      "mode": "split-paced",
+      "status": "failed",
+      "reason": "model or runtime load failed"
+    },
+    {
+      "checkpoint": "large-v3-turbo",
+      "engine": "direct",
+      "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+      "revision": null,
+      "target": "webnn-npu",
+      "precision": "fp16",
+      "requestedThreads": 4,
+      "mode": "joined",
+      "status": "unsupported",
+      "reason": "WebNN unavailable for requested target"
+    },
+    {
+      "checkpoint": "large-v3-turbo",
+      "engine": "direct",
+      "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+      "revision": null,
+      "target": "webnn-gpu",
+      "precision": "fp16",
+      "requestedThreads": 4,
+      "mode": "joined",
+      "status": "unsupported",
+      "reason": "WebNN unavailable for requested target"
+    },
+    {
+      "checkpoint": "large-v3-turbo",
+      "engine": "direct",
+      "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+      "revision": null,
+      "target": "webnn-cpu",
+      "precision": "fp16",
+      "requestedThreads": 4,
+      "mode": "joined",
+      "status": "unsupported",
+      "reason": "WebNN unavailable for requested target"
+    },
+    {
+      "checkpoint": "large-v3",
+      "engine": "direct",
+      "runtime": "Transformers.js 4.3.1 / ORT Web 1.31.0-dev.20260914-8d85527a0",
+      "revision": null,
+      "target": "webgpu",
+      "precision": "fp32",
+      "requestedThreads": 4,
+      "mode": "preflight",
+      "status": "untested",
+      "reason": "FP32 skipped · both external files exceed the 2 GiB loader budget"
+    }
+  ]
+}

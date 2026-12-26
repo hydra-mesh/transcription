@@ -1,0 +1,58 @@
+# Phase 1 • quality selection and compute measurements
+
+[Compute lab](https://hydra-mesh.github.io/transcription/parallel/probe.html) · [Real speech](https://hydra-mesh.github.io/transcription/parallel/?series=3) · [RTF examples](../README.md#interpreting-rtf) · [Proposed contract](../research/contract.ts)
+
+## Decision boundary
+
+The research question is which candidates deserve a real load on each laptop. The scheduler owns eligibility, placement and failover. It can ask for more candidates if its risk budget changes. An estimated RTF of 0.9 and a sustained measurement of 0.9 under matching contention carry different evidence. Require a working session, acceptable throughput for the actual language and stride, bounded lag and sufficient resource margin. Then prefer the highest supported quality tier. Use speed or availability of a free GPU to break ties. If nothing qualifies, report the gap. A large speed advantage should never offset inferior transcription once both candidates meet the same requirements.
+
+Keep a catalog key for model revision and export, runtime version, actual execution path, encoder and decoder precision, prompt policy, language, decoding, window and stride. Cache local costs separately with hardware, browser, isolation, WASM threads, runtime build, background load and probe version. Invalidate affected estimates on changes and after repeated drift. Backend equivalence needs output checks on paired inputs. A model's name or weight count cannot establish it.
+
+### Evidence for ranking
+
+- [Browser evidence](lab/browser-index.json) covers the earlier Windows tests on six FLEURS test utterances. Each matched condition receives a descriptive sample tier from equal-language mean WER. Repeats do not increase the sample size. If outcomes differ, use the worse observed pair. Speed, load, failures and unsupported targets never enter the ranking. A missing measurement has no quality score. Rebuild with python research/browser_index.py followed by the four complete exports (manual, laptop, series 2, series 3). The index omits device identifiers, timing, audio and text.
+- [Linux browser results](BENCHMARK-REPORT.md) cover a smaller matched subset and direct, wrapper and whisper.cpp adapters. [Native controls](quality/README.md) independently vary precision and decoding on additional material. Keep these strata separate. CPU-native results cannot certify a browser backend.
+- Before a general ranking, freeze a held-out set of separate speakers, rooms and campaigns. Reserve unseen fantasy names, negative names, quiet turns and interruption points. Report language-specific word and character edits, exact name recall and false insertions, switch accuracy, deletions at boundaries, repeated words, and false speech in silence. Check paired differences with resampling by independent session. Keep indistinguishable profiles tied, and any untested revision unranked. Treat a whole missing turn or invented speech as a separate review flag even if the mean is favorable. Neither repeated audio nor a prompt containing the answer counts as independent evidence.
+- The [TypeScript file](../research/contract.ts) describes an exchange format only. It has no production implementation. The experiment dispatches browser-local events and exports a file on request. It sends nothing to a peer. Hydra can eventually use peer-network for the subset of aggregates needed for scheduling.
+
+## Synthetic layer experiment
+
+Open **Start profile** once. The existing [device-profiler](https://github.com/hydra-mesh/device-profiler) demo module runs on the same origin. The test requests quick mode with a 2.5 s budget and no storage benchmark. It uses reported WASM SIMD and shared-memory support, reported logical processors, and non-software adapter features. The probe checks the adapter again and requires GPU submissions for GPU samples. With no suitable GPU, there are zero GPU jobs. No speech or pretrained weights are fetched on this path. Runtime JS and WASM downloads still matter on a cold cache.
+
+The profiler already measures scalar and SIMD affine throughput, memory touches, GPU copy and FP32 updates. The added experiment tests matrix products at Whisper dimensions, INT8 dynamic quantization, packed Q4 MatMulNBits with block size 32, FP16, FP32, softmax, attention and thread scaling. These are candidates for generic benchmarks upstream. The layer topology, token assumptions and extrapolation belong here. No other repository was modified.
+
+Each job has a fresh worker and sequential ORT sessions. A deterministic generator emits ONNX graphs with local nonzero synthetic weights. Tensor dimensions follow the two checkpoints. Repeated tiles bound initialization cost. Each component has a separate warm-up and up to five timed passes. Output readback must produce finite, nonempty, nonzero data. The time limit includes runtime startup. Partial measurements and unsupported paths must be kept separate. The default 60 s deadline is best effort when a tab is throttled. Cancel terminates the worker. **Export JSON** recovers partial data.
+
+| Component | Probe | Multiplier in the example |
+|---|---|---|
+| Encoder | 1,500 frames, width 1,280, 20 heads, full self-attention, 5,120-wide feed-forward | 32 |
+| Decoder | one step, 63 past positions, one self and one cross attention, residual and feed-forward | generated tokens × 32 for full or × 4 for Turbo |
+| Cross KV | one 1,280 → 2,560 projection for 1,500 frames | decoder layers, once per window |
+| Vocabulary | 4,096 logits at width 1,280 | tokens × 51,866 / 4,096 |
+
+Example component RTF divides the sum of these median times by the window duration. The UI uses 60 steps and 20 seconds of new audio, with no overlap. For an overlapping design the divisor must be new audio per stride. Compare token counts for Dutch with the actual speech task. Different decoder depths share timings only as a hypothesis. A real production cost also involves convolutions, layer normalization, token selection, prefix handling, output copies, variable caches, per-layer weights, operator fusion and runtime overhead. The probe cannot establish total memory fit, thermal stability, actual latency or numerical quality. The vocabulary projection scales only approximately. Even a submitted GPU workload may contain WASM operations.
+
+### Calibration protocol
+
+1. On each target browser run the lab, then the real matched profiles in series 2 and 3. Record idle and concurrent loads separately. Repeat on battery and mains where relevant. Include failures in the feasibility denominator.
+2. Collect actual emitted steps, new audio seconds, busy time, session creation, cache state and observed lag. A 60-token hypothetical window alone cannot label a real measurement. Keep predicted and observed data from the same time and load regime together.
+3. Fit any correction separately per runtime and backend with whole laptops held out. Report absolute RTF error, upper prediction bound coverage and the count of predictions below 1 whose measured RTF exceeds 1. Never choose a production threshold using the evaluation laptops.
+4. Until that calibration holds, synthetic output only prioritizes real validation. Recheck a real model after download and under sustained traffic. The scheduler can request another subset instead of rerunning every precision. The experimental UI permits selecting a backend and a precision subset. If the decoder warm-up exceeds 75 ms or the first stage exceeds 5 s, the probe times 100 encoder queries against 1,500 keys and 100 cross-projection frames. It multiplies these two times by 15. Extra concatenation and dispatch overhead can bias this estimate high. The raw times, row counts and scale factors remain in the JSON.
+
+## Monitoring
+
+During the real speech benchmark, listen for **hydra:whisper** on window. Updates arrive after results, every two seconds during work, and on exit. The recent RTF divides total time over the last three windows by their audio duration. Unprocessed seconds in paced replays includes partial and in-flight windows. Unpaced input has no live backlog. Lag begins at scheduled window end. End-to-end delay also includes window formation. These experimental results do not imply segment commitment or replay recovery.
+
+The compute lab emits **hydra:benchmark** on stage changes. Its JSON includes device-profiler monitoring while synthetic jobs run. Pressure and timing observations may be unavailable. Keep monitoring separate from ASR decisions. This phase implements no Hydra session lifecycle or cross-device broadcasting.
+
+## Full FP16 decoder isolation
+
+[Headless evidence](lab/decoder-wasm.json) shows that the verified 1,815,335,624-byte merged decoder loaded alone in Chromium on WASM with one thread. A local mirror served the exact pinned file. Streaming into a preallocated Uint8Array took about 151 seconds and session creation a further 149 seconds under heavy host contention. ORT reported 131 inputs and 129 outputs and released the session. These times are diagnostic only. This experiment did not run inference, test the combined encoder and decoder or reproduce the owner's WebGPU path.
+
+The optional second button in the lab runs this diagnostic separately and may download 1.82 GB. Keep the first attempt on WebGPU with streaming and disabled optimization, then vary one field at a time. Compare response allocation, byte count and session creation. The browser reads the previous cache if accessible. A size check is not a cryptographic integrity check. A worker exit or navigation can prevent export. Use the same input and build for comparisons. The earlier series 3 failures do not identify their underlying cause.
+
+Reproduce locally with npm ci --ignore-scripts, npm test and npm run build. Serve site over localhost and supply the device-profiler demo's built module at /device-profiler/device-profiler.js. Use python research/test_lab.py with the resulting /parallel/probe.html URL. For decoder-only reproduction run python research/decoder_check.py PATH_TO_VERIFIED_DECODER stream disabled. Python harnesses require Playwright and Chromium. Model metadata and upstream SHA-256 are in [precision-assets.json](precision-assets.json).
+
+## Initial compute screen
+
+[Chromium, Linux, WASM](lab/synthetic-wasm.json) ran during competing quality jobs on the shared Xeon. The first unscaled attempt timed out at the encoder. With the slow-device path, Q8 completed with four and one thread in the same 60 s run. Q4 stopped at the deadline. The returned status was partial. There were no Whisper weight requests. A test with GPU disabled excluded all WebGPU profiles. This is a functional result on a congested machine. The projected magnitudes are not portable. A single measured sample per expensive stage is insufficient to extrapolate stable performance or select thread counts.

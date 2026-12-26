@@ -1,3 +1,4 @@
+import { observation } from './observations.js'
 import {
   windowProfiles,
   laptopProfiles,
@@ -224,6 +225,17 @@ async function runProfile(opts, clips, signal, step) {
     clips: [],
   }
 
+  let received = () => null
+  function notify() {
+    const detail = observation(
+      opts,
+      report.clips,
+      report.status ?? stage,
+      received(),
+    )
+    window.dispatchEvent(new CustomEvent('hydra:whisper', { detail }))
+  }
+  const heartbeat = setInterval(notify, 2000)
   function ask(data) {
     signal.throwIfAborted()
     return new Promise((resolve, reject) => {
@@ -297,6 +309,12 @@ async function runProfile(opts, clips, signal, step) {
         elapsed = 0
       const count =
         clips.length * (paced && opts.mode !== 'split-paced' ? 4 : 1)
+      if (paced) {
+        const total =
+          (clips.reduce((n, c) => n + c.pcm.length / 16000, 0) * count) /
+          clips.length
+        received = () => Math.min(total, (performance.now() - start) / 1000)
+      }
       for (let i = 0; i < count; i++) {
         signal.throwIfAborted()
         const { id, language, reference, pcm } = clips[i % clips.length]
@@ -340,6 +358,7 @@ async function runProfile(opts, clips, signal, step) {
           ...score(reference, value),
         })
         report.rtf = elapsed / (audio * 1000)
+        notify()
         el('details').textContent = JSON.stringify(report, null, 2)
         if (paced) report.maxLagMs = Math.max(report.maxLagMs || 0, lagMs)
         if (lagMs > 60000) throw Error('Stopped at 60 s backlog limit')
@@ -424,6 +443,8 @@ async function runProfile(opts, clips, signal, step) {
     error.colSpan = 5
     error.textContent = signal.aborted ? 'Cancelled' : String(e)
   } finally {
+    clearInterval(heartbeat)
+    notify()
     worker?.terminate()
     worker = null
     results.push(report)

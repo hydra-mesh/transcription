@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Whisper compute lab · Hydra Mesh</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font: 16px/1.55 system-ui;
+      background: #f3f5f2;
+      color: #132f33;
+      margin: 5vh auto;
+      padding: 0 4%;
+      max-width: 1070px;
+    }
+    header {
+      letter-spacing: 2px;
+      color: #007562;
+      font: bold 13px monospace;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.04;
+      margin: 0.48em 0;
+    }
+    section {
+      background: white;
+      border: 1px solid #c9d6d3;
+      border-radius: 14px;
+      padding: 1.3rem;
+      margin-top: 1rem;
+    }
+    button,
+    select {
+      font: inherit;
+      background: #e6eeed;
+      color: inherit;
+      border: 0;
+      border-radius: 7px;
+      padding: 0.65rem 0.85rem;
+      margin: 0.5rem 0.3rem 0.5rem 0;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:first-of-type {
+      background: #007562;
+      color: white;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    a,
+    output {
+      color: #006b5b;
+    }
+    output {
+      display: block;
+      font-weight: 600;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 23rem;
+      overflow: auto;
+    }
+    td,
+    th {
+      padding: 0.4rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid #e6eeed;
+    }
+    table {
+      width: 100%;
+      font-variant-numeric: tabular-nums;
+    }
+    p {
+      max-width: 80ch;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+    }
+  </style>
+  <header>HYDRA MESH / PHASE 01</header>
+  <h1>Whisper compute lab</h1>
+  <p>
+    Run locally generated ONNX layers on this browser. No Whisper weights,
+    speech or microphone required. The first run downloads the runtime. Keep
+    this tab visible.
+  </p>
+  <section>
+    <h2>01 · Synthetic layers</h2>
+    <p>
+      Up to 60 seconds. Runs supported profiles in sequence, with an automatic
+      JSON download. Estimates cover selected operations only. They cannot
+      establish accuracy, model fit or real-time performance.
+    </p>
+    <label
+      >Target
+      <select id="target">
+        <option value="all">All available</option>
+        <option value="wasm">WASM only</option>
+        <option value="webgpu">WebGPU only</option>
+      </select></label
+    >
+    <label
+      >Precision
+      <select id="precision">
+        <option value="all">All compatible</option>
+        <option value="half">FP16 and Q4F16</option>
+        <option value="fp16">FP16</option>
+        <option value="q4f16">Q4F16</option>
+        <option value="q8">Q8</option>
+        <option value="q4">Q4</option>
+        <option value="fp32">FP32</option>
+      </select></label
+    >
+    <button id="go">Start profile</button
+    ><button id="stop" disabled>Cancel</button
+    ><button id="save" disabled>Export JSON</button>
+    <output id="status" aria-live="polite">Ready</output>
+    <div style="overflow: auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Backend</th>
+            <th>Precision</th>
+            <th>Threads</th>
+            <th>Encoder layer</th>
+            <th>Decoder layer</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p>
+      Layer times exclude setup. A synthetic decoder step uses a 64-token
+      context. ≈ marks extrapolation from 100 of 1,500 frames. See the JSON for
+      the separate cross-attention and vocabulary probes and example projections
+      at 20 seconds and 60 tokens.
+    </p>
+  </section>
+  <section>
+    <h2>02 · Optional Large V3 decoder diagnostic</h2>
+    <p>
+      Independent of profiling. Loads the real FP16 decoder alone. Requires up
+      to 1.82 GB download and several GB of temporary memory. Close other heavy
+      applications. The isolated test checks initialization only. Cache is read
+      if available.
+    </p>
+    <select aria-label="Decoder device" id="device">
+      <option value="webgpu">WebGPU</option>
+      <option value="wasm">WASM</option>
+    </select>
+    <select aria-label="Reader" id="method">
+      <option value="stream">Stream to preallocated buffer</option>
+      <option value="arrayBuffer">Response arrayBuffer</option>
+    </select>
+    <select aria-label="Graph optimizations" id="optimizations">
+      <option value="disabled">Disable graph optimization</option>
+      <option value="all">Default optimization</option>
+    </select>
+    <button id="diagnose">Test real decoder</button
+    ><button id="end" disabled>Cancel</button>
+    <output id="diagnostic" aria-live="polite">Idle</output>
+  </section>
+  <details>
+    <summary>JSON preview</summary>
+    <pre id="result"></pre>
+  </details>
+  <p>
+    <a href="./?series=3">Real speech benchmark</a> ·
+    <a
+      href="https://github.com/hydra-mesh/transcription/blob/main/docs/PROFILING.md"
+      >Methods and limits</a
+    >
+  </p>
+  <script type="module" src="./lab.js"></script>
+</html>

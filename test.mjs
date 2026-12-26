@@ -99,3 +99,46 @@ assert.deepEqual(
   ['webnn-npu', 'webnn-gpu', 'webnn-cpu'],
 )
 assert.equal(windows.at(-1).mode, 'preflight')
+
+const { plans, scenarios, median } = await import('./bench/estimator.js')
+const cpuOnly = { wasm: { simd: true }, webgpu: { status: 'unavailable' } }
+assert.deepEqual(
+  plans(cpuOnly, 4).map((p) => p.threads),
+  [4, 1, 4],
+)
+assert.equal(
+  plans(
+    { ...cpuOnly, webgpu: { value: { acceleration: 'software' } } },
+    1,
+  ).some((p) => p.backend === 'webgpu'),
+  false,
+)
+const perfStages = Object.fromEntries(
+  ['encoder', 'decoder', 'head', 'cross'].map((k) => [k, { samples: [2] }]),
+)
+const probes = ['fp16', 'q4f16'].map((precision) => ({
+  backend: 'webgpu',
+  threads: 4,
+  precision,
+  stages: perfStages,
+  status: 'complete',
+}))
+assert.equal(scenarios(probes).length, 8)
+assert.equal(scenarios(probes)[0].encoderMs, 64)
+assert.equal(scenarios(probes)[0].loadVerified, false)
+assert.equal(scenarios([{ ...probes[0], status: 'deadline' }]).length, 0)
+assert.equal(median([3, 5, 1, 6]), 4)
+assert.throws(() => scenarios(probes, 0))
+const { observation } = await import('./bench/observations.js')
+const stat = observation(
+  {},
+  [
+    { seconds: 4, ms: 2000 },
+    { seconds: 6, ms: 1000 },
+  ],
+  'replay',
+  11,
+)
+assert.equal(stat.unprocessedSeconds, 1)
+assert.equal(stat.rtf, 0.3)
+assert.equal(observation({}, [], 'load').recentRtf, null)

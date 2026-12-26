@@ -13,3 +13,9 @@ sed '/<html lang="en">/a\  <base href="../" />' bench/index.html > site/parallel
 mv site/isolate.js site/parallel/isolate.js
 cp -r site/worker.js site/ort-* site/cpp site/wrapper.js site/transformers.min.js site/parallel/
 cp research/load.js site/parallel/load.js
+cp node_modules/onnxruntime-web/dist/ort.webgpu.min.mjs site/parallel/
+cp bench/{probe-worker,synthetic}.js site/parallel/
+cp bench/diagnose.js site/parallel/
+cp bench/{probe.html,lab.js,estimator.js} site/parallel/
+# The lab uses the org's existing device-profiler demo module on the same origin.
+# For local development place that built module at /device-profiler/device-profiler.js.
