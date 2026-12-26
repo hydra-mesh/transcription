@@ -20,6 +20,8 @@ Start with [phase 1 of the implementation assignment](docs/IMPLEMENTATION-NOTES.
 
 ## Phase 1 • choosing for quality
 
+[Verified context, joint defaults and storage ownership](docs/INTEGRATION.md)
+
 [Run the compute lab](https://hydra-mesh.github.io/transcription/parallel/probe.html) · [Profiling experiments](docs/PROFILING.md) · [Paired quality index](docs/quality/INDEX.md) · [Quality protocol](docs/quality/README.md) · [Proposed TypeScript contract](research/contract.ts)
 
 Rank configurations by recognition quality on matched, relevant speech. Let the scheduler set acceptable lag, uncertainty and real-time margin for the current workload. Compare speed within a quality tier after checking eligibility. Synthetic layers provide hints about relative compute costs. A device still needs to load the real model and demonstrate sustained throughput before qualification.

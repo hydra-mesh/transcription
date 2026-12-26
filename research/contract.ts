@@ -77,3 +77,19 @@ export type ProfileRequest = {
 export type ExperimentalProfile = (
   request: ProfileRequest,
 ) => Promise<readonly Candidate[]>
+
+// Phase 1 application input. See docs/INTEGRATION.md for trust and lifecycle.
+export interface TranscriptionContext {
+  /** Approved background prose. May be longer than the model prompt. */
+  text?: string
+  vocabulary?: {
+    /** Canonical spelling of a word or phrase. */
+    term: string
+    /** Relative importance from 0 to 1. Proposed default 0.5. */
+    priority?: number
+    /** Optional hint for adapters with pronunciation support. */
+    pronunciation?: string
+  }[]
+  /** Expected languages, for example ['nl', 'en']. */
+  languages?: string[]
+}
