@@ -166,19 +166,27 @@ async function load({
   }
 }
 
-// Keep the series 3 decoding settings constant for both test languages.
-async function infer({ pcm, language }) {
+// Keep series 4 defaults and expose segment timing for series 5.
+async function infer({ pcm, language, timestamps = true, details = false }) {
   stage = 'inference'
   const before = submissions
   const out = await pipe(pcm, {
     language,
     task: 'transcribe',
-    return_timestamps: true,
+    return_timestamps: timestamps,
     num_beams: 1,
     do_sample: false,
   })
   if (submissions === before)
     throw Error('No WebGPU queue submissions during inference')
+  if (details)
+    return {
+      value: out.text,
+      timestamps,
+      segments: timestamps
+        ? (out.chunks ?? []).map(({ text, timestamp }) => ({ text, timestamp }))
+        : null,
+    }
   return out.text
 }
 
@@ -188,7 +196,8 @@ self.onmessage = async ({ data }) => {
   const before = submissions
   let result
   try {
-    result = { value: data.pcm ? await infer(data) : await load(data) }
+    const value = data.pcm ? await infer(data) : await load(data)
+    result = data.pcm && data.details ? value : { value }
   } catch (e) {
     result = {
       error: String(e)

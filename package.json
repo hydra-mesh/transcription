@@ -7,7 +7,7 @@
   "private": true,
   "scripts": {
     "build": "bash build.sh",
-    "test": "node test.mjs && node --check bench/worker.js && node --check bench/app.js && node --check bench/fp16.js && node --check bench/fp16-worker.js"
+    "test": "node test.mjs && node --check bench/worker.js && node --check bench/app.js && node --check bench/fp16.js && node --check bench/fp16-worker.js && node --check bench/series5.js"
   },
   "type": "module"
 }

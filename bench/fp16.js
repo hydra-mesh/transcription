@@ -1,9 +1,11 @@
+import { plan, series5 } from './series5.js'
 import { joinClips, order } from '../windows.js'
 import { score } from '../score.js'
 
 /** Find a control on the series page. */
 const el = (id) => document.getElementById(id)
-const key = 'hydra.series4.v1'
+const fifth = document.documentElement.dataset.series === '5'
+const key = fifth ? 'hydra.series5.v1' : 'hydra.series4.v1'
 let report, controller
 
 /** Keep only the latest diagnostic checkpoint, including incomplete attempts. */
@@ -14,8 +16,19 @@ function render(message) {
   for (const row of report.attempts) {
     const item = document.createElement('li')
     item.textContent =
-      row.order + ' · ' + row.status + (row.error ? ' · ' + row.error : '')
+      (fifth
+        ? row.optimizations +
+          ' · timestamps ' +
+          (row.timestamps ? 'on' : 'off') +
+          ' · ' +
+          row.sequence[0].toUpperCase() +
+          ' first'
+        : row.order) +
+      ' · ' +
+      row.status +
+      (row.error ? ' · ' + row.error : '')
     for (const c of row.clips) {
+      if (fifth && c.status !== 'completed') continue
       item.textContent +=
         ' · ' +
         c.language.toUpperCase() +
@@ -44,7 +57,11 @@ function recover() {
     if (report.status === 'running') {
       report.status = 'interrupted'
       for (const row of report.attempts)
-        if (row.status === 'running') row.status = 'interrupted'
+        if (row.status === 'running') {
+          row.status = 'interrupted'
+          for (const clip of row.clips)
+            if (clip.status === 'running') clip.status = 'interrupted'
+        }
     }
     render('Previous run · ' + report.status + ' · export before restarting')
   } catch {
@@ -100,7 +117,13 @@ function request(worker, message, row, signal, isolated = false) {
     worker.onmessage = ({ data }) => {
       if (isolated ? !data.done : 'progress' in data) {
         row.lastProgress = data
-        render(row.order + ' · ' + (data.progress || data.stage))
+        render(
+          (fifth
+            ? 'Session ' + row.session + '/' + report.plan.length
+            : row.order) +
+            ' · ' +
+            (data.progress || data.stage),
+        )
       } else finish(data)
     }
     worker.postMessage(message)
@@ -172,10 +195,11 @@ async function start() {
   el('start').disabled = true
   el('stop').disabled = false
   report = {
-    series: 4,
+    series: fifth ? 5 : 4,
+    plan: fifth ? plan() : undefined,
     runtime: 'Transformers.js 4.3.1 · ONNX Runtime Web',
     revision: '3b6257ad5e67aa523c7c07f4fea04d445eecc4a6',
-    optimizations: 'disabled',
+    optimizations: fifth ? undefined : 'disabled',
     threads: 1,
     model: 'large-v3',
     precision: 'fp16',
@@ -188,21 +212,30 @@ async function start() {
   render('Checking audio')
   try {
     const clips = await windows(signal)
-    for (const mode of ['decoder-first', 'encoder-first', 'decoder-only']) {
-      signal.throwIfAborted()
-      const status = await attempt(mode, clips, signal)
-      if (status !== 'load failed' || mode === 'decoder-only') {
-        report.status = status
-        break
+    if (fifth)
+      report.status = await series5(clips, signal, report, render, request)
+    else
+      for (const mode of ['decoder-first', 'encoder-first', 'decoder-only']) {
+        signal.throwIfAborted()
+        const status = await attempt(mode, clips, signal)
+        if (status !== 'load failed' || mode === 'decoder-only') {
+          report.status = status
+          break
+        }
       }
-    }
   } catch (error) {
     report.status = signal.aborted ? 'stopped' : 'fixture failed'
     report.error = String(error)
   } finally {
     el('start').disabled = false
     el('stop').disabled = true
-    render(report.status + ' · export JSON')
+    render(
+      report.status +
+        (fifth
+          ? ' · JSON download requested. Use Export JSON if needed.'
+          : ' · export JSON'),
+    )
+    if (fifth) save()
   }
 }
 
@@ -212,7 +245,7 @@ function save() {
   link.href = URL.createObjectURL(
     new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }),
   )
-  link.download = 'whisper-series-4.json'
+  link.download = fifth ? 'whisper-series-5.json' : 'whisper-series-4.json'
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 1000)
 }

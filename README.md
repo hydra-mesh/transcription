@@ -6,6 +6,8 @@ Turn live speech into text on the device that receives the audio. The planned Ty
 
 ## Try it in your browser
 
+- [Series 5 · Dutch accuracy](https://hydra-mesh.github.io/transcription/parallel/series5.html) compares repeated transcripts, language order, timestamps and graph optimizations in one JSON download.
+
 - [Series 4 · Large V3 FP16](https://hydra-mesh.github.io/transcription/parallel/fp16.html) tests loading and recognition on WebGPU. Read the [download and memory notes](bench/README.md) first.
 - [Compare configurations](https://hydra-mesh.github.io/transcription/) on Dutch and English recordings.
 - [Review the options](research/README.md) and [earlier measurements](docs/BENCHMARK-REPORT.md).

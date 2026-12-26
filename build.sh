@@ -19,7 +19,7 @@ cp bench/diagnose.js site/parallel/
 cp bench/{probe.html,lab.js,estimator.js} site/parallel/
 # The lab uses the org's existing device-profiler demo module on the same origin.
 # For local development place that built module at /device-profiler/device-profiler.js.
-cp bench/{fp16.html,fp16.js,fp16-worker.js} site/parallel/
+cp bench/{fp16.html,fp16.js,fp16-worker.js,series5.js,series5.html} site/parallel/
 # The lab hooks the exact session factory in the pinned browser bundle.
 bundle=node_modules/@huggingface/transformers/dist/transformers.js
 grep -q 'var InferenceSession2 = ONNX.InferenceSession;' "$bundle"

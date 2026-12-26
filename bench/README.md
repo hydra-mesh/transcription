@@ -1,5 +1,25 @@
 # Browser experiments
 
+## Series 5 · reproduce the Dutch error
+
+[Start series 5](https://hydra-mesh.github.io/transcription/parallel/series5.html) in the same Edge profile as series 4. Keep this tab visible. The previous run reported 31 edits on 53 Dutch words and 4 on 55 English words. These numbers alone cannot tell us whether words were omitted, substituted or repeated.
+
+The [plan](series5.js) starts six fresh workers sequentially with the same full FP16 model and decoder-first loader. Each sequence runs twice in its worker.
+
+| Sessions | First pair | Segment timestamps | ORT optimizations |
+|---|---|---|---|
+| 1 and 2 | NL then EN, EN then NL | On | Disabled |
+| 3 and 4 | NL then EN, EN then NL | Off | Disabled |
+| 5 and 6 | NL then EN | On | Basic, then all |
+
+Compare session 1 with 2 for order, 1 with 3 and 2 with 4 for timestamps, and 1 with 5 and 6 for graph optimizations. Compare repeated passes within each session. Fresh workers reset model state. Browser caches, temperature and background load can still change across the series. These are repeated observations of the same audio.
+
+The automatic JSON download includes raw public test transcripts, references, available timestamp segments, WER, timing, WebGPU submissions and failed attempts. Empty output counts as omissions. The page uses a separate sessionStorage checkpoint and no microphone. Export manually if the automatic download is blocked. After a reload, export before restarting. Each session can read 3.09 GB from cache or fetch it again. Without cached weights, allow up to 18.6 GB for the series.
+
+Run `python research/test_series5.py http://localhost:8000/parallel/series5.html` after the local build described below. It uses actual WAVs and worker logic with simulated model sessions to check the matrix, transcripts, error recovery, cancellation and single-file download.
+
+## Series 4 · loading
+
 [Series 4](https://hydra-mesh.github.io/transcription/parallel/fp16.html) checks whether full Large V3 FP16 can load and transcribe both languages on WebGPU. Close other memory-heavy tabs, keep the page visible and select **Start series 4**. Export one JSON file when the page stops, even after a failure. No microphone or transcript is exported. A cold attempt fetches up to 3.09 GB of model weights. All retries together can transfer about 8 GB. The worker reads existing cache entries. It avoids writing a second copy of newly fetched graphs.
 
 ## What happens during series 4?
