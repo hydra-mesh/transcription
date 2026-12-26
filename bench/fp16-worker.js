@@ -4,6 +4,8 @@ const id = 'onnx-community/whisper-large-v3-ONNX'
 const root = 'https://huggingface.co/'
 const base = root + id + '/resolve/' + revision + '/onnx/'
 const sizes = new Map([
+  [base + 'encoder_model_q4f16.onnx', 369947724],
+  [base + 'decoder_model_merged_q4f16.onnx', 609555323],
   [base + 'encoder_model_fp16.onnx', 1274316249],
   [base + 'decoder_model_merged_fp16.onnx', 1815335624],
 ])
@@ -47,7 +49,7 @@ async function preflight() {
 }
 
 // Reuse series 3 cache entries. Never clone or cache newly fetched GB-sized bodies.
-async function readFile(url, init, graph, fetchFile, cache) {
+async function readFile(url, init, graph, fetchFile, cache, edit) {
   const started = performance.now()
   const name = graph.name
   report('fetch', 'Opening ' + name)
@@ -57,7 +59,7 @@ async function readFile(url, init, graph, fetchFile, cache) {
   if (response.status !== 200 || !response.body)
     throw Error(name + ' HTTP ' + response.status)
   report('allocate', 'Allocating ' + name)
-  const data = new Uint8Array(graph.expected)
+  const data = new Uint8Array(graph.expected + (edit?.delta ?? 0))
   const reader = response.body.getReader()
   report('stream', 'Reading ' + name)
   for (;;) {
@@ -75,13 +77,14 @@ async function readFile(url, init, graph, fetchFile, cache) {
       )
   }
   if (graph.bytes !== graph.expected) throw Error(name + ' incomplete')
+  if (edit) await edit.apply(data)
   graph.readMs = performance.now() - started
   return data.buffer
 }
 
 // Transformers.js 4.3.1 serializes ORT creation but fetches both graphs in parallel.
 // Defer even opening the second response until the first session exists.
-async function serialize(env, LabSession, order) {
+async function serialize(env, LabSession, order, lab) {
   const cache = await self.caches?.open(env.cacheKey).catch(() => undefined)
   env.useBrowserCache = false
   const fetchFile = env.fetch
@@ -102,22 +105,32 @@ async function serialize(env, LabSession, order) {
     const name = url.slice(base.length)
     if (!name.startsWith(first)) await gate
     const graph = { name, expected: sizes.get(url), bytes: 0 }
+    const edit = name.startsWith('encoder') ? lab?.edit : null
+    if (edit) graph.patchedBytes = graph.expected + edit.delta
     graphs.push(graph)
     return {
       status: 200,
       // Supply the one pinned-size allocation without Response(buffer) copying it.
-      arrayBuffer: () => readFile(url, init, graph, fetchFile, cache),
+      arrayBuffer: () => readFile(url, init, graph, fetchFile, cache, edit),
     }
   }
   const create = LabSession.create.bind(LabSession)
   // Instrument only the two Whisper graphs. ORT may also build small helper graphs.
   LabSession.create = async (buffer, options) => {
     const graph = graphs.at(-1)
-    if (!graph || buffer.byteLength !== graph.expected)
+    if (!graph || buffer.byteLength !== (graph.patchedBytes ?? graph.expected))
       return create(buffer, options)
     report('compile', 'Creating session for ' + graph.name)
     const start = performance.now()
+    const encoder = graph.name.startsWith('encoder')
+    if (lab) {
+      graph.optimization = encoder
+        ? lab.settings.encoderOptimization
+        : lab.settings.decoderOptimization
+      options = { ...options, graphOptimizationLevel: graph.optimization }
+    }
     const session = await create(buffer, options)
+    if (lab) lab.observe(session, encoder)
     graph.compileMs = performance.now() - start
     report('compiled', 'Ready: ' + graph.name)
     unlock()
@@ -125,8 +138,9 @@ async function serialize(env, LabSession, order) {
   }
 }
 
-// Load the pinned multilingual full checkpoint. Never substitute Turbo or Q4.
+// Load the pinned multilingual full checkpoint. Only the series 7 lab can explicitly request mixed precision.
 async function load({
+  lab,
   threads = 1,
   optimizations = 'disabled',
   order = 'decoder-first',
@@ -138,20 +152,24 @@ async function load({
     !['disabled', 'basic', 'extended', 'all'].includes(optimizations)
   )
     throw Error('Invalid load configuration')
-  const { pipeline, env, LabSession } = await import(
-    './transformers-fp16.js?v=6'
-  )
+  const { pipeline, env, LabSession } =
+    await import('./transformers-fp16.js?v=6')
   env.allowLocalModels = false
   env.remoteHost = root
   // Pin discovery too. The pipeline metadata probe otherwise resolves config on main.
   env.remotePathTemplate = '{model}/resolve/' + revision + '/'
   env.backends.onnx.wasm.numThreads = threads
   env.backends.onnx.wasm.wasmPaths = new URL('./', import.meta.url).href
-  await serialize(env, LabSession, order)
+  await serialize(env, LabSession, order, lab)
   pipe = await pipeline('automatic-speech-recognition', id, {
     revision,
     device: 'webgpu',
-    dtype: 'fp16',
+    dtype: lab
+      ? {
+          encoder_model: lab.settings.encoder,
+          decoder_model_merged: lab.settings.decoder,
+        }
+      : 'fp16',
     session_options: { graphOptimizationLevel: optimizations },
   })
   if (graphs.length !== 2 || graphs.some((g) => g.compileMs == null))
@@ -218,4 +236,14 @@ self.onmessage = async ({ data }) => {
 }
 
 // Expose the same pipeline and queue counter to the numerical comparison worker.
-export { load, pipe, submissions, revision, stage }
+export {
+  preflight,
+  readFile,
+  sizes,
+  base,
+  load,
+  pipe,
+  submissions,
+  revision,
+  stage,
+}

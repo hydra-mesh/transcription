@@ -1,4 +1,4 @@
-import { load, pipe, submissions, revision, stage } from './fp16-worker.js?v=6'
+import { load, pipe, submissions, revision, stage } from './fp16-worker.js?v=7'
 import { score } from '../score.js'
 
 /** Hash the bytes, including all float32 mantissa bits. */

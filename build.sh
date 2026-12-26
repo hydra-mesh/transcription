@@ -29,3 +29,6 @@ printf '\n// Hydra phase 1 exposes the session factory for sequential graph load
 printf '\nexport { encoder_forward as labEncode, getPastKeyValues as labCache };\n' >> site/parallel/transformers-fp16.js
 cp bench/{series6.html,series6.js,trace.js} site/parallel/
 cp research/series6/{cpu.json,*.bin} site/parallel/
+node_modules/.bin/tsc --skipLibCheck config/index.ts --target ES2022 --module ESNext --strict --outDir site/parallel/config
+cp bench/{series7.html,series7.js,sweep-worker.js,plan.js,edits.js} site/parallel/
+cp research/series7/{patches.bin,samples.bin} site/parallel/

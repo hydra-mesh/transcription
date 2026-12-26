@@ -1,4 +1,5 @@
 /** Phase 1 design only. A configured recognizer would own one stream at a time. */
+import type { Settings, Overrides } from '../../config/index.js'
 import type { TranscriptionContext } from '../contract.js'
 
 /** One continuous mono stream. The epoch changes on a clock or privacy reset. */
@@ -59,6 +60,8 @@ export interface StreamOptions {
 }
 
 export interface StreamingRecognizer {
+  /** Resolved once before loading. Persist alongside the integration run. */
+  readonly settings: Settings
   /** Pull frames in order, flush on normal EOF and release run state on exit. */
   transcribe(
     input: AsyncIterable<AudioFrame>,
@@ -71,3 +74,8 @@ export interface StreamingRecognizer {
   /** Cancel any active stream and release worker and model resources. */
   dispose(): Promise<void>
 }
+
+/** Apply one recipe per stream instance. Context stays outside the recipe. */
+export type CreateRecognizer = (
+  transcription?: Overrides,
+) => Promise<StreamingRecognizer>

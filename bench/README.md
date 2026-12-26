@@ -1,5 +1,9 @@
 # Browser experiments
 
+## Series 7 · automated investigation
+
+[Start series 7](https://hydra-mesh.github.io/transcription/parallel/series7.html) for the automated follow-up to series 6. See [measurements, controls and limits](../research/series7/README.md).
+
 ## Series 6 · compare intermediate values
 
 [Run series 6](https://hydra-mesh.github.io/transcription/parallel/series6.html) on the same laptop. A single worker compares Dutch features, encoder states and three forced decoder traces, then transcribes freely. See [the reference and interpretation](../research/series6/README.md).

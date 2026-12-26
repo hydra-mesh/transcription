@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-series="7">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Large V3 FP16 · Series 7</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 820px;
+      margin: 6vh auto;
+      padding: 0 22px;
+      background: #f3f5f2;
+      color: #132f33;
+      font: 16px/1.55 system-ui;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+    }
+    a {
+      color: #006b5b;
+    }
+    h1 {
+      font-size: clamp(34px, 6vw, 56px);
+      letter-spacing: -0.05em;
+      line-height: 1.06;
+      margin: 34px 0 16px;
+    }
+    section {
+      padding: 22px;
+      border: 1px solid #cad6d0;
+      background: white;
+      border-radius: 16px;
+      margin: 24px 0;
+    }
+    button {
+      color: white;
+      background: #006b5b;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #e2ebe6;
+      color: #677570;
+      cursor: default;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #stop:enabled {
+      background: #934227;
+    }
+    #status {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+    }
+    small {
+      display: block;
+      color: #475f5e;
+    }
+    li {
+      margin: 8px 0;
+    }
+  </style>
+  <header>HYDRA MESH / SERIES 07 <a href="../">All tests</a></header>
+  <h1>Large V3 · from layers to words</h1>
+  <p>
+    One WebGPU run checks the Dutch regression, tests precision changes and
+    compares the strongest candidates on more Dutch and English speech.
+  </p>
+  <section>
+    <nav>
+      <button id="start">Start series 7</button
+      ><button id="resume" hidden>Resume</button
+      ><button id="stop" disabled>Stop</button
+      ><button id="save" disabled>Export JSON</button>
+    </nav>
+    <p id="status" role="status">
+      Ready · physical WebGPU with shader-f16 required
+    </p>
+    <progress
+      id="steps"
+      max="3600"
+      value="0"
+      style="width: 100%; accent-color: #006b5b"
+    ></progress>
+    <small id="elapsed"
+      >Up to 60 minutes · keep this tab visible and on AC power.</small
+    >
+    <ol id="rows"></ol>
+  </section>
+  <p>
+    Use the same browser profile. Missing weights are cached locally (up to 4.1
+    GB). The time bar shows the budget used. The run can finish early. A failed
+    trial is recorded and the next one starts automatically.
+  </p>
+  <p>
+    No microphone or uploads. This tab saves progress between trials. After
+    reloading, resume or export your results. One JSON file downloads at the
+    end, including public transcripts and errors.
+  </p>
+  <details>
+    <summary>Test design</summary>
+    <p>
+      Compare the encoder against CPU samples, cross encoder and decoder
+      precision, change one graph at a time, then test timestamps, language,
+      windows and input levels. Rank by mean Dutch and English word error rate.
+      The two leading graph configurations advance to separate recordings.
+      Timings with injected CPU data are for diagnosis only.
+    </p>
+  </details>
+  <script type="module" src="./series7.js"></script>
+</html>

@@ -6,6 +6,8 @@ Turn live speech into text on the device that receives the audio. The planned Ty
 
 ## Try it in your browser
 
+- [Series 7 · one-click WebGPU investigation](https://hydra-mesh.github.io/transcription/parallel/series7.html) compares Large V3 graph settings and tests finalists on separate Dutch and English audio. [Typed defaults and overrides](config/README.md) · [Test design](research/series7/README.md)
+
 - [Series 6 · Dutch numerical comparison](https://hydra-mesh.github.io/transcription/parallel/series6.html) compares WebGPU and CPU at each decoder step.
 
 - [Series 5 · Dutch accuracy](https://hydra-mesh.github.io/transcription/parallel/series5.html) compares repeated transcripts, language order, timestamps and graph optimizations in one JSON download.
