@@ -1,22 +1,15 @@
-# transcription
+# Hydra transcription
 
-Browser-first, resource-aware Whisper transcription with CPU and WebGPU acceleration and continuous audio streaming.
+Turn live speech into text on the device that receives the audio. The planned TypeScript library accepts a stream of timestamped mono audio and emits confirmed text as people speak. It has one [streaming interface](research/streaming/README.md). Audio files for testing use the same flow of frames.
 
-Part of the [Hydra Mesh](https://github.com/hydra-mesh) ecosystem; usable as a standalone JavaScript/TypeScript library.
+**Current status.** Browser experiments and research contracts are available. The production library has not shipped. We have selected **Transformers.js** for Whisper. It handles preprocessing, tokenizer and decoding, and uses ONNX Runtime Web to execute the model. The same application can select WebGPU or CPU via WASM per device. The owner still needs to select the production model and precision profiles.
 
-## Goal
+## Try it in your browser
 
-Turn timestamped mono PCM into accurate, committed transcript segments locally, without installing native software or sending speech to an external service. Qualify multilingual Whisper **large-v3** and **large-v3-turbo** with CPU/WASM and WebGPU, configurable precision, CPU threads, best-effort memory budgets, model lifecycle and cached artifacts. Provide useful workload measurements and explicit errors to an external scheduler. Audio and transcripts remain volatile; only model/runtime artifacts may be cached.
-
-## Status
-
-**Phase 1 • [Benchmark report](docs/BENCHMARK-REPORT.md).** Browser experiments and native quality controls only. Hardware qualification is incomplete and the runtime and profiles await the owner’s decision.
-
-- [Implementation assignment and candidate libraries](docs/IMPLEMENTATION-NOTES.md)
-- Experimental benchmark: https://hydra-mesh.github.io/transcription/
-- Related modules: [audio-fusion](https://github.com/hydra-mesh/audio-fusion), [device-profiler](https://github.com/hydra-mesh/device-profiler), [peer-network](https://github.com/hydra-mesh/peer-network).
-
-Start with [phase 1 of the implementation assignment](docs/IMPLEMENTATION-NOTES.md#execution-order-and-owner-decision). Benchmark the candidates using the [Dutch and English test material](docs/IMPLEMENTATION-NOTES.md#6-reproducible-benchmarks-and-datasets), publish the benchmark page and present the results and recommendation to the owner. Stop and wait for the owner’s explicit choice of runtime and profiles. Phase 2 delivers the selected library, automated tests and verified GitHub installation and API examples.
+- [Series 4 · Large V3 FP16](https://hydra-mesh.github.io/transcription/parallel/fp16.html) tests loading and recognition on WebGPU. Read the [download and memory notes](bench/README.md) first.
+- [Compare configurations](https://hydra-mesh.github.io/transcription/) on Dutch and English recordings.
+- [Review the options](research/README.md) and [earlier measurements](docs/BENCHMARK-REPORT.md).
+- [Implementation brief](docs/IMPLEMENTATION-NOTES.md) and [Hydra Mesh](https://github.com/hydra-mesh).
 
 ## Phase 1 • choosing for quality
 

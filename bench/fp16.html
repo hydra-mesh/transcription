@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Large V3 FP16 · Series 4</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 820px;
+      margin: 6vh auto;
+      padding: 0 22px;
+      background: #f3f5f2;
+      color: #132f33;
+      font: 16px/1.55 system-ui;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+    }
+    a {
+      color: #006b5b;
+    }
+    h1 {
+      font-size: clamp(34px, 6vw, 56px);
+      letter-spacing: -0.05em;
+      line-height: 1.06;
+      margin: 34px 0 16px;
+    }
+    section {
+      padding: 22px;
+      border: 1px solid #cad6d0;
+      background: white;
+      border-radius: 16px;
+      margin: 24px 0;
+    }
+    button {
+      color: white;
+      background: #006b5b;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #e2ebe6;
+      color: #677570;
+      cursor: default;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #stop:enabled {
+      background: #934227;
+    }
+    #status {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+    }
+    small {
+      display: block;
+      color: #475f5e;
+    }
+    li {
+      margin: 8px 0;
+    }
+  </style>
+  <header>HYDRA MESH / SERIES 04 <a href="../">All tests</a></header>
+  <h1>Whisper Large V3 FP16</h1>
+  <p>
+    Can this browser load both FP16 graphs on WebGPU and transcribe Dutch and
+    English? This test uses the full Large V3 model.
+  </p>
+  <section>
+    <nav>
+      <button id="start">Start series 4</button
+      ><button id="stop" disabled>Stop</button
+      ><button id="save" disabled>Export JSON</button>
+    </nav>
+    <p id="status" role="status">
+      Ready · physical WebGPU with shader-f16 required
+    </p>
+    <ol id="rows"></ol>
+    <small
+      >Keep this tab visible. Close other GPU-heavy tabs first. The first
+      download is about 3.1 GB from Hugging Face. Retries can bring the total to
+      8 GB. High memory use may close the tab. Reload this page in the same tab
+      to try to recover the last checkpoint.</small
+    >
+  </section>
+  <p>
+    The decoder loads first, with graph optimizations disabled. If loading
+    fails, a fresh worker tries the opposite order. If neither loads, the last
+    check isolates the decoder. A successful load still needs both speech tests.
+  </p>
+  <p>
+    The test uses six public FLEURS recordings from series 3. No microphone.
+    Results stay in this tab until you export them. Existing model cache entries
+    are reused.
+  </p>
+  <details>
+    <summary>Diagnostic details</summary>
+    <pre id="details"></pre>
+  </details>
+  <p><a href="probe.html">Compute lab and individual decoder checks</a></p>
+  <script type="module" src="./fp16.js"></script>
+</html>

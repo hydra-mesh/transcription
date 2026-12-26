@@ -19,3 +19,9 @@ cp bench/diagnose.js site/parallel/
 cp bench/{probe.html,lab.js,estimator.js} site/parallel/
 # The lab uses the org's existing device-profiler demo module on the same origin.
 # For local development place that built module at /device-profiler/device-profiler.js.
+cp bench/{fp16.html,fp16.js,fp16-worker.js} site/parallel/
+# The lab hooks the exact session factory in the pinned browser bundle.
+bundle=node_modules/@huggingface/transformers/dist/transformers.js
+grep -q 'var InferenceSession2 = ONNX.InferenceSession;' "$bundle"
+cp "$bundle" site/parallel/transformers-fp16.js
+printf '\n// Hydra phase 1 exposes the session factory for sequential graph loading.\nexport { InferenceSession2 as LabSession };\n' >> site/parallel/transformers-fp16.js
