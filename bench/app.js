@@ -7,7 +7,7 @@ import {
   replayProfile,
 } from './suite.js?v=3'
 import { compete } from './competition.js'
-import { order, joinClips } from './windows.js'
+import { order, joinClips, matchLevel } from './windows.js?v=2'
 import { score } from './score.js'
 const el = (id) => document.getElementById(id)
 const status = (t) => (el('status').textContent = t)
@@ -17,10 +17,9 @@ let worker,
   exportRows = results
 const settings = () =>
   Object.fromEntries(
-    [...document.querySelectorAll('#custom select, #load')].map((s) => [
-      s.id,
-      s.value,
-    ]),
+    [...document.querySelectorAll('#custom select, #load, #decoding')].map(
+      (s) => [s.id, s.value],
+    ),
   )
 const parallel = location.pathname.includes('/parallel/')
 async function isolation() {
@@ -149,6 +148,10 @@ function refresh() {
     el('device').value = 'auto'
     el('model').value = 'large-v3-turbo'
   }
+  el('timeBox').hidden = suite || cpp || wrapper
+  for (const opt of Array.from(el('dtype').options).slice(3))
+    opt.disabled = wrapper || cpp
+  if (wrapper && el('dtype').selectedIndex > 2) el('dtype').value = 'q8'
   if (cpp) el('dtype').value = 'q5_0'
   else if (dtype === 'q5_0') el('dtype').value = 'q8'
   el('dtype').options[2].disabled = !cpp
@@ -165,7 +168,13 @@ function refresh() {
       ? full
         ? 1822
         : 1085
-      : null
+      : {
+          fp16: full ? 3090 : 1619,
+          q4f16: full ? 980 : 563,
+          q4: full ? 1222 : 759,
+          'fp16:q4f16': full ? 1884 : 1468,
+          'q4f16:fp16': full ? 2185 : 714,
+        }[el('dtype').value]
   el('info').textContent = suite
     ? second || third
       ? (isolated ? 'Isolated' : 'Single thread') +
@@ -187,10 +196,14 @@ refresh()
 el('start').disabled = false
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 async function prepare(mode, signal) {
+  const extended = ['paired', 'balanced', 'individual'].includes(mode)
   const manifest = await (
-    await fetch('test.json', { cache: 'no-store', signal })
+    await fetch(extended ? 'paired.json' : 'test.json', {
+      cache: 'no-store',
+      signal,
+    })
   ).json()
-  let clips = order(mode).map((i) => manifest[i])
+  let clips = extended ? manifest.flat() : order(mode).map((i) => manifest[i])
   const ctx = new OfflineAudioContext(1, 1, 16000)
   for (const f of clips) {
     const bytes = await (
@@ -204,7 +217,10 @@ async function prepare(mode, signal) {
     )
       throw Error('Fixture integrity failure')
     f.pcm = (await ctx.decodeAudioData(bytes)).getChannelData(0)
+    if (mode === 'balanced') f.pcm = matchLevel(f.pcm)
   }
+  if (mode === 'paired' || mode === 'balanced')
+    return manifest.map((group) => joinClips(group, [group[0].language])[0])
   if (mode === 'joined') clips = joinClips(clips)
   return clips
 }
@@ -291,7 +307,7 @@ async function runProfile(opts, clips, signal, step) {
     }
     update('Loading model and runtime…')
     worker = new Worker(
-      parallel ? './parallel/worker.js?v=7' : './worker.js?v=7',
+      parallel ? './parallel/worker.js?v=9' : './worker.js?v=9',
       {
         type: 'module',
       },
@@ -383,7 +399,8 @@ async function runProfile(opts, clips, signal, step) {
         ' / ' +
         opts.mode +
         ' / ' +
-        opts.load,
+        opts.load +
+        (opts.decoding ? ' / ' + opts.decoding : ''),
       (load.ms / 1000).toFixed(1) + ' s',
     ]
     for (const lang of ['nl', 'en']) {
@@ -454,6 +471,11 @@ async function runProfile(opts, clips, signal, step) {
 }
 async function benchmark() {
   const opts = settings()
+  if (opts.engine !== 'direct') delete opts.decoding
+  if (opts.dtype.includes(':')) {
+    const [encoder_model, decoder_model_merged] = opts.dtype.split(':')
+    opts.dtype = { encoder_model, decoder_model_merged }
+  }
   opts.threads = Number(opts.threads)
   const suite = el('plan').value !== 'single'
   const second = el('plan').value === 'precision'

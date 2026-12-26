@@ -142,3 +142,6 @@ const stat = observation(
 assert.equal(stat.unprocessedSeconds, 1)
 assert.equal(stat.rtf, 0.3)
 assert.equal(observation({}, [], 'load').recentRtf, null)
+const { matchLevel } = await import('./bench/windows.js')
+assert.ok(Math.abs(matchLevel(Float32Array.of(0.5, -0.5))[0] - 0.02) < 1e-8)
+assert.equal(matchLevel(Float32Array.of(0))[0], 0)

@@ -1,5 +1,5 @@
 let infer, gpuFeatures, webnn
-async function load({ engine, model, device, threads, dtype }) {
+async function load({ engine, model, device, threads, dtype, decoding }) {
   const turbo = model.endsWith('turbo')
   const revision =
     engine === 'cpp'
@@ -173,7 +173,7 @@ async function load({ engine, model, device, threads, dtype }) {
     const out = await pipe(pcm, {
       language,
       task: 'transcribe',
-      return_timestamps: true,
+      return_timestamps: decoding !== 'plain',
       num_beams: 1,
       do_sample: false,
     })

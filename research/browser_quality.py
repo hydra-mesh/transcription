@@ -76,11 +76,18 @@ with sync_playwright() as pw:
         .replace(
             "https://huggingface.co/", f"http://127.0.0.1:{server.server_port}/hf/"
         )
-        .replace("return_timestamps: true", "return_timestamps: self.timestamps")
+        .replace(
+            "return_timestamps: decoding !== 'plain'",
+            "return_timestamps: self.timestamps",
+        )
         .replace(
             "const start = performance.now()",
             "self.timestamps=data.timestamps; const start = performance.now()",
         )
+    )
+    assert (
+        "return_timestamps: self.timestamps" in src
+        and "self.timestamps=data.timestamps" in src
     )
     page.goto(f"http://127.0.0.1:{server.server_port}/")
     page.evaluate("""async()=>{

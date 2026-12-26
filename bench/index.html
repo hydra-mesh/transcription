@@ -173,6 +173,10 @@
           <option>q8</option>
           <option>q4</option>
           <option>q5_0</option>
+          <option>fp16</option>
+          <option>q4f16</option>
+          <option value="fp16:q4f16">FP16 → Q4F16</option>
+          <option value="q4f16:fp16">Q4F16 → FP16</option>
         </select></label
       >
       <label
@@ -191,10 +195,23 @@
           <option value="joined">Joined · 20.52 + 25.08 s</option>
           <option value="split">Same audio · 6 clips</option>
           <option value="all">Holdout · 8 clips</option>
+          <option value="paired">Quality · 16 new joined windows</option>
+          <option value="balanced">
+            Quality · same windows, each recording at RMS 0.02
+          </option>
+          <option value="individual">
+            Quality · same recordings individually
+          </option>
           <option value="stream">Paced replay · 4 cycles</option>
         </select></label
       >
     </div>
+    <label id="timeBox"
+      >Direct decoding<select id="decoding">
+        <option value="segments">Segment timestamps</option>
+        <option value="plain">No timestamps</option>
+      </select></label
+    >
     <div id="loadBox">
       <label
         >Concurrent load<select id="load">
@@ -241,5 +258,5 @@
       >Method &amp; source</a
     ></small
   >
-  <script type="module" src="app.js?v=8"></script>
+  <script type="module" src="app.js?v=9"></script>
 </html>

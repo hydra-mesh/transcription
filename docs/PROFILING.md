@@ -56,3 +56,16 @@ Reproduce locally with npm ci --ignore-scripts, npm test and npm run build. Serv
 ## Initial compute screen
 
 [Chromium, Linux, WASM](lab/synthetic-wasm.json) ran during competing quality jobs on the shared Xeon. The first unscaled attempt timed out at the encoder. With the slow-device path, Q8 completed with four and one thread in the same 60 s run. Q4 stopped at the deadline. The returned status was partial. There were no Whisper weight requests. A test with GPU disabled excluded all WebGPU profiles. This is a functional result on a congested machine. The projected magnitudes are not portable. A single measured sample per expensive stage is insufficient to extrapolate stable performance or select thread counts.
+
+## Replicating the public quality controls across browsers
+
+Choose **Single configuration** on the parallel benchmark or open the [standard benchmark](https://hydra-mesh.github.io/transcription/). In the direct runtime select a fixed checkpoint, backend, precision and thread count. Use **Quality** under Input. The three variants share 42 FLEURS utterances in [frozen order](../bench/groups.json), extracted from the same pinned test split. Each of the 16 concatenated windows is at most 30 seconds. No private dialogue is served. Keep the decoding option fixed for the initial comparison. Export JSON after each run.
+
+1. Joined uses the original gain, with abrupt changes at recording boundaries.
+2. Matched gain uses the same joins and scales each constituent recording to RMS 0.02 using its entire waveform. This post-hoc control assumes known boundaries and cannot act as a streaming gain policy.
+3. Individual uses the original recordings separately. Compare the sum of errors with joined results, holding the word denominator fixed.
+4. Repeat with segment timestamps disabled to isolate decoding. The option only applies to the direct adapter.
+
+The initial Windows six-utterance pilot has a 41.6 dB RMS range within its English window and 3.9 dB in Dutch. In the extended set five of eight English windows span more than 30 dB. A low combined WER can hide a lost quiet turn. Keep unmodified and level-matched results separate and inspect deletions. A new gain policy for actual meetings belongs in the audio evaluation with audio-fusion.
+
+[Q4 targeted run](lab/synthetic-q4.json) completed in 38.92 s in a separate live-page check with no ONNX weight requests. A targeted request avoids losing lower-priority measurements to the shared deadline. The 42 recordings total 390.58 seconds and 972 normalized reference words. The loader check verifies sample order and denominators using simulated ASR and must be kept separate from quality results.

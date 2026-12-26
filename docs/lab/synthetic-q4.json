@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "isolated": true,
+  "ort": "1.31.0-dev.20260914-8d85527a0",
+  "rows": [
+    {
+      "backend": "wasm",
+      "precision": "q4",
+      "threads": 4,
+      "status": "complete",
+      "stages": {
+        "decoder": {
+          "rows": 1,
+          "scale": 1,
+          "buildMs": 4294.529999999329,
+          "setupMs": 17761.28500000015,
+          "warmMs": 1945.0050000008196,
+          "samples": [
+            1069.0200000014156
+          ],
+          "bytes": 30343649,
+          "submissions": 0
+        },
+        "cross": {
+          "rows": 100,
+          "scale": 15,
+          "buildMs": 582.054999999702,
+          "setupMs": 33.17499999888241,
+          "warmMs": 378.9750000014901,
+          "samples": [
+            339.910000000149
+          ],
+          "bytes": 2048229,
+          "submissions": 0
+        },
+        "head": {
+          "rows": 1,
+          "scale": 1,
+          "buildMs": 696.214999999851,
+          "setupMs": 63.94999999925494,
+          "warmMs": 203.125,
+          "samples": [
+            122.64000000059605
+          ],
+          "bytes": 3277032,
+          "submissions": 0
+        },
+        "encoder": {
+          "rows": 100,
+          "scale": 15,
+          "buildMs": 3018.574999999255,
+          "setupMs": 482.17500000074506,
+          "warmMs": 2540.9799999985844,
+          "samples": [
+            2179.7099999990314
+          ],
+          "bytes": 26625784,
+          "submissions": 0
+        }
+      }
+    }
+  ],
+  "device": {
+    "schema": 1,
+    "version": 1,
+    "status": "complete",
+    "wasm": {
+      "available": true,
+      "simd": true,
+      "threads": true
+    },
+    "webgpu": {
+      "status": "unavailable",
+      "reason": "no-adapter"
+    },
+    "cpu": {
+      "status": "measured",
+      "value": {
+        "setupMs": 0.02499999850988388,
+        "workingSetBytes": 16384,
+        "javascript": {
+          "status": "measured",
+          "value": {
+            "unit": "elements/s",
+            "samples": [
+              34952533.333333336,
+              82435220.13351183,
+              5642359.0184019655
+            ],
+            "min": 5642359.0184019655,
+            "max": 82435220.13351183,
+            "warnings": [
+              "short-interval",
+              "high-spread"
+            ],
+            "median": 34952533.333333336
+          }
+        },
+        "wasmScalar": {
+          "status": "measured",
+          "value": {
+            "unit": "elements/s",
+            "samples": [
+              312076191.9155683,
+              37025988.70991633,
+              304818604.8624256
+            ],
+            "min": 37025988.70991633,
+            "max": 312076191.9155683,
+            "warnings": [
+              "short-interval",
+              "high-spread"
+            ],
+            "median": 304818604.8624256
+          }
+        },
+        "wasmSimd": {
+          "status": "measured",
+          "value": {
+            "unit": "elements/s",
+            "samples": [
+              452459978.4468463,
+              855980408.0981883,
+              1355187076.4508915
+            ],
+            "min": 452459978.4468463,
+            "max": 1355187076.4508915,
+            "warnings": [
+              "high-spread"
+            ],
+            "median": 855980408.0981883
+          }
+        }
+      }
+    },
+    "gpu": {
+      "status": "unavailable",
+      "reason": "no-adapter"
+    },
+    "logicalProcessors": {
+      "status": "reported",
+      "value": 5
+    }
+  },
+  "requested": {
+    "target": "wasm",
+    "precision": "q4"
+  },
+  "projections": [
+    {
+      "model": "large-v3",
+      "backend": "wasm",
+      "threads": 4,
+      "encoder": "q4",
+      "decoder": "q4",
+      "windowSeconds": 20,
+      "tokens": 60,
+      "encoderMs": 1046260.7999995351,
+      "decoderMs": 2308851.6585969925,
+      "componentRtf": 167.7556229298264,
+      "evidence": "uncalibrated",
+      "loadVerified": false
+    },
+    {
+      "model": "large-v3-turbo",
+      "backend": "wasm",
+      "threads": 4,
+      "encoder": "q4",
+      "decoder": "q4",
+      "windowSeconds": 20,
+      "tokens": 60,
+      "encoderMs": 1046260.7999995351,
+      "decoderMs": 370135.85859455157,
+      "componentRtf": 70.81983292970433,
+      "evidence": "uncalibrated",
+      "loadVerified": false
+    }
+  ],
+  "elapsedMs": 38918.645000001416,
+  "status": "complete",
+  "context": "Live lab WASM Q4 only with concurrent quality jobs, no pretrained weights"
+}
