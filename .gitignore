@@ -3,3 +3,6 @@ site/
 .replay/
 *-test.tsv
 *-test.tar.gz
+
+__pycache__/
+*.pyc

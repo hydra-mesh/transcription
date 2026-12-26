@@ -1,0 +1,74 @@
+[
+  {
+    "browser": "156.0.8078.79",
+    "sha256": "3041142b357aa6830e3eea8746caf88fa8960a6966fcdfa3b67f7d592a2e6267"
+  },
+  {
+    "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+    "stage": "fetch",
+    "source": null,
+    "backend": "wasm",
+    "method": "stream",
+    "optimizations": "all",
+    "received": 0,
+    "expected": 1815335624,
+    "ms": 10.300000000745058
+  },
+  {
+    "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+    "stage": "allocate",
+    "source": "fetch",
+    "backend": "wasm",
+    "method": "stream",
+    "optimizations": "all",
+    "received": 0,
+    "expected": 1815335624,
+    "ms": 136.59999999776483
+  },
+  {
+    "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+    "stage": "stream",
+    "source": "fetch",
+    "backend": "wasm",
+    "method": "stream",
+    "optimizations": "all",
+    "received": 0,
+    "expected": 1815335624,
+    "ms": 190.89999999850988
+  },
+  {
+    "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+    "stage": "size",
+    "source": "fetch",
+    "backend": "wasm",
+    "method": "stream",
+    "optimizations": "all",
+    "received": 1815335624,
+    "expected": 1815335624,
+    "ms": 71412.09999999776
+  },
+  {
+    "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+    "stage": "compile",
+    "source": "fetch",
+    "backend": "wasm",
+    "method": "stream",
+    "optimizations": "all",
+    "received": 1815335624,
+    "expected": 1815335624,
+    "ms": 71412.09999999776
+  },
+  {
+    "revision": "3b6257ad5e67aa523c7c07f4fea04d445eecc4a6",
+    "stage": "compile",
+    "source": "fetch",
+    "backend": "wasm",
+    "method": "stream",
+    "optimizations": "all",
+    "received": 1815335624,
+    "expected": 1815335624,
+    "ms": 175019.30000000075,
+    "error": "Error: Can't create a session. ERROR_CODE: 6, ERROR_MESSAGE: std::bad_alloc",
+    "done": true
+  }
+]

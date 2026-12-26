@@ -1,0 +1,6850 @@
+{
+  "version": "diagnostic-1",
+  "runtime": "onnxruntime 1.32.0 CPUExecutionProvider",
+  "protocol": "greedy, forced language, no timestamps by default. :prompt uses scripted glossary. :ts enables single-pass segment timestamp masking. :gloss uses shared role-play vocabulary including distractors. :gloss-ts combines both",
+  "balancedReadSpeech": {
+    "cases": {
+      "nl": [
+        "nl1-balanced",
+        "nl2-balanced",
+        "nl3-balanced",
+        "nl4-balanced",
+        "nl5-balanced",
+        "nl6-balanced",
+        "nl7-balanced",
+        "nl8-balanced"
+      ],
+      "en": [
+        "en1-balanced",
+        "en2-balanced",
+        "en3-balanced",
+        "en4-balanced",
+        "en5-balanced",
+        "en6-balanced",
+        "en7-balanced",
+        "en8-balanced"
+      ]
+    },
+    "byProfile": {
+      "full-fp16-fp16": {
+        "byLanguage": {
+          "nl": {
+            "words": 447,
+            "wordErrors": 28,
+            "substitutions": 21,
+            "deletions": 5,
+            "insertions": 2,
+            "extraRepeatedBigrams": 0,
+            "chars": 2453,
+            "charErrors": 47,
+            "wer": 0.06263982102908278,
+            "cer": 0.019160211985324093,
+            "nameCount": 5,
+            "namesPresent": 3,
+            "distractorCount": 35,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 1
+          },
+          "en": {
+            "words": 525,
+            "wordErrors": 29,
+            "substitutions": 24,
+            "deletions": 4,
+            "insertions": 1,
+            "extraRepeatedBigrams": 0,
+            "chars": 2432,
+            "charErrors": 96,
+            "wer": 0.05523809523809524,
+            "cer": 0.039473684210526314,
+            "nameCount": 18,
+            "namesPresent": 14,
+            "distractorCount": 126,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.05893895813358901,
+        "pooled": {
+          "words": 972,
+          "wordErrors": 57,
+          "substitutions": 45,
+          "deletions": 9,
+          "insertions": 3,
+          "extraRepeatedBigrams": 0,
+          "chars": 4885,
+          "charErrors": 143,
+          "wer": 0.05864197530864197,
+          "cer": 0.029273285568065507
+        },
+        "tokenCaps": 0,
+        "observedRank": 1
+      },
+      "full-q8-q8": {
+        "byLanguage": {
+          "nl": {
+            "words": 447,
+            "wordErrors": 30,
+            "substitutions": 23,
+            "deletions": 2,
+            "insertions": 5,
+            "extraRepeatedBigrams": 0,
+            "chars": 2453,
+            "charErrors": 50,
+            "wer": 0.06711409395973154,
+            "cer": 0.020383204239706482,
+            "nameCount": 5,
+            "namesPresent": 2,
+            "distractorCount": 35,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 1
+          },
+          "en": {
+            "words": 525,
+            "wordErrors": 28,
+            "substitutions": 25,
+            "deletions": 2,
+            "insertions": 1,
+            "extraRepeatedBigrams": 0,
+            "chars": 2432,
+            "charErrors": 104,
+            "wer": 0.05333333333333334,
+            "cer": 0.04276315789473684,
+            "nameCount": 18,
+            "namesPresent": 14,
+            "distractorCount": 126,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.06022371364653244,
+        "pooled": {
+          "words": 972,
+          "wordErrors": 58,
+          "substitutions": 48,
+          "deletions": 4,
+          "insertions": 6,
+          "extraRepeatedBigrams": 0,
+          "chars": 4885,
+          "charErrors": 154,
+          "wer": 0.059670781893004114,
+          "cer": 0.031525076765609006
+        },
+        "tokenCaps": 0,
+        "observedRank": 2
+      },
+      "turbo-q4f16-q4f16": {
+        "byLanguage": {
+          "nl": {
+            "words": 447,
+            "wordErrors": 28,
+            "substitutions": 23,
+            "deletions": 1,
+            "insertions": 4,
+            "extraRepeatedBigrams": 0,
+            "chars": 2453,
+            "charErrors": 56,
+            "wer": 0.06263982102908278,
+            "cer": 0.02282918874847126,
+            "nameCount": 5,
+            "namesPresent": 2,
+            "distractorCount": 35,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          },
+          "en": {
+            "words": 525,
+            "wordErrors": 31,
+            "substitutions": 28,
+            "deletions": 2,
+            "insertions": 1,
+            "extraRepeatedBigrams": 0,
+            "chars": 2432,
+            "charErrors": 111,
+            "wer": 0.05904761904761905,
+            "cer": 0.04564144736842105,
+            "nameCount": 18,
+            "namesPresent": 12,
+            "distractorCount": 126,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.06084372003835091,
+        "pooled": {
+          "words": 972,
+          "wordErrors": 59,
+          "substitutions": 51,
+          "deletions": 3,
+          "insertions": 5,
+          "extraRepeatedBigrams": 0,
+          "chars": 4885,
+          "charErrors": 167,
+          "wer": 0.060699588477366256,
+          "cer": 0.034186284544524055
+        },
+        "tokenCaps": 0,
+        "observedRank": 3
+      },
+      "turbo-fp16-fp16": {
+        "byLanguage": {
+          "nl": {
+            "words": 447,
+            "wordErrors": 27,
+            "substitutions": 22,
+            "deletions": 1,
+            "insertions": 4,
+            "extraRepeatedBigrams": 0,
+            "chars": 2453,
+            "charErrors": 51,
+            "wer": 0.06040268456375839,
+            "cer": 0.02079086832450061,
+            "nameCount": 5,
+            "namesPresent": 2,
+            "distractorCount": 35,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          },
+          "en": {
+            "words": 525,
+            "wordErrors": 33,
+            "substitutions": 27,
+            "deletions": 5,
+            "insertions": 1,
+            "extraRepeatedBigrams": 0,
+            "chars": 2432,
+            "charErrors": 110,
+            "wer": 0.06285714285714286,
+            "cer": 0.04523026315789474,
+            "nameCount": 18,
+            "namesPresent": 12,
+            "distractorCount": 126,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.06162991371045062,
+        "pooled": {
+          "words": 972,
+          "wordErrors": 60,
+          "substitutions": 49,
+          "deletions": 6,
+          "insertions": 5,
+          "extraRepeatedBigrams": 0,
+          "chars": 4885,
+          "charErrors": 161,
+          "wer": 0.06172839506172839,
+          "cer": 0.032958034800409416
+        },
+        "tokenCaps": 0,
+        "observedRank": 4
+      },
+      "full-fp16-q4f16": {
+        "byLanguage": {
+          "nl": {
+            "words": 447,
+            "wordErrors": 29,
+            "substitutions": 22,
+            "deletions": 5,
+            "insertions": 2,
+            "extraRepeatedBigrams": 0,
+            "chars": 2453,
+            "charErrors": 52,
+            "wer": 0.06487695749440715,
+            "cer": 0.02119853240929474,
+            "nameCount": 5,
+            "namesPresent": 2,
+            "distractorCount": 35,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 1
+          },
+          "en": {
+            "words": 525,
+            "wordErrors": 31,
+            "substitutions": 26,
+            "deletions": 4,
+            "insertions": 1,
+            "extraRepeatedBigrams": 0,
+            "chars": 2432,
+            "charErrors": 99,
+            "wer": 0.05904761904761905,
+            "cer": 0.04070723684210526,
+            "nameCount": 18,
+            "namesPresent": 13,
+            "distractorCount": 126,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.061962288271013105,
+        "pooled": {
+          "words": 972,
+          "wordErrors": 60,
+          "substitutions": 48,
+          "deletions": 9,
+          "insertions": 3,
+          "extraRepeatedBigrams": 0,
+          "chars": 4885,
+          "charErrors": 151,
+          "wer": 0.06172839506172839,
+          "cer": 0.03091095189355169
+        },
+        "tokenCaps": 0,
+        "observedRank": 5
+      },
+      "full-q4f16-q4f16": {
+        "byLanguage": {
+          "nl": {
+            "words": 447,
+            "wordErrors": 31,
+            "substitutions": 23,
+            "deletions": 4,
+            "insertions": 4,
+            "extraRepeatedBigrams": 0,
+            "chars": 2453,
+            "charErrors": 48,
+            "wer": 0.06935123042505593,
+            "cer": 0.01956787607011822,
+            "nameCount": 5,
+            "namesPresent": 2,
+            "distractorCount": 35,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 1
+          },
+          "en": {
+            "words": 525,
+            "wordErrors": 31,
+            "substitutions": 26,
+            "deletions": 4,
+            "insertions": 1,
+            "extraRepeatedBigrams": 0,
+            "chars": 2432,
+            "charErrors": 99,
+            "wer": 0.05904761904761905,
+            "cer": 0.04070723684210526,
+            "nameCount": 18,
+            "namesPresent": 13,
+            "distractorCount": 126,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.0641994247363375,
+        "pooled": {
+          "words": 972,
+          "wordErrors": 62,
+          "substitutions": 49,
+          "deletions": 8,
+          "insertions": 5,
+          "extraRepeatedBigrams": 0,
+          "chars": 4885,
+          "charErrors": 147,
+          "wer": 0.06378600823045268,
+          "cer": 0.0300921187308086
+        },
+        "tokenCaps": 0,
+        "observedRank": 6
+      },
+      "turbo-q8-q8": {
+        "byLanguage": {
+          "nl": {
+            "words": 447,
+            "wordErrors": 33,
+            "substitutions": 25,
+            "deletions": 3,
+            "insertions": 5,
+            "extraRepeatedBigrams": 0,
+            "chars": 2453,
+            "charErrors": 57,
+            "wer": 0.0738255033557047,
+            "cer": 0.02323685283326539,
+            "nameCount": 5,
+            "namesPresent": 2,
+            "distractorCount": 35,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 1
+          },
+          "en": {
+            "words": 525,
+            "wordErrors": 34,
+            "substitutions": 27,
+            "deletions": 5,
+            "insertions": 2,
+            "extraRepeatedBigrams": 0,
+            "chars": 2432,
+            "charErrors": 110,
+            "wer": 0.06476190476190476,
+            "cer": 0.04523026315789474,
+            "nameCount": 18,
+            "namesPresent": 12,
+            "distractorCount": 126,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.06929370405880472,
+        "pooled": {
+          "words": 972,
+          "wordErrors": 67,
+          "substitutions": 52,
+          "deletions": 8,
+          "insertions": 7,
+          "extraRepeatedBigrams": 0,
+          "chars": 4885,
+          "charErrors": 167,
+          "wer": 0.06893004115226338,
+          "cer": 0.034186284544524055
+        },
+        "tokenCaps": 0,
+        "observedRank": 7
+      }
+    },
+    "comparisons": [
+      {
+        "first": "full-fp16-fp16",
+        "second": "full-fp16-q4f16",
+        "deltaMeanLanguageWer": -0.0030233301374240976,
+        "firstWins": 3,
+        "ties": 13,
+        "secondWins": 0,
+        "pairedWindowBootstrapRange95": [
+          -0.0061106321229853055,
+          0.0
+        ]
+      },
+      {
+        "first": "full-fp16-fp16",
+        "second": "full-q4f16-q4f16",
+        "deltaMeanLanguageWer": -0.005260466602748488,
+        "firstWins": 5,
+        "ties": 11,
+        "secondWins": 0,
+        "pairedWindowBootstrapRange95": [
+          -0.00904585084978653,
+          -0.001965730257272626
+        ]
+      },
+      {
+        "first": "full-fp16-fp16",
+        "second": "full-q8-q8",
+        "deltaMeanLanguageWer": -0.0012847555129434293,
+        "firstWins": 6,
+        "ties": 6,
+        "secondWins": 4,
+        "pairedWindowBootstrapRange95": [
+          -0.011500211985474386,
+          0.0121803239506536
+        ]
+      },
+      {
+        "first": "full-fp16-fp16",
+        "second": "turbo-fp16-fp16",
+        "deltaMeanLanguageWer": -0.002690955576861616,
+        "firstWins": 8,
+        "ties": 4,
+        "secondWins": 4,
+        "pairedWindowBootstrapRange95": [
+          -0.014505700894192734,
+          0.011183130239391582
+        ]
+      },
+      {
+        "first": "full-fp16-fp16",
+        "second": "turbo-q4f16-q4f16",
+        "deltaMeanLanguageWer": -0.0019047619047619022,
+        "firstWins": 8,
+        "ties": 4,
+        "secondWins": 4,
+        "pairedWindowBootstrapRange95": [
+          -0.01392671795060547,
+          0.012166285278413425
+        ]
+      },
+      {
+        "first": "full-fp16-fp16",
+        "second": "turbo-q8-q8",
+        "deltaMeanLanguageWer": -0.010354745925215715,
+        "firstWins": 9,
+        "ties": 6,
+        "secondWins": 1,
+        "pairedWindowBootstrapRange95": [
+          -0.01678410399547167,
+          -0.003787878787878788
+        ]
+      },
+      {
+        "first": "full-fp16-q4f16",
+        "second": "full-q4f16-q4f16",
+        "deltaMeanLanguageWer": -0.002237136465324391,
+        "firstWins": 2,
+        "ties": 14,
+        "secondWins": 0,
+        "pairedWindowBootstrapRange95": [
+          -0.005422993492407809,
+          0.0
+        ]
+      },
+      {
+        "first": "full-fp16-q4f16",
+        "second": "full-q8-q8",
+        "deltaMeanLanguageWer": 0.0017385746244806682,
+        "firstWins": 5,
+        "ties": 6,
+        "secondWins": 5,
+        "pairedWindowBootstrapRange95": [
+          -0.009070294784580499,
+          0.015338105934961056
+        ]
+      },
+      {
+        "first": "full-fp16-q4f16",
+        "second": "turbo-fp16-fp16",
+        "deltaMeanLanguageWer": 0.0003323745605624817,
+        "firstWins": 6,
+        "ties": 5,
+        "secondWins": 5,
+        "pairedWindowBootstrapRange95": [
+          -0.011875360257828902,
+          0.014009814072840228
+        ]
+      },
+      {
+        "first": "full-fp16-q4f16",
+        "second": "turbo-q4f16-q4f16",
+        "deltaMeanLanguageWer": 0.0011185682326621954,
+        "firstWins": 6,
+        "ties": 5,
+        "secondWins": 5,
+        "pairedWindowBootstrapRange95": [
+          -0.011196171506577314,
+          0.014793969849246231
+        ]
+      },
+      {
+        "first": "full-fp16-q4f16",
+        "second": "turbo-q8-q8",
+        "deltaMeanLanguageWer": -0.0073314157877916175,
+        "firstWins": 7,
+        "ties": 7,
+        "secondWins": 2,
+        "pairedWindowBootstrapRange95": [
+          -0.0146141745857306,
+          -5.561973216959733e-05
+        ]
+      },
+      {
+        "first": "full-q4f16-q4f16",
+        "second": "full-q8-q8",
+        "deltaMeanLanguageWer": 0.003975711089805059,
+        "firstWins": 3,
+        "ties": 8,
+        "secondWins": 5,
+        "pairedWindowBootstrapRange95": [
+          -0.00672483986288403,
+          0.017108347305289325
+        ]
+      },
+      {
+        "first": "full-q4f16-q4f16",
+        "second": "turbo-fp16-fp16",
+        "deltaMeanLanguageWer": 0.0025695110258868725,
+        "firstWins": 6,
+        "ties": 5,
+        "secondWins": 5,
+        "pairedWindowBootstrapRange95": [
+          -0.01098901098901099,
+          0.017795055272693913
+        ]
+      },
+      {
+        "first": "full-q4f16-q4f16",
+        "second": "turbo-q4f16-q4f16",
+        "deltaMeanLanguageWer": 0.003355704697986586,
+        "firstWins": 6,
+        "ties": 4,
+        "secondWins": 6,
+        "pairedWindowBootstrapRange95": [
+          -0.010050019425019426,
+          0.01850941099978327
+        ]
+      },
+      {
+        "first": "full-q4f16-q4f16",
+        "second": "turbo-q8-q8",
+        "deltaMeanLanguageWer": -0.005094279322467227,
+        "firstWins": 7,
+        "ties": 6,
+        "secondWins": 3,
+        "pairedWindowBootstrapRange95": [
+          -0.013789378937893788,
+          0.003854266538830297
+        ]
+      },
+      {
+        "first": "full-q8-q8",
+        "second": "turbo-fp16-fp16",
+        "deltaMeanLanguageWer": -0.0014062000639181865,
+        "firstWins": 7,
+        "ties": 6,
+        "secondWins": 3,
+        "pairedWindowBootstrapRange95": [
+          -0.012308165538799196,
+          0.011260030913210104
+        ]
+      },
+      {
+        "first": "full-q8-q8",
+        "second": "turbo-q4f16-q4f16",
+        "deltaMeanLanguageWer": -0.0006200063918184728,
+        "firstWins": 7,
+        "ties": 5,
+        "secondWins": 4,
+        "pairedWindowBootstrapRange95": [
+          -0.010498580537491043,
+          0.01141552511415525
+        ]
+      },
+      {
+        "first": "full-q8-q8",
+        "second": "turbo-q8-q8",
+        "deltaMeanLanguageWer": -0.009069990412272286,
+        "firstWins": 7,
+        "ties": 7,
+        "secondWins": 2,
+        "pairedWindowBootstrapRange95": [
+          -0.023856878041245075,
+          0.0015958700169226491
+        ]
+      },
+      {
+        "first": "turbo-fp16-fp16",
+        "second": "turbo-q4f16-q4f16",
+        "deltaMeanLanguageWer": 0.0007861936720997137,
+        "firstWins": 2,
+        "ties": 11,
+        "secondWins": 3,
+        "pairedWindowBootstrapRange95": [
+          -0.0035545023696682463,
+          0.005101043024771839
+        ]
+      },
+      {
+        "first": "turbo-fp16-fp16",
+        "second": "turbo-q8-q8",
+        "deltaMeanLanguageWer": -0.007663790348354099,
+        "firstWins": 4,
+        "ties": 11,
+        "secondWins": 1,
+        "pairedWindowBootstrapRange95": [
+          -0.01926471716939136,
+          0.0003608791329486572
+        ]
+      },
+      {
+        "first": "turbo-q4f16-q4f16",
+        "second": "turbo-q8-q8",
+        "deltaMeanLanguageWer": -0.008449984020453813,
+        "firstWins": 5,
+        "ties": 10,
+        "secondWins": 1,
+        "pairedWindowBootstrapRange95": [
+          -0.020301738737721578,
+          9.922804630102154e-05
+        ]
+      }
+    ],
+    "resamples": 10000,
+    "seed": 7419
+  },
+  "postPilotReadSpeech": {
+    "cases": {
+      "nl": [
+        "nl3-balanced",
+        "nl4-balanced",
+        "nl5-balanced",
+        "nl6-balanced",
+        "nl7-balanced",
+        "nl8-balanced"
+      ],
+      "en": [
+        "en3-balanced",
+        "en4-balanced",
+        "en5-balanced",
+        "en6-balanced",
+        "en7-balanced",
+        "en8-balanced"
+      ]
+    },
+    "byProfile": {
+      "full-fp16-fp16": {
+        "byLanguage": {
+          "nl": {
+            "words": 325,
+            "wordErrors": 21,
+            "substitutions": 16,
+            "deletions": 5,
+            "insertions": 0,
+            "extraRepeatedBigrams": 0,
+            "chars": 1804,
+            "charErrors": 29,
+            "wer": 0.06461538461538462,
+            "cer": 0.01607538802660754,
+            "nameCount": 5,
+            "namesPresent": 3,
+            "distractorCount": 25,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 1
+          },
+          "en": {
+            "words": 407,
+            "wordErrors": 21,
+            "substitutions": 18,
+            "deletions": 2,
+            "insertions": 1,
+            "extraRepeatedBigrams": 0,
+            "chars": 1824,
+            "charErrors": 64,
+            "wer": 0.051597051597051594,
+            "cer": 0.03508771929824561,
+            "nameCount": 16,
+            "namesPresent": 13,
+            "distractorCount": 92,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.058106218106218105,
+        "pooled": {
+          "words": 732,
+          "wordErrors": 42,
+          "substitutions": 34,
+          "deletions": 7,
+          "insertions": 1,
+          "extraRepeatedBigrams": 0,
+          "chars": 3628,
+          "charErrors": 93,
+          "wer": 0.05737704918032787,
+          "cer": 0.025633958103638367
+        },
+        "tokenCaps": 0,
+        "observedRank": 1
+      },
+      "turbo-fp16-fp16": {
+        "byLanguage": {
+          "nl": {
+            "words": 325,
+            "wordErrors": 18,
+            "substitutions": 15,
+            "deletions": 1,
+            "insertions": 2,
+            "extraRepeatedBigrams": 0,
+            "chars": 1804,
+            "charErrors": 29,
+            "wer": 0.055384615384615386,
+            "cer": 0.01607538802660754,
+            "nameCount": 5,
+            "namesPresent": 2,
+            "distractorCount": 25,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          },
+          "en": {
+            "words": 407,
+            "wordErrors": 26,
+            "substitutions": 22,
+            "deletions": 3,
+            "insertions": 1,
+            "extraRepeatedBigrams": 0,
+            "chars": 1824,
+            "charErrors": 80,
+            "wer": 0.06388206388206388,
+            "cer": 0.043859649122807015,
+            "nameCount": 16,
+            "namesPresent": 11,
+            "distractorCount": 92,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.05963333963333964,
+        "pooled": {
+          "words": 732,
+          "wordErrors": 44,
+          "substitutions": 37,
+          "deletions": 4,
+          "insertions": 3,
+          "extraRepeatedBigrams": 0,
+          "chars": 3628,
+          "charErrors": 109,
+          "wer": 0.060109289617486336,
+          "cer": 0.030044101433296583
+        },
+        "tokenCaps": 0,
+        "observedRank": 2
+      },
+      "turbo-q4f16-q4f16": {
+        "byLanguage": {
+          "nl": {
+            "words": 325,
+            "wordErrors": 20,
+            "substitutions": 17,
+            "deletions": 1,
+            "insertions": 2,
+            "extraRepeatedBigrams": 0,
+            "chars": 1804,
+            "charErrors": 32,
+            "wer": 0.06153846153846154,
+            "cer": 0.017738359201773836,
+            "nameCount": 5,
+            "namesPresent": 2,
+            "distractorCount": 25,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          },
+          "en": {
+            "words": 407,
+            "wordErrors": 24,
+            "substitutions": 23,
+            "deletions": 0,
+            "insertions": 1,
+            "extraRepeatedBigrams": 0,
+            "chars": 1824,
+            "charErrors": 79,
+            "wer": 0.05896805896805897,
+            "cer": 0.04331140350877193,
+            "nameCount": 16,
+            "namesPresent": 11,
+            "distractorCount": 92,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.060253260253260256,
+        "pooled": {
+          "words": 732,
+          "wordErrors": 44,
+          "substitutions": 40,
+          "deletions": 1,
+          "insertions": 3,
+          "extraRepeatedBigrams": 0,
+          "chars": 3628,
+          "charErrors": 111,
+          "wer": 0.060109289617486336,
+          "cer": 0.030595369349503857
+        },
+        "tokenCaps": 0,
+        "observedRank": 3
+      },
+      "full-q8-q8": {
+        "byLanguage": {
+          "nl": {
+            "words": 325,
+            "wordErrors": 23,
+            "substitutions": 18,
+            "deletions": 2,
+            "insertions": 3,
+            "extraRepeatedBigrams": 0,
+            "chars": 1804,
+            "charErrors": 32,
+            "wer": 0.07076923076923076,
+            "cer": 0.017738359201773836,
+            "nameCount": 5,
+            "namesPresent": 2,
+            "distractorCount": 25,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 1
+          },
+          "en": {
+            "words": 407,
+            "wordErrors": 21,
+            "substitutions": 20,
+            "deletions": 0,
+            "insertions": 1,
+            "extraRepeatedBigrams": 0,
+            "chars": 1824,
+            "charErrors": 73,
+            "wer": 0.051597051597051594,
+            "cer": 0.0400219298245614,
+            "nameCount": 16,
+            "namesPresent": 13,
+            "distractorCount": 92,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.06118314118314118,
+        "pooled": {
+          "words": 732,
+          "wordErrors": 44,
+          "substitutions": 38,
+          "deletions": 2,
+          "insertions": 4,
+          "extraRepeatedBigrams": 0,
+          "chars": 3628,
+          "charErrors": 105,
+          "wer": 0.060109289617486336,
+          "cer": 0.028941565600882027
+        },
+        "tokenCaps": 0,
+        "observedRank": 4
+      },
+      "full-fp16-q4f16": {
+        "byLanguage": {
+          "nl": {
+            "words": 325,
+            "wordErrors": 22,
+            "substitutions": 17,
+            "deletions": 5,
+            "insertions": 0,
+            "extraRepeatedBigrams": 0,
+            "chars": 1804,
+            "charErrors": 34,
+            "wer": 0.06769230769230769,
+            "cer": 0.018847006651884702,
+            "nameCount": 5,
+            "namesPresent": 2,
+            "distractorCount": 25,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 1
+          },
+          "en": {
+            "words": 407,
+            "wordErrors": 23,
+            "substitutions": 20,
+            "deletions": 2,
+            "insertions": 1,
+            "extraRepeatedBigrams": 0,
+            "chars": 1824,
+            "charErrors": 67,
+            "wer": 0.056511056511056514,
+            "cer": 0.03673245614035088,
+            "nameCount": 16,
+            "namesPresent": 12,
+            "distractorCount": 92,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.0621016821016821,
+        "pooled": {
+          "words": 732,
+          "wordErrors": 45,
+          "substitutions": 37,
+          "deletions": 7,
+          "insertions": 1,
+          "extraRepeatedBigrams": 0,
+          "chars": 3628,
+          "charErrors": 101,
+          "wer": 0.06147540983606557,
+          "cer": 0.027839029768467475
+        },
+        "tokenCaps": 0,
+        "observedRank": 5
+      },
+      "full-q4f16-q4f16": {
+        "byLanguage": {
+          "nl": {
+            "words": 325,
+            "wordErrors": 24,
+            "substitutions": 18,
+            "deletions": 4,
+            "insertions": 2,
+            "extraRepeatedBigrams": 0,
+            "chars": 1804,
+            "charErrors": 29,
+            "wer": 0.07384615384615385,
+            "cer": 0.01607538802660754,
+            "nameCount": 5,
+            "namesPresent": 2,
+            "distractorCount": 25,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 1
+          },
+          "en": {
+            "words": 407,
+            "wordErrors": 23,
+            "substitutions": 20,
+            "deletions": 2,
+            "insertions": 1,
+            "extraRepeatedBigrams": 0,
+            "chars": 1824,
+            "charErrors": 67,
+            "wer": 0.056511056511056514,
+            "cer": 0.03673245614035088,
+            "nameCount": 16,
+            "namesPresent": 12,
+            "distractorCount": 92,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.06517860517860519,
+        "pooled": {
+          "words": 732,
+          "wordErrors": 47,
+          "substitutions": 38,
+          "deletions": 6,
+          "insertions": 3,
+          "extraRepeatedBigrams": 0,
+          "chars": 3628,
+          "charErrors": 96,
+          "wer": 0.06420765027322405,
+          "cer": 0.026460859977949284
+        },
+        "tokenCaps": 0,
+        "observedRank": 6
+      },
+      "turbo-q8-q8": {
+        "byLanguage": {
+          "nl": {
+            "words": 325,
+            "wordErrors": 25,
+            "substitutions": 19,
+            "deletions": 3,
+            "insertions": 3,
+            "extraRepeatedBigrams": 0,
+            "chars": 1804,
+            "charErrors": 36,
+            "wer": 0.07692307692307693,
+            "cer": 0.019955654101995565,
+            "nameCount": 5,
+            "namesPresent": 2,
+            "distractorCount": 25,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 1
+          },
+          "en": {
+            "words": 407,
+            "wordErrors": 26,
+            "substitutions": 21,
+            "deletions": 3,
+            "insertions": 2,
+            "extraRepeatedBigrams": 0,
+            "chars": 1824,
+            "charErrors": 77,
+            "wer": 0.06388206388206388,
+            "cer": 0.042214912280701754,
+            "nameCount": 16,
+            "namesPresent": 11,
+            "distractorCount": 92,
+            "falseMentions": 0,
+            "deletionsWithinTwoWordsOfJoin": 0
+          }
+        },
+        "meanLanguageWer": 0.0704025704025704,
+        "pooled": {
+          "words": 732,
+          "wordErrors": 51,
+          "substitutions": 40,
+          "deletions": 6,
+          "insertions": 5,
+          "extraRepeatedBigrams": 0,
+          "chars": 3628,
+          "charErrors": 113,
+          "wer": 0.06967213114754098,
+          "cer": 0.031146637265711135
+        },
+        "tokenCaps": 0,
+        "observedRank": 7
+      }
+    },
+    "comparisons": [
+      {
+        "first": "full-fp16-fp16",
+        "second": "full-fp16-q4f16",
+        "deltaMeanLanguageWer": -0.003995463995463994,
+        "firstWins": 3,
+        "ties": 9,
+        "secondWins": 0,
+        "pairedWindowBootstrapRange95": [
+          -0.007899100986296587,
+          0.0
+        ]
+      },
+      {
+        "first": "full-fp16-fp16",
+        "second": "full-q4f16-q4f16",
+        "deltaMeanLanguageWer": -0.007072387072387082,
+        "firstWins": 5,
+        "ties": 7,
+        "secondWins": 0,
+        "pairedWindowBootstrapRange95": [
+          -0.011318727698269578,
+          -0.002844845031834244
+        ]
+      },
+      {
+        "first": "full-fp16-fp16",
+        "second": "full-q8-q8",
+        "deltaMeanLanguageWer": -0.0030769230769230743,
+        "firstWins": 6,
+        "ties": 3,
+        "secondWins": 3,
+        "pairedWindowBootstrapRange95": [
+          -0.015914185734984553,
+          0.015734265734265736
+        ]
+      },
+      {
+        "first": "full-fp16-fp16",
+        "second": "turbo-fp16-fp16",
+        "deltaMeanLanguageWer": -0.0015271215271215333,
+        "firstWins": 7,
+        "ties": 2,
+        "secondWins": 3,
+        "pairedWindowBootstrapRange95": [
+          -0.015471896843381953,
+          0.015056788579764509
+        ]
+      },
+      {
+        "first": "full-fp16-fp16",
+        "second": "turbo-q4f16-q4f16",
+        "deltaMeanLanguageWer": -0.002147042147042151,
+        "firstWins": 7,
+        "ties": 2,
+        "secondWins": 3,
+        "pairedWindowBootstrapRange95": [
+          -0.018022702959705216,
+          0.015650816963466128
+        ]
+      },
+      {
+        "first": "full-fp16-fp16",
+        "second": "turbo-q8-q8",
+        "deltaMeanLanguageWer": -0.0122963522963523,
+        "firstWins": 8,
+        "ties": 3,
+        "secondWins": 1,
+        "pairedWindowBootstrapRange95": [
+          -0.02009662588638666,
+          -0.004108829766724503
+        ]
+      },
+      {
+        "first": "full-fp16-q4f16",
+        "second": "full-q4f16-q4f16",
+        "deltaMeanLanguageWer": -0.003076923076923088,
+        "firstWins": 2,
+        "ties": 10,
+        "secondWins": 0,
+        "pairedWindowBootstrapRange95": [
+          -0.006493506493506494,
+          0.0
+        ]
+      },
+      {
+        "first": "full-fp16-q4f16",
+        "second": "full-q8-q8",
+        "deltaMeanLanguageWer": 0.0009185409185409193,
+        "firstWins": 5,
+        "ties": 3,
+        "secondWins": 4,
+        "pairedWindowBootstrapRange95": [
+          -0.013364278886539408,
+          0.019598086265490117
+        ]
+      },
+      {
+        "first": "full-fp16-q4f16",
+        "second": "turbo-fp16-fp16",
+        "deltaMeanLanguageWer": 0.0024683424683424604,
+        "firstWins": 5,
+        "ties": 3,
+        "secondWins": 4,
+        "pairedWindowBootstrapRange95": [
+          -0.011557821582827267,
+          0.018518518518518517
+        ]
+      },
+      {
+        "first": "full-fp16-q4f16",
+        "second": "turbo-q4f16-q4f16",
+        "deltaMeanLanguageWer": 0.0018484218484218426,
+        "firstWins": 5,
+        "ties": 3,
+        "secondWins": 4,
+        "pairedWindowBootstrapRange95": [
+          -0.014214214214214215,
+          0.019230769230769232
+        ]
+      },
+      {
+        "first": "full-fp16-q4f16",
+        "second": "turbo-q8-q8",
+        "deltaMeanLanguageWer": -0.008300888300888307,
+        "firstWins": 6,
+        "ties": 4,
+        "secondWins": 2,
+        "pairedWindowBootstrapRange95": [
+          -0.017463115289202247,
+          0.0007968034577383221
+        ]
+      },
+      {
+        "first": "full-q4f16-q4f16",
+        "second": "full-q8-q8",
+        "deltaMeanLanguageWer": 0.0039954639954640075,
+        "firstWins": 3,
+        "ties": 5,
+        "secondWins": 4,
+        "pairedWindowBootstrapRange95": [
+          -0.010088855979266939,
+          0.02173649058894961
+        ]
+      },
+      {
+        "first": "full-q4f16-q4f16",
+        "second": "turbo-fp16-fp16",
+        "deltaMeanLanguageWer": 0.005545265545265549,
+        "firstWins": 5,
+        "ties": 3,
+        "secondWins": 4,
+        "pairedWindowBootstrapRange95": [
+          -0.010410521048818922,
+          0.023607110525882644
+        ]
+      },
+      {
+        "first": "full-q4f16-q4f16",
+        "second": "turbo-q4f16-q4f16",
+        "deltaMeanLanguageWer": 0.004925344925344931,
+        "firstWins": 5,
+        "ties": 2,
+        "secondWins": 5,
+        "pairedWindowBootstrapRange95": [
+          -0.012790623657282896,
+          0.023926881478143307
+        ]
+      },
+      {
+        "first": "full-q4f16-q4f16",
+        "second": "turbo-q8-q8",
+        "deltaMeanLanguageWer": -0.0052239652239652185,
+        "firstWins": 6,
+        "ties": 3,
+        "secondWins": 3,
+        "pairedWindowBootstrapRange95": [
+          -0.016530981456354593,
+          0.006060825139772508
+        ]
+      },
+      {
+        "first": "full-q8-q8",
+        "second": "turbo-fp16-fp16",
+        "deltaMeanLanguageWer": 0.001549801549801541,
+        "firstWins": 5,
+        "ties": 5,
+        "secondWins": 2,
+        "pairedWindowBootstrapRange95": [
+          -0.010230471854416142,
+          0.015519178302038196
+        ]
+      },
+      {
+        "first": "full-q8-q8",
+        "second": "turbo-q4f16-q4f16",
+        "deltaMeanLanguageWer": 0.0009298809298809232,
+        "firstWins": 5,
+        "ties": 4,
+        "secondWins": 3,
+        "pairedWindowBootstrapRange95": [
+          -0.011232811560143802,
+          0.01584580216126351
+        ]
+      },
+      {
+        "first": "full-q8-q8",
+        "second": "turbo-q8-q8",
+        "deltaMeanLanguageWer": -0.009219429219429226,
+        "firstWins": 5,
+        "ties": 5,
+        "secondWins": 2,
+        "pairedWindowBootstrapRange95": [
+          -0.029800134740624297,
+          0.0045546041979666555
+        ]
+      },
+      {
+        "first": "turbo-fp16-fp16",
+        "second": "turbo-q4f16-q4f16",
+        "deltaMeanLanguageWer": -0.0006199206199206178,
+        "firstWins": 2,
+        "ties": 8,
+        "secondWins": 2,
+        "pairedWindowBootstrapRange95": [
+          -0.005128205128205128,
+          0.003740648379052369
+        ]
+      },
+      {
+        "first": "turbo-fp16-fp16",
+        "second": "turbo-q8-q8",
+        "deltaMeanLanguageWer": -0.010769230769230767,
+        "firstWins": 3,
+        "ties": 9,
+        "secondWins": 0,
+        "pairedWindowBootstrapRange95": [
+          -0.02464788732394366,
+          -0.0014124293785310734
+        ]
+      },
+      {
+        "first": "turbo-q4f16-q4f16",
+        "second": "turbo-q8-q8",
+        "deltaMeanLanguageWer": -0.01014931014931015,
+        "firstWins": 4,
+        "ties": 7,
+        "secondWins": 1,
+        "pairedWindowBootstrapRange95": [
+          -0.025605109816225907,
+          0.0013404825737265416
+        ]
+      }
+    ],
+    "resamples": 10000,
+    "seed": 7419
+  },
+  "pairedCases": [
+    "dialogue",
+    "nl1",
+    "en1"
+  ],
+  "ordering": "Descriptive equal-stratum WER on the three paired cases, lower is better. One sample per stratum. No confidence in population ordering.",
+  "pairedResults": [
+    {
+      "words": 155,
+      "wordErrors": 26,
+      "substitutions": 7,
+      "deletions": 19,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 111,
+      "wer": 0.16774193548387098,
+      "cer": 0.13997477931904162,
+      "profile": "full-fp16-fp16",
+      "macroWer": 0.17217889637244477,
+      "observedRank": 1
+    },
+    {
+      "words": 155,
+      "wordErrors": 26,
+      "substitutions": 7,
+      "deletions": 19,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 113,
+      "wer": 0.16774193548387098,
+      "cer": 0.1424968474148802,
+      "profile": "full-fp16-q4f16",
+      "macroWer": 0.17217889637244477,
+      "observedRank": 1
+    },
+    {
+      "words": 155,
+      "wordErrors": 26,
+      "substitutions": 7,
+      "deletions": 19,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 111,
+      "wer": 0.16774193548387098,
+      "cer": 0.13997477931904162,
+      "profile": "full-q4f16-q4f16",
+      "macroWer": 0.17217889637244477,
+      "observedRank": 1
+    },
+    {
+      "words": 155,
+      "wordErrors": 52,
+      "substitutions": 5,
+      "deletions": 47,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 244,
+      "wer": 0.33548387096774196,
+      "cer": 0.3076923076923077,
+      "profile": "turbo-q4f16-q4f16",
+      "macroWer": 0.2989070069715231,
+      "observedRank": 4
+    },
+    {
+      "words": 155,
+      "wordErrors": 53,
+      "substitutions": 6,
+      "deletions": 47,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 244,
+      "wer": 0.3419354838709677,
+      "cer": 0.3076923076923077,
+      "profile": "turbo-fp16-fp16",
+      "macroWer": 0.3042833510575446,
+      "observedRank": 5
+    },
+    {
+      "words": 155,
+      "wordErrors": 53,
+      "substitutions": 6,
+      "deletions": 47,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 244,
+      "wer": 0.3419354838709677,
+      "cer": 0.3076923076923077,
+      "profile": "turbo-q8-fp16",
+      "macroWer": 0.3042833510575446,
+      "observedRank": 5
+    },
+    {
+      "words": 155,
+      "wordErrors": 53,
+      "substitutions": 6,
+      "deletions": 47,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 244,
+      "wer": 0.3419354838709677,
+      "cer": 0.3076923076923077,
+      "profile": "turbo-q8-q4f16",
+      "macroWer": 0.3042833510575446,
+      "observedRank": 5
+    },
+    {
+      "words": 155,
+      "wordErrors": 53,
+      "substitutions": 6,
+      "deletions": 47,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 244,
+      "wer": 0.3419354838709677,
+      "cer": 0.3076923076923077,
+      "profile": "turbo-q8-q8",
+      "macroWer": 0.3042833510575446,
+      "observedRank": 5
+    },
+    {
+      "words": 155,
+      "wordErrors": 55,
+      "substitutions": 7,
+      "deletions": 48,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 245,
+      "wer": 0.3548387096774194,
+      "cer": 0.308953341740227,
+      "profile": "full-q8-q8",
+      "macroWer": 0.3280928748670684,
+      "observedRank": 9
+    }
+  ],
+  "englishGainControlPairedResults": [
+    {
+      "words": 155,
+      "wordErrors": 8,
+      "substitutions": 6,
+      "deletions": 2,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 28,
+      "wer": 0.05161290322580645,
+      "cer": 0.03530895334174023,
+      "profile": "turbo-fp16-fp16",
+      "macroWer": 0.062347867186576866,
+      "observedRank": 1
+    },
+    {
+      "words": 155,
+      "wordErrors": 8,
+      "substitutions": 6,
+      "deletions": 2,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 30,
+      "wer": 0.05161290322580645,
+      "cer": 0.03783102143757881,
+      "profile": "turbo-q4f16-q4f16",
+      "macroWer": 0.062347867186576866,
+      "observedRank": 1
+    },
+    {
+      "words": 155,
+      "wordErrors": 9,
+      "substitutions": 7,
+      "deletions": 2,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 30,
+      "wer": 0.05806451612903226,
+      "cer": 0.03783102143757881,
+      "profile": "turbo-q8-q8",
+      "macroWer": 0.06772421127259837,
+      "observedRank": 3
+    },
+    {
+      "words": 155,
+      "wordErrors": 11,
+      "substitutions": 8,
+      "deletions": 3,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 30,
+      "wer": 0.07096774193548387,
+      "cer": 0.03783102143757881,
+      "profile": "full-fp16-fp16",
+      "macroWer": 0.09153373508212219,
+      "observedRank": 4
+    },
+    {
+      "words": 155,
+      "wordErrors": 11,
+      "substitutions": 8,
+      "deletions": 3,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 32,
+      "wer": 0.07096774193548387,
+      "cer": 0.0403530895334174,
+      "profile": "full-fp16-q4f16",
+      "macroWer": 0.09153373508212219,
+      "observedRank": 4
+    },
+    {
+      "words": 155,
+      "wordErrors": 11,
+      "substitutions": 8,
+      "deletions": 3,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 30,
+      "wer": 0.07096774193548387,
+      "cer": 0.03783102143757881,
+      "profile": "full-q4f16-q4f16",
+      "macroWer": 0.09153373508212219,
+      "observedRank": 4
+    },
+    {
+      "words": 155,
+      "wordErrors": 11,
+      "substitutions": 8,
+      "deletions": 3,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 31,
+      "wer": 0.07096774193548387,
+      "cer": 0.03909205548549811,
+      "profile": "full-q8-q8",
+      "macroWer": 0.09153373508212219,
+      "observedRank": 4
+    }
+  ],
+  "timestampPairedResults": [
+    {
+      "words": 155,
+      "wordErrors": 13,
+      "substitutions": 11,
+      "deletions": 2,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 46,
+      "wer": 0.08387096774193549,
+      "cer": 0.058007566204287514,
+      "profile": "turbo-q8-q8",
+      "macroWer": 0.08922958761668438,
+      "observedRank": 1
+    },
+    {
+      "words": 155,
+      "wordErrors": 55,
+      "substitutions": 7,
+      "deletions": 48,
+      "insertions": 0,
+      "extraRepeatedBigrams": 0,
+      "chars": 793,
+      "charErrors": 245,
+      "wer": 0.3548387096774194,
+      "cer": 0.308953341740227,
+      "profile": "full-q8-q8",
+      "macroWer": 0.3280928748670684,
+      "observedRank": 2
+    }
+  ],
+  "matchedWindowComparisons": {
+    "turbo-q8-q8": {
+      "nl1": {
+        "joined": {
+          "words": 65,
+          "wordErrors": 1,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "extraRepeatedBigrams": 0,
+          "chars": 351,
+          "charErrors": 1,
+          "wer": 0.015384615384615385,
+          "cer": 0.002849002849002849
+        },
+        "split": {
+          "words": 65,
+          "wordErrors": 1,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "extraRepeatedBigrams": 0,
+          "chars": 351,
+          "charErrors": 3,
+          "wer": 0.015384615384615385,
+          "cer": 0.008547008547008548
+        }
+      },
+      "en1": {
+        "joined": {
+          "words": 62,
+          "wordErrors": 49,
+          "substitutions": 2,
+          "deletions": 47,
+          "insertions": 0,
+          "extraRepeatedBigrams": 0,
+          "chars": 332,
+          "charErrors": 240,
+          "wer": 0.7903225806451613,
+          "cer": 0.7228915662650602
+        },
+        "split": {
+          "words": 62,
+          "wordErrors": 5,
+          "substitutions": 3,
+          "deletions": 2,
+          "insertions": 0,
+          "extraRepeatedBigrams": 0,
+          "chars": 332,
+          "charErrors": 26,
+          "wer": 0.08064516129032258,
+          "cer": 0.0783132530120482
+        }
+      }
+    }
+  },
+  "roleplayTwoClipComparisons": {
+    "full-fp16-fp16": {
+      "baseline": {
+        "words": 122,
+        "wordErrors": 17,
+        "substitutions": 13,
+        "deletions": 1,
+        "insertions": 3,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 25,
+        "wer": 0.13934426229508196,
+        "cer": 0.04798464491362764,
+        "namesPresent": 0,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 2,
+        "switchCount": 3
+      },
+      "gloss": {
+        "words": 122,
+        "wordErrors": 11,
+        "substitutions": 9,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 21,
+        "wer": 0.09016393442622951,
+        "cer": 0.04030710172744722,
+        "namesPresent": 3,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 3,
+        "switchCount": 3
+      }
+    },
+    "full-fp16-q4f16": {
+      "baseline": {
+        "words": 122,
+        "wordErrors": 17,
+        "substitutions": 13,
+        "deletions": 1,
+        "insertions": 3,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 25,
+        "wer": 0.13934426229508196,
+        "cer": 0.04798464491362764,
+        "namesPresent": 0,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 2,
+        "switchCount": 3
+      },
+      "gloss": {
+        "words": 122,
+        "wordErrors": 11,
+        "substitutions": 9,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 21,
+        "wer": 0.09016393442622951,
+        "cer": 0.04030710172744722,
+        "namesPresent": 3,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 3,
+        "switchCount": 3
+      }
+    },
+    "full-q4f16-q4f16": {
+      "baseline": {
+        "words": 122,
+        "wordErrors": 17,
+        "substitutions": 13,
+        "deletions": 1,
+        "insertions": 3,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 25,
+        "wer": 0.13934426229508196,
+        "cer": 0.04798464491362764,
+        "namesPresent": 0,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 2,
+        "switchCount": 3
+      },
+      "gloss": {
+        "words": 122,
+        "wordErrors": 11,
+        "substitutions": 9,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 21,
+        "wer": 0.09016393442622951,
+        "cer": 0.04030710172744722,
+        "namesPresent": 3,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 3,
+        "switchCount": 3
+      }
+    },
+    "full-q8-q8": {
+      "baseline": {
+        "words": 122,
+        "wordErrors": 19,
+        "substitutions": 15,
+        "deletions": 1,
+        "insertions": 3,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 28,
+        "wer": 0.1557377049180328,
+        "cer": 0.053742802303262956,
+        "namesPresent": 0,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 2,
+        "switchCount": 3
+      },
+      "gloss": {
+        "words": 122,
+        "wordErrors": 13,
+        "substitutions": 11,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 23,
+        "wer": 0.10655737704918032,
+        "cer": 0.044145873320537425,
+        "namesPresent": 3,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 3,
+        "switchCount": 3
+      }
+    },
+    "turbo-fp16-fp16": {
+      "baseline": {
+        "words": 122,
+        "wordErrors": 15,
+        "substitutions": 12,
+        "deletions": 1,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 17,
+        "wer": 0.12295081967213115,
+        "cer": 0.03262955854126679,
+        "namesPresent": 1,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 2,
+        "switchCount": 3
+      },
+      "gloss": {
+        "words": 122,
+        "wordErrors": 11,
+        "substitutions": 9,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 14,
+        "wer": 0.09016393442622951,
+        "cer": 0.026871401151631478,
+        "namesPresent": 3,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 3,
+        "switchCount": 3
+      }
+    },
+    "turbo-q4f16-q4f16": {
+      "baseline": {
+        "words": 122,
+        "wordErrors": 15,
+        "substitutions": 12,
+        "deletions": 1,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 18,
+        "wer": 0.12295081967213115,
+        "cer": 0.0345489443378119,
+        "namesPresent": 1,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 2,
+        "switchCount": 3
+      },
+      "gloss": {
+        "words": 122,
+        "wordErrors": 11,
+        "substitutions": 9,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 14,
+        "wer": 0.09016393442622951,
+        "cer": 0.026871401151631478,
+        "namesPresent": 3,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 3,
+        "switchCount": 3
+      }
+    },
+    "turbo-q8-q8": {
+      "baseline": {
+        "words": 122,
+        "wordErrors": 14,
+        "substitutions": 11,
+        "deletions": 1,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 15,
+        "wer": 0.11475409836065574,
+        "cer": 0.028790786948176585,
+        "namesPresent": 1,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 2,
+        "switchCount": 3
+      },
+      "gloss": {
+        "words": 122,
+        "wordErrors": 11,
+        "substitutions": 9,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 521,
+        "charErrors": 13,
+        "wer": 0.09016393442622951,
+        "cer": 0.02495201535508637,
+        "namesPresent": 3,
+        "nameCount": 4,
+        "falseMentions": 0,
+        "distractorCount": 8,
+        "switchHits": 3,
+        "switchCount": 3
+      }
+    }
+  },
+  "cases": {
+    "dialogue": {
+      "language": "nl",
+      "seconds": 12.0,
+      "source": [],
+      "split": "domain",
+      "sha256": "535ef535a226bf4cf38e52a275dd3080409dc3026d051e36c340f60c91c042c5",
+      "referenceSha256": "4ea0d462318204334e7cecdecaa70202239d99847c87784079e575220028b91b"
+    },
+    "overlap": {
+      "language": "nl",
+      "seconds": 11.0,
+      "source": [],
+      "split": "stress",
+      "sha256": "0c3f9f566585354f2c4d53aac8f323dd2de3494eee292ade0ce023b16f493087",
+      "referenceSha256": "4ea0d462318204334e7cecdecaa70202239d99847c87784079e575220028b91b"
+    },
+    "silence": {
+      "language": "nl",
+      "seconds": 12.0,
+      "source": [],
+      "split": "stress",
+      "sha256": "85ad31956938fd8b0792de85e7083e21d86a4538fed1600ac93a1efda8f5ded3",
+      "referenceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "noise": {
+      "language": "nl",
+      "seconds": 12.0,
+      "source": [],
+      "split": "stress",
+      "sha256": "2898f34d67bac55af03577b53f9e03f7245465f761275d228971370da49b3aab",
+      "referenceSha256": "4ea0d462318204334e7cecdecaa70202239d99847c87784079e575220028b91b"
+    },
+    "nl1": {
+      "language": "nl",
+      "seconds": 24.72,
+      "source": [
+        "2340070707261390810.wav",
+        "14852096866252752596.wav",
+        "4862971186354675673.wav"
+      ],
+      "split": "paired",
+      "sha256": "305d804ca488acdd9e780f0e56b58e322bd014362a3bbefd6d79f86c6135412d",
+      "referenceSha256": "62f41e288bd2b387515f702471fb1fb3e70f0c2199900a6e389d81fd1da67951",
+      "sourceWordCounts": [
+        17,
+        18,
+        30
+      ]
+    },
+    "nl1-0": {
+      "language": "nl",
+      "seconds": 8.46,
+      "source": [
+        "2340070707261390810.wav"
+      ],
+      "split": "single",
+      "sha256": "5636ef7021494587bd56bcecc67b3c25a82ed4942e3ed4043423fee03f008863",
+      "referenceSha256": "fa4e21abe209534066aa83626b44623215b723bff5ad63266cb9cbdf6c0535f2"
+    },
+    "nl1-1": {
+      "language": "nl",
+      "seconds": 7.14,
+      "source": [
+        "14852096866252752596.wav"
+      ],
+      "split": "single",
+      "sha256": "a8b9c5b80e3b898c7ebac7d2602a1ebd3d93f731dba7699bb625eaf02a5aa913",
+      "referenceSha256": "fe29c7e964af1921f46874de002fda8555f03c6433320e326583f14d67074192"
+    },
+    "nl1-2": {
+      "language": "nl",
+      "seconds": 9.12,
+      "source": [
+        "4862971186354675673.wav"
+      ],
+      "split": "single",
+      "sha256": "de0bc82fbc461243612e343ebb996c4805ceb5375f898336286283d9ef907267",
+      "referenceSha256": "777d0420453554d137a5d7fb3c29a21238e523470222e0179eebf3e9d694dc2d"
+    },
+    "nl2": {
+      "language": "nl",
+      "seconds": 21.66,
+      "source": [
+        "15226839226600564220.wav",
+        "10609614574341295486.wav",
+        "11398947130799676754.wav"
+      ],
+      "split": "paired",
+      "sha256": "caf14fd23574924f11558ebb2392e35fb652ead7b0999480094c3fac67c34cb1",
+      "referenceSha256": "dccbc2ff3663bd593ea0a3dc810621ef040296e53f7389dd3e7a226c64ede8df",
+      "sourceWordCounts": [
+        17,
+        18,
+        22
+      ]
+    },
+    "nl2-0": {
+      "language": "nl",
+      "seconds": 7.74,
+      "source": [
+        "15226839226600564220.wav"
+      ],
+      "split": "single",
+      "sha256": "479f63446cc7f998609a859621dce8b78d8e36c7b7b954fc9fb60b897d44925c",
+      "referenceSha256": "dc252a8654c18021268cb7ecae9d26588ca2c47e9c1eb413ad3268861000e4c0"
+    },
+    "nl2-1": {
+      "language": "nl",
+      "seconds": 6.48,
+      "source": [
+        "10609614574341295486.wav"
+      ],
+      "split": "single",
+      "sha256": "c84f1526ca526471fa28f3f5a31514820744a9f4164bda6eab029591717d19cf",
+      "referenceSha256": "005f71acf08c687ca5a7cf516318e8a5cd95718e6744ff7656f711a50e37948b"
+    },
+    "nl2-2": {
+      "language": "nl",
+      "seconds": 7.44,
+      "source": [
+        "11398947130799676754.wav"
+      ],
+      "split": "single",
+      "sha256": "269a5e7108fbc38d142641992d8a2f324d599e7967b3a37d8b5f2cdb9c339c22",
+      "referenceSha256": "59f2fd1d66bc66fc81892562cc8cdb708530eae5710c8852cbc2ff1f3586d953"
+    },
+    "nl3": {
+      "language": "nl",
+      "seconds": 23.7,
+      "source": [
+        "7916290996508300172.wav",
+        "10434531962106328123.wav"
+      ],
+      "split": "paired",
+      "sha256": "c19849bf8ccb52868475f79aa098c94949dc015b5a6ddce727e88f7f46ba3508",
+      "referenceSha256": "849fc366c36051c84b4eb2793758e2be14a8631ec782f14773fdcff05877d67c",
+      "sourceWordCounts": [
+        33,
+        20
+      ]
+    },
+    "nl4": {
+      "language": "nl",
+      "seconds": 22.62,
+      "source": [
+        "8496631902850055591.wav",
+        "14574805722469946570.wav",
+        "7336542253066611031.wav"
+      ],
+      "split": "paired",
+      "sha256": "f82318d9686a29fb6aad8400a37678be02684efd019c20da7fa1881120206c8e",
+      "referenceSha256": "00a0554610ffad9aca5bc0eb785f4a6b3d12400e4917e841f2442f43e11d7e6d",
+      "sourceWordCounts": [
+        12,
+        23,
+        18
+      ]
+    },
+    "nl5": {
+      "language": "nl",
+      "seconds": 26.94,
+      "source": [
+        "8443123972606700409.wav",
+        "17132122193860633456.wav"
+      ],
+      "split": "paired",
+      "sha256": "07ca3abea8c9dba05716c963c8044fa2a9e840a4ed903c8a41404f45ab4dfc13",
+      "referenceSha256": "93114aeaf81aa2aa1ac04c5a03ed682c710288d6a1edafe4f3b97d2c75d1c38b",
+      "sourceWordCounts": [
+        28,
+        21
+      ]
+    },
+    "nl6": {
+      "language": "nl",
+      "seconds": 26.22,
+      "source": [
+        "11925742001839621408.wav",
+        "13967055926580380737.wav"
+      ],
+      "split": "paired",
+      "sha256": "2ffb549f894790384e2f5a87bccae7a87e3d269a8b8787fc0ba6f595814a187c",
+      "referenceSha256": "8c68fddbf01f7a3b4d647151287ffcc96119ecebef3bcb633de42a4fef2a9542",
+      "sourceWordCounts": [
+        37,
+        18
+      ]
+    },
+    "nl7": {
+      "language": "nl",
+      "seconds": 26.46,
+      "source": [
+        "6602388319377992527.wav",
+        "152991862662457871.wav",
+        "14792130530563708920.wav"
+      ],
+      "split": "paired",
+      "sha256": "828d8af96c4851b8d05c6c9169bf351eb63c3148584bc23486e3d3097addcd2d",
+      "referenceSha256": "aba8959595ece450e0bc610c81e359b0c25b131c9802036ab5ac0ac6ec3cb8e2",
+      "sourceWordCounts": [
+        37,
+        15,
+        20
+      ]
+    },
+    "nl8": {
+      "language": "nl",
+      "seconds": 16.08,
+      "source": [
+        "10260784725589620600.wav",
+        "3948033985390123492.wav"
+      ],
+      "split": "paired",
+      "sha256": "e001f0744852dc908ef3a97eff9b9eeed8f1680ac808bd80c3794ca3a565caeb",
+      "referenceSha256": "08a47334032ac346c3ab7a5ad67423b57066fb331b3bdf80473f16b22bf03387",
+      "sourceWordCounts": [
+        21,
+        22
+      ]
+    },
+    "en1": {
+      "language": "en",
+      "seconds": 27.46,
+      "source": [
+        "12741024238657315067.wav",
+        "621925716775998155.wav",
+        "2589557553267364799.wav"
+      ],
+      "split": "paired",
+      "sha256": "f738c551c58d4f098f87e2196baace83da9588d610007fd9fab9aa05bb0d3140",
+      "referenceSha256": "dcdbd65ab494581b76642d9d97c08fe721cfbf495da20a88896117770a631ab7",
+      "sourceWordCounts": [
+        17,
+        16,
+        29
+      ]
+    },
+    "en1-0": {
+      "language": "en",
+      "seconds": 12.64,
+      "source": [
+        "12741024238657315067.wav"
+      ],
+      "split": "single",
+      "sha256": "3e76cc5728bfd7c24f1039b5c9a47e8d79c7f225605862e977833a4f79249bff",
+      "referenceSha256": "8d6ac90eba9aeaac971783c83ae53a355f5a300941a48cd011a30f64985e44e4"
+    },
+    "en1-1": {
+      "language": "en",
+      "seconds": 5.88,
+      "source": [
+        "621925716775998155.wav"
+      ],
+      "split": "single",
+      "sha256": "cf4c405546467f94f1589e574bec7c07cfe2a709bdc40b65660ed24f74d13d60",
+      "referenceSha256": "a60d08f357d89ed81588b79ecdc4612ca722d20ae28603d559bbaef0efa7276b"
+    },
+    "en1-2": {
+      "language": "en",
+      "seconds": 8.94,
+      "source": [
+        "2589557553267364799.wav"
+      ],
+      "split": "single",
+      "sha256": "5db6068216c1f013f1fda5068e1f3b4e326a533bb361682ef05795f35549aa4f",
+      "referenceSha256": "04809acf39939c60f13e3b41acd29583b1d425eb0878c3865514917e2df2198f"
+    },
+    "en2": {
+      "language": "en",
+      "seconds": 25.46,
+      "source": [
+        "8173060820032255320.wav",
+        "2652155470394119415.wav",
+        "1596269393232229615.wav"
+      ],
+      "split": "paired",
+      "sha256": "1dfad528a0bd9ce5a2268033329dc4a6890354ed7df4d37fa28d6ede6788b849",
+      "referenceSha256": "d6414016eaf3e32ad4cf2573cd2b19a24eb343e6e8646bba4fbccf5aaaef0a33",
+      "sourceWordCounts": [
+        14,
+        16,
+        26
+      ]
+    },
+    "en2-0": {
+      "language": "en",
+      "seconds": 9.14,
+      "source": [
+        "8173060820032255320.wav"
+      ],
+      "split": "single",
+      "sha256": "06e28072fe3853efcfd1d1c3bc3613ba5ec76c0931e9018e44aac5d946d4e210",
+      "referenceSha256": "efef2ce6da6263b24930bd8b3fe96ca3224b686a9423f8ffa8a7e239924791ad"
+    },
+    "en2-1": {
+      "language": "en",
+      "seconds": 6.72,
+      "source": [
+        "2652155470394119415.wav"
+      ],
+      "split": "single",
+      "sha256": "c88bd2077735b74a8cf4d9b4c600e886cc8766ea7b12e4ea728ea10ea921aaee",
+      "referenceSha256": "51073112cbb33a67ac0fd28ecf41015e56133bb630658e8e1fca7bdd8cb46008"
+    },
+    "en2-2": {
+      "language": "en",
+      "seconds": 9.6,
+      "source": [
+        "1596269393232229615.wav"
+      ],
+      "split": "single",
+      "sha256": "e75653e079dc3c425595a1a4b746080b2ee11028b16688d556d2061b842e50c9",
+      "referenceSha256": "3f28b6c74c82bffc629c6d9f1b9da6637a42c05fc707c4a7376ffa09014613f0"
+    },
+    "en3": {
+      "language": "en",
+      "seconds": 23.18,
+      "source": [
+        "2637301866626572038.wav",
+        "13230261475791184258.wav",
+        "5106380017322065030.wav"
+      ],
+      "split": "paired",
+      "sha256": "fd949abf845fb5f4b127a12920e43b827a7d88d1896235dc32e506478909e851",
+      "referenceSha256": "701b3b09b8dc1732a48a131b27eb2957a77fa007807795436fc1796b14af4a76",
+      "sourceWordCounts": [
+        25,
+        12,
+        22
+      ]
+    },
+    "en4": {
+      "language": "en",
+      "seconds": 25.42,
+      "source": [
+        "10492135991603561867.wav",
+        "6817878979697223927.wav",
+        "1218355507714944126.wav"
+      ],
+      "split": "paired",
+      "sha256": "e3c16ec2486e94734e181d1ba04baa8baea60a42ca87e86ce4e749c5915e2df2",
+      "referenceSha256": "097fec91f69edeed6aedba23aa537a384a22b6096289aa370c6058492772249f",
+      "sourceWordCounts": [
+        16,
+        21,
+        24
+      ]
+    },
+    "en5": {
+      "language": "en",
+      "seconds": 25.0,
+      "source": [
+        "283614893570272908.wav",
+        "4496786334735634498.wav",
+        "6917907748364342404.wav"
+      ],
+      "split": "paired",
+      "sha256": "d06fc7ca8b519a4ae819c34e26f2239ee0a15e746b3a906e72e9737833e1a46c",
+      "referenceSha256": "116c31b3552f6703a989ea807d2c65561434fe76a04da57de7154798d8a50a0c",
+      "sourceWordCounts": [
+        30,
+        23,
+        20
+      ]
+    },
+    "en6": {
+      "language": "en",
+      "seconds": 23.58,
+      "source": [
+        "5505398583576174352.wav",
+        "6852813781354643345.wav"
+      ],
+      "split": "paired",
+      "sha256": "b0212cef922c920515d0e7968613012b75e8dc13462ca5fe58a34f16b74f05c8",
+      "referenceSha256": "e12e4fdec16e27082fa92935ddd0b1c24492c5978380c8dd989b8ff7e4215b32",
+      "sourceWordCounts": [
+        47,
+        35
+      ]
+    },
+    "en7": {
+      "language": "en",
+      "seconds": 25.08,
+      "source": [
+        "11536232800365538941.wav",
+        "11705046490861852963.wav",
+        "18320871674783850842.wav"
+      ],
+      "split": "paired",
+      "sha256": "1a627c5637b75319fedb5d9ef4f2aa8e78566d3c330ad5f77dc82f8a538f625a",
+      "referenceSha256": "b9988ccfe8411e4e199f486e182300e177004565084f2473d5693750289b2fc2",
+      "sourceWordCounts": [
+        25,
+        15,
+        23
+      ]
+    },
+    "en8": {
+      "language": "en",
+      "seconds": 27.0,
+      "source": [
+        "3927163358777802368.wav",
+        "3502277023574363012.wav"
+      ],
+      "split": "paired",
+      "sha256": "9311cdad51d602e84b2899966bc4c39e898e0789e712a407e190fbc4b560310b",
+      "referenceSha256": "1540abe65bccc3887dce019c5a524853e9bbd08b09b4e97454a3b5d64a6dcb06",
+      "sourceWordCounts": [
+        49,
+        20
+      ]
+    },
+    "nl1-balanced": {
+      "language": "nl",
+      "seconds": 24.72,
+      "source": [
+        "2340070707261390810.wav",
+        "14852096866252752596.wav",
+        "4862971186354675673.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "62b870499b6a9707a16d791a31b83fbfce953cf7f093519486b9f7a959c8c90a",
+      "referenceSha256": "62f41e288bd2b387515f702471fb1fb3e70f0c2199900a6e389d81fd1da67951",
+      "sourceWordCounts": [
+        17,
+        18,
+        30
+      ],
+      "originalRms": [
+        0.003391021167291822,
+        0.0024561992805331415,
+        0.0034796031093128456
+      ],
+      "matchedRms": 0.02
+    },
+    "en1-balanced": {
+      "language": "en",
+      "seconds": 27.46,
+      "source": [
+        "12741024238657315067.wav",
+        "621925716775998155.wav",
+        "2589557553267364799.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "4a97cf04b4856c9ff9662e4e80be3c2ffd6c4541a9acb24eba47723d7a91fa6e",
+      "referenceSha256": "dcdbd65ab494581b76642d9d97c08fe721cfbf495da20a88896117770a631ab7",
+      "sourceWordCounts": [
+        17,
+        16,
+        29
+      ],
+      "originalRms": [
+        0.06787826893210958,
+        0.0004165956962875885,
+        0.0009790753636458246
+      ],
+      "matchedRms": 0.02
+    },
+    "gate": {
+      "language": "nl",
+      "seconds": 23.15,
+      "source": [],
+      "split": "domain",
+      "sha256": "6d279a20eaffdece22a650b35e733a189b3467d4c70fbfaf4cae7bbb858ecfe7",
+      "glossarySha256": "bb216b2ff09b5d356b8e21d09acc42ddcdb14b168e8c7ec8ac4332aa07658225",
+      "referenceSha256": "a5fc0526026131da3bc61d94639e59383dc911e20f81ba75955f7773def88ace"
+    },
+    "cellar": {
+      "language": "nl",
+      "seconds": 24.05,
+      "source": [],
+      "split": "domain",
+      "sha256": "8c1dee27342d7a3790be139d9449cb118649c63cee048c1bf42de9c4b7ad55cd",
+      "glossarySha256": "bb216b2ff09b5d356b8e21d09acc42ddcdb14b168e8c7ec8ac4332aa07658225",
+      "referenceSha256": "d248dc46d4540249e7345f0e1a06a23653f3deb410f7ac32dedd5a21b1d7a07e"
+    },
+    "nl2-balanced": {
+      "language": "nl",
+      "seconds": 21.66,
+      "source": [
+        "15226839226600564220.wav",
+        "10609614574341295486.wav",
+        "11398947130799676754.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "4a625f4d543f01952aae3afee3498b51ba4ae7bce8eeadf82dcbc247fee48f02",
+      "referenceSha256": "dccbc2ff3663bd593ea0a3dc810621ef040296e53f7389dd3e7a226c64ede8df",
+      "sourceWordCounts": [
+        17,
+        18,
+        22
+      ],
+      "originalRms": [
+        0.002243020952896371,
+        0.0027876913198273488,
+        0.0027428199235357896
+      ],
+      "matchedRms": 0.02
+    },
+    "nl3-balanced": {
+      "language": "nl",
+      "seconds": 23.7,
+      "source": [
+        "7916290996508300172.wav",
+        "10434531962106328123.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "2c118a26d1987e40983cd8dc9d85a37b313da5f6dc0592e7dca5f01e40b91ff5",
+      "referenceSha256": "849fc366c36051c84b4eb2793758e2be14a8631ec782f14773fdcff05877d67c",
+      "sourceWordCounts": [
+        33,
+        20
+      ],
+      "originalRms": [
+        0.0030357793221666945,
+        0.029050145405232358
+      ],
+      "matchedRms": 0.02
+    },
+    "nl4-balanced": {
+      "language": "nl",
+      "seconds": 22.62,
+      "source": [
+        "8496631902850055591.wav",
+        "14574805722469946570.wav",
+        "7336542253066611031.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "8da28e4de42bec36632a4e18a9f57886022e1a8b3fea299fb0567c823d79a1a3",
+      "referenceSha256": "00a0554610ffad9aca5bc0eb785f4a6b3d12400e4917e841f2442f43e11d7e6d",
+      "sourceWordCounts": [
+        12,
+        23,
+        18
+      ],
+      "originalRms": [
+        0.003334411547789748,
+        0.0031299155387458817,
+        0.0036098190821426948
+      ],
+      "matchedRms": 0.02
+    },
+    "nl5-balanced": {
+      "language": "nl",
+      "seconds": 26.94,
+      "source": [
+        "8443123972606700409.wav",
+        "17132122193860633456.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "6c142d869d4b96154d78d515d5079e6d3b206db5cedd5756e2b1e8cc548ba9d4",
+      "referenceSha256": "93114aeaf81aa2aa1ac04c5a03ed682c710288d6a1edafe4f3b97d2c75d1c38b",
+      "sourceWordCounts": [
+        28,
+        21
+      ],
+      "originalRms": [
+        0.028065914900246312,
+        0.03573640060647517
+      ],
+      "matchedRms": 0.02
+    },
+    "nl6-balanced": {
+      "language": "nl",
+      "seconds": 26.22,
+      "source": [
+        "11925742001839621408.wav",
+        "13967055926580380737.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "f07a9f15ed8efa1cea57a63c760c8edfeea26bfa338465d3ccf6cf9999c986cf",
+      "referenceSha256": "8c68fddbf01f7a3b4d647151287ffcc96119ecebef3bcb633de42a4fef2a9542",
+      "sourceWordCounts": [
+        37,
+        18
+      ],
+      "originalRms": [
+        0.001787262105170282,
+        0.03136557427657429
+      ],
+      "matchedRms": 0.02
+    },
+    "nl7-balanced": {
+      "language": "nl",
+      "seconds": 26.46,
+      "source": [
+        "6602388319377992527.wav",
+        "152991862662457871.wav",
+        "14792130530563708920.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "bc82d6b0d0fbba3632f4ef3659e06351483bf7c31dc78b11aaac274f6915ed19",
+      "referenceSha256": "aba8959595ece450e0bc610c81e359b0c25b131c9802036ab5ac0ac6ec3cb8e2",
+      "sourceWordCounts": [
+        37,
+        15,
+        20
+      ],
+      "originalRms": [
+        0.004832109380103801,
+        0.0027723543408932883,
+        0.0029371739302018474
+      ],
+      "matchedRms": 0.02
+    },
+    "nl8-balanced": {
+      "language": "nl",
+      "seconds": 16.08,
+      "source": [
+        "10260784725589620600.wav",
+        "3948033985390123492.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "c33f81e91e4dd15fa5293739db02ce78ebc56271d6702a605085538a25e86bef",
+      "referenceSha256": "08a47334032ac346c3ab7a5ad67423b57066fb331b3bdf80473f16b22bf03387",
+      "sourceWordCounts": [
+        21,
+        22
+      ],
+      "originalRms": [
+        0.0018559891225064832,
+        0.0039836564158173
+      ],
+      "matchedRms": 0.02
+    },
+    "en2-balanced": {
+      "language": "en",
+      "seconds": 25.46,
+      "source": [
+        "8173060820032255320.wav",
+        "2652155470394119415.wav",
+        "1596269393232229615.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "7a65d1e26b89c8bbe890e15c111a4bdab0b02d329bb0372682b6b2b173105977",
+      "referenceSha256": "d6414016eaf3e32ad4cf2573cd2b19a24eb343e6e8646bba4fbccf5aaaef0a33",
+      "sourceWordCounts": [
+        14,
+        16,
+        26
+      ],
+      "originalRms": [
+        0.10087645264288192,
+        0.0009389260152372837,
+        0.0009899757287510807
+      ],
+      "matchedRms": 0.02
+    },
+    "en3-balanced": {
+      "language": "en",
+      "seconds": 23.18,
+      "source": [
+        "2637301866626572038.wav",
+        "13230261475791184258.wav",
+        "5106380017322065030.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "45308833b7384bac532b66d5d622e4e9220db3b385454bee09c02ec9caa6f97e",
+      "referenceSha256": "701b3b09b8dc1732a48a131b27eb2957a77fa007807795436fc1796b14af4a76",
+      "sourceWordCounts": [
+        25,
+        12,
+        22
+      ],
+      "originalRms": [
+        0.0008627031783722915,
+        0.0006590152526724154,
+        0.027598877787170913
+      ],
+      "matchedRms": 0.02
+    },
+    "en4-balanced": {
+      "language": "en",
+      "seconds": 25.42,
+      "source": [
+        "10492135991603561867.wav",
+        "6817878979697223927.wav",
+        "1218355507714944126.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "1e0dfd442bc8d8d914f7adfbe834873762232093a3af6a1290cc5e4a2a1f0ac2",
+      "referenceSha256": "097fec91f69edeed6aedba23aa537a384a22b6096289aa370c6058492772249f",
+      "sourceWordCounts": [
+        16,
+        21,
+        24
+      ],
+      "originalRms": [
+        0.0008817309515733759,
+        0.0004932385437330686,
+        0.09618651960450314
+      ],
+      "matchedRms": 0.02
+    },
+    "en5-balanced": {
+      "language": "en",
+      "seconds": 25.0,
+      "source": [
+        "283614893570272908.wav",
+        "4496786334735634498.wav",
+        "6917907748364342404.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "64e77c4fcaaa4fb8a02b90d2081c6f9bf6d6d2a5b5c7d57ccd655d262c62c6c9",
+      "referenceSha256": "116c31b3552f6703a989ea807d2c65561434fe76a04da57de7154798d8a50a0c",
+      "sourceWordCounts": [
+        30,
+        23,
+        20
+      ],
+      "originalRms": [
+        0.0008874503853520757,
+        0.0591892118942368,
+        0.0008376083653412402
+      ],
+      "matchedRms": 0.02
+    },
+    "en6-balanced": {
+      "language": "en",
+      "seconds": 23.58,
+      "source": [
+        "5505398583576174352.wav",
+        "6852813781354643345.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "79b19a8b0df395f368f1bab01721cfe9a6670bb2a918449c7745598baf8b1589",
+      "referenceSha256": "e12e4fdec16e27082fa92935ddd0b1c24492c5978380c8dd989b8ff7e4215b32",
+      "sourceWordCounts": [
+        47,
+        35
+      ],
+      "originalRms": [
+        0.001479565505778324,
+        0.0007178310643959246
+      ],
+      "matchedRms": 0.02
+    },
+    "en7-balanced": {
+      "language": "en",
+      "seconds": 25.08,
+      "source": [
+        "11536232800365538941.wav",
+        "11705046490861852963.wav",
+        "18320871674783850842.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "7b37a1afd7721f7a5caa3a5048a0c4012e30798067ff7541a1e5703ec4e57bae",
+      "referenceSha256": "b9988ccfe8411e4e199f486e182300e177004565084f2473d5693750289b2fc2",
+      "sourceWordCounts": [
+        25,
+        15,
+        23
+      ],
+      "originalRms": [
+        0.000955813391286569,
+        0.00037890617736269976,
+        0.0007972840642710475
+      ],
+      "matchedRms": 0.02
+    },
+    "en8-balanced": {
+      "language": "en",
+      "seconds": 27.0,
+      "source": [
+        "3927163358777802368.wav",
+        "3502277023574363012.wav"
+      ],
+      "split": "gain-control",
+      "sha256": "3fcd187a0b59b52c3a7882b0e61b9e141827719ca345510119bc4e32b471cce5",
+      "referenceSha256": "1540abe65bccc3887dce019c5a524853e9bbd08b09b4e97454a3b5d64a6dcb06",
+      "sourceWordCounts": [
+        49,
+        20
+      ],
+      "originalRms": [
+        0.00046540243919163804,
+        0.0005758310662896121
+      ],
+      "matchedRms": 0.02
+    }
+  },
+  "measurements": {
+    "full-fp16-fp16": {
+      "dialogue": {
+        "words": 28,
+        "wordErrors": 5,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 3,
+        "outputWords": 27,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": false,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1": {
+        "words": 62,
+        "wordErrors": 20,
+        "substitutions": 2,
+        "deletions": 18,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 107,
+        "outputWords": 44,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          0,
+          29
+        ],
+        "deletionsWithinTwoWordsOfJoin": 4,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1-balanced": {
+        "words": 62,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 26,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          15,
+          29
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "dialogue:prompt": {
+        "words": 28,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 2,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 2,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "gate": {
+        "words": 62,
+        "wordErrors": 13,
+        "substitutions": 10,
+        "deletions": 0,
+        "insertions": 3,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 23,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 0,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "gate:gloss": {
+        "words": 62,
+        "wordErrors": 10,
+        "substitutions": 8,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 20,
+        "outputWords": 64,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 2,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar": {
+        "words": 60,
+        "wordErrors": 4,
+        "substitutions": 3,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 2,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar:gloss": {
+        "words": 60,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 1,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1-balanced": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl2-balanced": {
+        "words": 57,
+        "wordErrors": 6,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 298,
+        "charErrors": 17,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          17,
+          17,
+          19
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl3-balanced": {
+        "words": 53,
+        "wordErrors": 11,
+        "substitutions": 8,
+        "deletions": 3,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 287,
+        "charErrors": 17,
+        "outputWords": 50,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          29,
+          13
+        ],
+        "deletionsWithinTwoWordsOfJoin": 1,
+        "nameCount": 2,
+        "namesPresent": 0,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl4-balanced": {
+        "words": 53,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 2,
+        "outputWords": 53,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          23,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 4,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl5-balanced": {
+        "words": 49,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 5,
+        "outputWords": 49,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          26,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl6-balanced": {
+        "words": 55,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 354,
+        "charErrors": 4,
+        "outputWords": 55,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          35,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl7-balanced": {
+        "words": 72,
+        "wordErrors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 0,
+        "outputWords": 72,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          37,
+          15,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 2,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl8-balanced": {
+        "words": 43,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 213,
+        "charErrors": 1,
+        "outputWords": 41,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          17,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en2-balanced": {
+        "words": 56,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 276,
+        "charErrors": 6,
+        "outputWords": 56,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          16,
+          26
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en3-balanced": {
+        "words": 59,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 294,
+        "charErrors": 18,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          24,
+          10,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en4-balanced": {
+        "words": 61,
+        "wordErrors": 4,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 266,
+        "charErrors": 7,
+        "outputWords": 61,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          14,
+          20,
+          23
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 17,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en5-balanced": {
+        "words": 73,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 275,
+        "charErrors": 2,
+        "outputWords": 73,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          29,
+          23,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 4,
+        "namesPresent": 4,
+        "distractorCount": 14,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en6-balanced": {
+        "words": 82,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 10,
+        "outputWords": 82,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          46,
+          34
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 3,
+        "namesPresent": 3,
+        "distractorCount": 15,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en7-balanced": {
+        "words": 63,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 284,
+        "charErrors": 14,
+        "outputWords": 61,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          22,
+          14,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 2,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en8-balanced": {
+        "words": 69,
+        "wordErrors": 6,
+        "substitutions": 5,
+        "deletions": 0,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 355,
+        "charErrors": 13,
+        "outputWords": 70,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          45,
+          19
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 6,
+        "namesPresent": 4,
+        "distractorCount": 12,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      }
+    },
+    "full-fp16-q4f16": {
+      "dialogue": {
+        "words": 28,
+        "wordErrors": 5,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 3,
+        "outputWords": 27,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": false,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 3,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1": {
+        "words": 62,
+        "wordErrors": 20,
+        "substitutions": 2,
+        "deletions": 18,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 107,
+        "outputWords": 44,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          0,
+          29
+        ],
+        "deletionsWithinTwoWordsOfJoin": 4,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1-balanced": {
+        "words": 62,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 26,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          15,
+          29
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "dialogue:prompt": {
+        "words": 28,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 2,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 2,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "gate": {
+        "words": 62,
+        "wordErrors": 13,
+        "substitutions": 10,
+        "deletions": 0,
+        "insertions": 3,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 23,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 0,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "gate:gloss": {
+        "words": 62,
+        "wordErrors": 10,
+        "substitutions": 8,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 20,
+        "outputWords": 64,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 2,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar": {
+        "words": 60,
+        "wordErrors": 4,
+        "substitutions": 3,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 2,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar:gloss": {
+        "words": 60,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 1,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1-balanced": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl2-balanced": {
+        "words": 57,
+        "wordErrors": 6,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 298,
+        "charErrors": 17,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          17,
+          17,
+          19
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl3-balanced": {
+        "words": 53,
+        "wordErrors": 11,
+        "substitutions": 8,
+        "deletions": 3,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 287,
+        "charErrors": 19,
+        "outputWords": 50,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          29,
+          13
+        ],
+        "deletionsWithinTwoWordsOfJoin": 1,
+        "nameCount": 2,
+        "namesPresent": 0,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl4-balanced": {
+        "words": 53,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 2,
+        "outputWords": 53,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          23,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 4,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl5-balanced": {
+        "words": 49,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 5,
+        "outputWords": 49,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          26,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl6-balanced": {
+        "words": 55,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 354,
+        "charErrors": 4,
+        "outputWords": 55,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          35,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl7-balanced": {
+        "words": 72,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 2,
+        "outputWords": 72,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          36,
+          15,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl8-balanced": {
+        "words": 43,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 213,
+        "charErrors": 2,
+        "outputWords": 41,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          17,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en2-balanced": {
+        "words": 56,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 276,
+        "charErrors": 6,
+        "outputWords": 56,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          16,
+          26
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en3-balanced": {
+        "words": 59,
+        "wordErrors": 4,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 294,
+        "charErrors": 20,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          24,
+          9,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en4-balanced": {
+        "words": 61,
+        "wordErrors": 4,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 266,
+        "charErrors": 7,
+        "outputWords": 61,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          14,
+          20,
+          23
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 17,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en5-balanced": {
+        "words": 73,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 275,
+        "charErrors": 3,
+        "outputWords": 73,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          29,
+          22,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 4,
+        "namesPresent": 3,
+        "distractorCount": 14,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en6-balanced": {
+        "words": 82,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 10,
+        "outputWords": 82,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          46,
+          34
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 3,
+        "namesPresent": 3,
+        "distractorCount": 15,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en7-balanced": {
+        "words": 63,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 284,
+        "charErrors": 14,
+        "outputWords": 61,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          22,
+          14,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 2,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en8-balanced": {
+        "words": 69,
+        "wordErrors": 6,
+        "substitutions": 5,
+        "deletions": 0,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 355,
+        "charErrors": 13,
+        "outputWords": 70,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          45,
+          19
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 6,
+        "namesPresent": 4,
+        "distractorCount": 12,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      }
+    },
+    "full-q4f16-q4f16": {
+      "dialogue": {
+        "words": 28,
+        "wordErrors": 5,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 3,
+        "outputWords": 27,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": false,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1": {
+        "words": 62,
+        "wordErrors": 20,
+        "substitutions": 2,
+        "deletions": 18,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 107,
+        "outputWords": 44,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          0,
+          29
+        ],
+        "deletionsWithinTwoWordsOfJoin": 4,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1-balanced": {
+        "words": 62,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 26,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          15,
+          29
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "dialogue:prompt": {
+        "words": 28,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 2,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 2,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "gate": {
+        "words": 62,
+        "wordErrors": 13,
+        "substitutions": 10,
+        "deletions": 0,
+        "insertions": 3,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 23,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 0,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "gate:gloss": {
+        "words": 62,
+        "wordErrors": 10,
+        "substitutions": 8,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 20,
+        "outputWords": 64,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 2,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar": {
+        "words": 60,
+        "wordErrors": 4,
+        "substitutions": 3,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 2,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar:gloss": {
+        "words": 60,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 1,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1-balanced": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl2-balanced": {
+        "words": 57,
+        "wordErrors": 6,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 298,
+        "charErrors": 18,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          17,
+          17,
+          19
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl3-balanced": {
+        "words": 53,
+        "wordErrors": 12,
+        "substitutions": 9,
+        "deletions": 2,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 287,
+        "charErrors": 13,
+        "outputWords": 52,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          29,
+          13
+        ],
+        "deletionsWithinTwoWordsOfJoin": 1,
+        "nameCount": 2,
+        "namesPresent": 0,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl4-balanced": {
+        "words": 53,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 2,
+        "outputWords": 53,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          23,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 4,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl5-balanced": {
+        "words": 49,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 5,
+        "outputWords": 49,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          26,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl6-balanced": {
+        "words": 55,
+        "wordErrors": 3,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 354,
+        "charErrors": 5,
+        "outputWords": 56,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          35,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl7-balanced": {
+        "words": 72,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 2,
+        "outputWords": 72,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          36,
+          15,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl8-balanced": {
+        "words": 43,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 213,
+        "charErrors": 2,
+        "outputWords": 41,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          17,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en2-balanced": {
+        "words": 56,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 276,
+        "charErrors": 6,
+        "outputWords": 56,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          16,
+          26
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en3-balanced": {
+        "words": 59,
+        "wordErrors": 4,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 294,
+        "charErrors": 20,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          24,
+          9,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en4-balanced": {
+        "words": 61,
+        "wordErrors": 4,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 266,
+        "charErrors": 7,
+        "outputWords": 61,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          14,
+          20,
+          23
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 17,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en5-balanced": {
+        "words": 73,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 275,
+        "charErrors": 3,
+        "outputWords": 73,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          29,
+          22,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 4,
+        "namesPresent": 3,
+        "distractorCount": 14,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en6-balanced": {
+        "words": 82,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 10,
+        "outputWords": 82,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          46,
+          34
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 3,
+        "namesPresent": 3,
+        "distractorCount": 15,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en7-balanced": {
+        "words": 63,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 284,
+        "charErrors": 14,
+        "outputWords": 61,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          22,
+          14,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 2,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en8-balanced": {
+        "words": 69,
+        "wordErrors": 6,
+        "substitutions": 5,
+        "deletions": 0,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 355,
+        "charErrors": 13,
+        "outputWords": 70,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          45,
+          19
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 6,
+        "namesPresent": 4,
+        "distractorCount": 12,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      }
+    },
+    "full-q8-q8": {
+      "dialogue": {
+        "words": 28,
+        "wordErrors": 5,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 4,
+        "outputWords": 27,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": false,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "dialogue:prompt": {
+        "words": 28,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 2,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 2,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1": {
+        "words": 62,
+        "wordErrors": 49,
+        "substitutions": 2,
+        "deletions": 47,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 240,
+        "outputWords": 15,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          0,
+          0
+        ],
+        "deletionsWithinTwoWordsOfJoin": 6,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1:ts": {
+        "words": 62,
+        "wordErrors": 49,
+        "substitutions": 2,
+        "deletions": 47,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 240,
+        "outputWords": 15,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          0,
+          0
+        ],
+        "deletionsWithinTwoWordsOfJoin": 6,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "dialogue:ts": {
+        "words": 28,
+        "wordErrors": 5,
+        "substitutions": 4,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 4,
+        "outputWords": 27,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": false,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1:ts": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "gate": {
+        "words": 62,
+        "wordErrors": 15,
+        "substitutions": 12,
+        "deletions": 0,
+        "insertions": 3,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 26,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 0,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "gate:gloss": {
+        "words": 62,
+        "wordErrors": 12,
+        "substitutions": 10,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 22,
+        "outputWords": 64,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 2,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar": {
+        "words": 60,
+        "wordErrors": 4,
+        "substitutions": 3,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 2,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar:gloss": {
+        "words": 60,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 1,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "en1-balanced": {
+        "words": 62,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 26,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          15,
+          29
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl1-balanced": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl2-balanced": {
+        "words": 57,
+        "wordErrors": 6,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 298,
+        "charErrors": 17,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          17,
+          17,
+          19
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl3-balanced": {
+        "words": 53,
+        "wordErrors": 12,
+        "substitutions": 9,
+        "deletions": 2,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 287,
+        "charErrors": 17,
+        "outputWords": 52,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          29,
+          13
+        ],
+        "deletionsWithinTwoWordsOfJoin": 1,
+        "nameCount": 2,
+        "namesPresent": 0,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl4-balanced": {
+        "words": 53,
+        "wordErrors": 3,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 1,
+        "outputWords": 54,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          22,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 4,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl5-balanced": {
+        "words": 49,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 6,
+        "outputWords": 49,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          25,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl6-balanced": {
+        "words": 55,
+        "wordErrors": 3,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 354,
+        "charErrors": 5,
+        "outputWords": 56,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          35,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl7-balanced": {
+        "words": 72,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 2,
+        "outputWords": 72,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          36,
+          15,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl8-balanced": {
+        "words": 43,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 213,
+        "charErrors": 1,
+        "outputWords": 43,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          21,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en2-balanced": {
+        "words": 56,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 276,
+        "charErrors": 5,
+        "outputWords": 56,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          12,
+          16,
+          26
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en3-balanced": {
+        "words": 59,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 294,
+        "charErrors": 18,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          24,
+          10,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en4-balanced": {
+        "words": 61,
+        "wordErrors": 4,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 266,
+        "charErrors": 7,
+        "outputWords": 61,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          14,
+          20,
+          23
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 17,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en5-balanced": {
+        "words": 73,
+        "wordErrors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 275,
+        "charErrors": 0,
+        "outputWords": 73,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          30,
+          23,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 4,
+        "namesPresent": 4,
+        "distractorCount": 14,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en6-balanced": {
+        "words": 82,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 10,
+        "outputWords": 82,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          46,
+          34
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 3,
+        "namesPresent": 3,
+        "distractorCount": 15,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en7-balanced": {
+        "words": 63,
+        "wordErrors": 4,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 284,
+        "charErrors": 17,
+        "outputWords": 63,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          23,
+          14,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 2,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en8-balanced": {
+        "words": 69,
+        "wordErrors": 8,
+        "substitutions": 7,
+        "deletions": 0,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 355,
+        "charErrors": 21,
+        "outputWords": 70,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          45,
+          17
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 6,
+        "namesPresent": 4,
+        "distractorCount": 12,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      }
+    },
+    "turbo-fp16-fp16": {
+      "dialogue": {
+        "words": 28,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 3,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1": {
+        "words": 62,
+        "wordErrors": 49,
+        "substitutions": 2,
+        "deletions": 47,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 240,
+        "outputWords": 15,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          0,
+          0
+        ],
+        "deletionsWithinTwoWordsOfJoin": 6,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1-balanced": {
+        "words": 62,
+        "wordErrors": 4,
+        "substitutions": 2,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 24,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          14,
+          15,
+          29
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "dialogue:prompt": {
+        "words": 28,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 2,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 2,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "gate": {
+        "words": 62,
+        "wordErrors": 11,
+        "substitutions": 9,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 15,
+        "outputWords": 64,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 1,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "gate:gloss": {
+        "words": 62,
+        "wordErrors": 10,
+        "substitutions": 8,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 13,
+        "outputWords": 64,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 2,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar": {
+        "words": 60,
+        "wordErrors": 4,
+        "substitutions": 3,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 2,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar:gloss": {
+        "words": 60,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 1,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1-balanced": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl2-balanced": {
+        "words": 57,
+        "wordErrors": 8,
+        "substitutions": 6,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 298,
+        "charErrors": 21,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          17,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl3-balanced": {
+        "words": 53,
+        "wordErrors": 8,
+        "substitutions": 6,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 287,
+        "charErrors": 13,
+        "outputWords": 55,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          31,
+          16
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 0,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl4-balanced": {
+        "words": 53,
+        "wordErrors": 3,
+        "substitutions": 2,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 2,
+        "outputWords": 52,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          21,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 4,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl5-balanced": {
+        "words": 49,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 7,
+        "outputWords": 49,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          25,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl6-balanced": {
+        "words": 55,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 354,
+        "charErrors": 3,
+        "outputWords": 55,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          36,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl7-balanced": {
+        "words": 72,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 2,
+        "outputWords": 72,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          36,
+          15,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl8-balanced": {
+        "words": 43,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 213,
+        "charErrors": 2,
+        "outputWords": 43,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          20,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en2-balanced": {
+        "words": 56,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 276,
+        "charErrors": 6,
+        "outputWords": 56,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          16,
+          26
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en3-balanced": {
+        "words": 59,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 294,
+        "charErrors": 18,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          24,
+          10,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en4-balanced": {
+        "words": 61,
+        "wordErrors": 5,
+        "substitutions": 5,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 266,
+        "charErrors": 9,
+        "outputWords": 61,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          14,
+          19,
+          23
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 17,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en5-balanced": {
+        "words": 73,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 275,
+        "charErrors": 5,
+        "outputWords": 73,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          30,
+          21,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 4,
+        "namesPresent": 2,
+        "distractorCount": 14,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en6-balanced": {
+        "words": 82,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 13,
+        "outputWords": 82,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          45,
+          34
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 3,
+        "namesPresent": 3,
+        "distractorCount": 15,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en7-balanced": {
+        "words": 63,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 284,
+        "charErrors": 14,
+        "outputWords": 61,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          22,
+          14,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 2,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en8-balanced": {
+        "words": 69,
+        "wordErrors": 8,
+        "substitutions": 6,
+        "deletions": 1,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 355,
+        "charErrors": 21,
+        "outputWords": 69,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          44,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 6,
+        "namesPresent": 4,
+        "distractorCount": 12,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      }
+    },
+    "turbo-q4f16-q4f16": {
+      "dialogue": {
+        "words": 28,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 3,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 3,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1": {
+        "words": 62,
+        "wordErrors": 48,
+        "substitutions": 1,
+        "deletions": 47,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 238,
+        "outputWords": 15,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          14,
+          0,
+          0
+        ],
+        "deletionsWithinTwoWordsOfJoin": 6,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1-balanced": {
+        "words": 62,
+        "wordErrors": 4,
+        "substitutions": 2,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 24,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          14,
+          15,
+          29
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "dialogue:prompt": {
+        "words": 28,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 2,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 2,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "gate": {
+        "words": 62,
+        "wordErrors": 11,
+        "substitutions": 9,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 15,
+        "outputWords": 64,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 1,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "gate:gloss": {
+        "words": 62,
+        "wordErrors": 10,
+        "substitutions": 8,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 13,
+        "outputWords": 64,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 2,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar": {
+        "words": 60,
+        "wordErrors": 4,
+        "substitutions": 3,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 3,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar:gloss": {
+        "words": 60,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 1,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1-balanced": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 3,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl2-balanced": {
+        "words": 57,
+        "wordErrors": 7,
+        "substitutions": 5,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 298,
+        "charErrors": 21,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          17,
+          19
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl3-balanced": {
+        "words": 53,
+        "wordErrors": 8,
+        "substitutions": 6,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 287,
+        "charErrors": 13,
+        "outputWords": 55,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          31,
+          16
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 0,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl4-balanced": {
+        "words": 53,
+        "wordErrors": 4,
+        "substitutions": 3,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 2,
+        "outputWords": 52,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          20,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 4,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl5-balanced": {
+        "words": 49,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 7,
+        "outputWords": 49,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          25,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl6-balanced": {
+        "words": 55,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 354,
+        "charErrors": 4,
+        "outputWords": 55,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          35,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl7-balanced": {
+        "words": 72,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 2,
+        "outputWords": 72,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          36,
+          15,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl8-balanced": {
+        "words": 43,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 213,
+        "charErrors": 4,
+        "outputWords": 43,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          20,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en2-balanced": {
+        "words": 56,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 276,
+        "charErrors": 8,
+        "outputWords": 56,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          16,
+          26
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en3-balanced": {
+        "words": 59,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 294,
+        "charErrors": 17,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          24,
+          10,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en4-balanced": {
+        "words": 61,
+        "wordErrors": 5,
+        "substitutions": 5,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 266,
+        "charErrors": 9,
+        "outputWords": 61,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          14,
+          19,
+          23
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 17,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en5-balanced": {
+        "words": 73,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 275,
+        "charErrors": 3,
+        "outputWords": 73,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          30,
+          21,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 4,
+        "namesPresent": 2,
+        "distractorCount": 14,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en6-balanced": {
+        "words": 82,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 13,
+        "outputWords": 82,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          45,
+          34
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 3,
+        "namesPresent": 3,
+        "distractorCount": 15,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en7-balanced": {
+        "words": 63,
+        "wordErrors": 4,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 284,
+        "charErrors": 17,
+        "outputWords": 63,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          23,
+          14,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 2,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en8-balanced": {
+        "words": 69,
+        "wordErrors": 7,
+        "substitutions": 6,
+        "deletions": 0,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 355,
+        "charErrors": 20,
+        "outputWords": 70,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          44,
+          19
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 6,
+        "namesPresent": 4,
+        "distractorCount": 12,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      }
+    },
+    "turbo-q8-fp16": {
+      "dialogue": {
+        "words": 28,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 3,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "dialogue:prompt": {
+        "words": 28,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 2,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 2,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1": {
+        "words": 62,
+        "wordErrors": 49,
+        "substitutions": 2,
+        "deletions": 47,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 240,
+        "outputWords": 15,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          0,
+          0
+        ],
+        "deletionsWithinTwoWordsOfJoin": 6,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      }
+    },
+    "turbo-q8-q4f16": {
+      "dialogue": {
+        "words": 28,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 3,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "dialogue:prompt": {
+        "words": 28,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 2,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 2,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1": {
+        "words": 62,
+        "wordErrors": 49,
+        "substitutions": 2,
+        "deletions": 47,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 240,
+        "outputWords": 15,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          0,
+          0
+        ],
+        "deletionsWithinTwoWordsOfJoin": 6,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      }
+    },
+    "turbo-q8-q8": {
+      "dialogue": {
+        "words": 28,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 3,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "dialogue:prompt": {
+        "words": 28,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 2,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 2,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1": {
+        "words": 62,
+        "wordErrors": 49,
+        "substitutions": 2,
+        "deletions": 47,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 240,
+        "outputWords": 15,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          0,
+          0
+        ],
+        "deletionsWithinTwoWordsOfJoin": 6,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1-0": {
+        "words": 17,
+        "wordErrors": 4,
+        "substitutions": 2,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 111,
+        "charErrors": 19,
+        "outputWords": 15,
+        "tokenCapReached": false,
+        "nonemptyRawOutput": true
+      },
+      "en1-1": {
+        "words": 16,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 88,
+        "charErrors": 7,
+        "outputWords": 16,
+        "tokenCapReached": false,
+        "nonemptyRawOutput": true
+      },
+      "en1-2": {
+        "words": 29,
+        "wordErrors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 133,
+        "charErrors": 0,
+        "outputWords": 29,
+        "tokenCapReached": false,
+        "nonemptyRawOutput": true
+      },
+      "silence": {
+        "words": 0,
+        "wordErrors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 0,
+        "charErrors": 0,
+        "outputWords": 0,
+        "tokenCapReached": false,
+        "namesPresent": 0,
+        "switchPresent": false,
+        "quietTailHits": 0,
+        "nonemptyRawOutput": true
+      },
+      "silence:prompt": {
+        "words": 0,
+        "wordErrors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 0,
+        "charErrors": 0,
+        "outputWords": 0,
+        "tokenCapReached": false,
+        "namesPresent": 0,
+        "switchPresent": false,
+        "quietTailHits": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1-balanced": {
+        "words": 62,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 26,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          15,
+          29
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en1:ts": {
+        "words": 62,
+        "wordErrors": 9,
+        "substitutions": 7,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 42,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          11,
+          29
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "overlap": {
+        "words": 28,
+        "wordErrors": 4,
+        "substitutions": 3,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 5,
+        "outputWords": 27,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "en1-balanced:ts": {
+        "words": 62,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 332,
+        "charErrors": 26,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          13,
+          15,
+          29
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "overlap:prompt": {
+        "words": 28,
+        "wordErrors": 3,
+        "substitutions": 2,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 4,
+        "outputWords": 27,
+        "tokenCapReached": false,
+        "namesPresent": 2,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "dialogue:ts": {
+        "words": 28,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 3,
+        "outputWords": 28,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1:ts": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl1-balanced": {
+        "words": 65,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 351,
+        "charErrors": 1,
+        "outputWords": 65,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          18,
+          30
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "noise": {
+        "words": 28,
+        "wordErrors": 5,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 10,
+        "outputWords": 29,
+        "tokenCapReached": false,
+        "namesPresent": 1,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "noise:prompt": {
+        "words": 28,
+        "wordErrors": 4,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 110,
+        "charErrors": 8,
+        "outputWords": 29,
+        "tokenCapReached": false,
+        "namesPresent": 2,
+        "switchPresent": true,
+        "quietTailHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl1-0": {
+        "words": 17,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 128,
+        "charErrors": 3,
+        "outputWords": 17,
+        "tokenCapReached": false,
+        "nonemptyRawOutput": true
+      },
+      "nl1-1": {
+        "words": 18,
+        "wordErrors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 90,
+        "charErrors": 0,
+        "outputWords": 18,
+        "tokenCapReached": false,
+        "nonemptyRawOutput": true
+      },
+      "nl1-2": {
+        "words": 30,
+        "wordErrors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 133,
+        "charErrors": 0,
+        "outputWords": 30,
+        "tokenCapReached": false,
+        "nonemptyRawOutput": true
+      },
+      "nl2": {
+        "words": 57,
+        "wordErrors": 7,
+        "substitutions": 5,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 298,
+        "charErrors": 20,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          17,
+          19
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en2": {
+        "words": 56,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 276,
+        "charErrors": 7,
+        "outputWords": 56,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          16,
+          26
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "gate": {
+        "words": 62,
+        "wordErrors": 10,
+        "substitutions": 8,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 13,
+        "outputWords": 64,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 1,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "gate:gloss": {
+        "words": 62,
+        "wordErrors": 10,
+        "substitutions": 8,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 271,
+        "charErrors": 12,
+        "outputWords": 64,
+        "tokenCapReached": false,
+        "nameCount": 3,
+        "namesPresent": 2,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "switchCount": 1,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar": {
+        "words": 60,
+        "wordErrors": 4,
+        "substitutions": 3,
+        "deletions": 1,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 2,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 1,
+        "nonemptyRawOutput": true
+      },
+      "cellar:gloss": {
+        "words": 60,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 250,
+        "charErrors": 1,
+        "outputWords": 60,
+        "tokenCapReached": false,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "switchCount": 2,
+        "switchHits": 2,
+        "nonemptyRawOutput": true
+      },
+      "nl2-balanced": {
+        "words": 57,
+        "wordErrors": 7,
+        "substitutions": 5,
+        "deletions": 0,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 298,
+        "charErrors": 20,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          17,
+          19
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl3-balanced": {
+        "words": 53,
+        "wordErrors": 10,
+        "substitutions": 7,
+        "deletions": 1,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 287,
+        "charErrors": 18,
+        "outputWords": 54,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          29,
+          16
+        ],
+        "deletionsWithinTwoWordsOfJoin": 1,
+        "nameCount": 2,
+        "namesPresent": 0,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl4-balanced": {
+        "words": 53,
+        "wordErrors": 3,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 1,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 2,
+        "outputWords": 54,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          22,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 1,
+        "distractorCount": 4,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl5-balanced": {
+        "words": 49,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 300,
+        "charErrors": 7,
+        "outputWords": 49,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          25,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl6-balanced": {
+        "words": 55,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 354,
+        "charErrors": 5,
+        "outputWords": 55,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          35,
+          18
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl7-balanced": {
+        "words": 72,
+        "wordErrors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 2,
+        "outputWords": 72,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          36,
+          15,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 3,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "nl8-balanced": {
+        "words": 43,
+        "wordErrors": 6,
+        "substitutions": 4,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 213,
+        "charErrors": 2,
+        "outputWords": 41,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          16,
+          21
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 5,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en2-balanced": {
+        "words": 56,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 276,
+        "charErrors": 7,
+        "outputWords": 56,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          11,
+          16,
+          26
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 1,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en3-balanced": {
+        "words": 59,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 294,
+        "charErrors": 17,
+        "outputWords": 59,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          24,
+          10,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 0,
+        "namesPresent": 0,
+        "distractorCount": 18,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en4-balanced": {
+        "words": 61,
+        "wordErrors": 5,
+        "substitutions": 5,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 266,
+        "charErrors": 9,
+        "outputWords": 61,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          14,
+          19,
+          23
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 1,
+        "namesPresent": 0,
+        "distractorCount": 17,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en5-balanced": {
+        "words": 73,
+        "wordErrors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 275,
+        "charErrors": 4,
+        "outputWords": 73,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          30,
+          21,
+          20
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 4,
+        "namesPresent": 2,
+        "distractorCount": 14,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en6-balanced": {
+        "words": 82,
+        "wordErrors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 350,
+        "charErrors": 13,
+        "outputWords": 82,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          45,
+          34
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 3,
+        "namesPresent": 3,
+        "distractorCount": 15,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en7-balanced": {
+        "words": 63,
+        "wordErrors": 5,
+        "substitutions": 3,
+        "deletions": 2,
+        "insertions": 0,
+        "extraRepeatedBigrams": 0,
+        "chars": 284,
+        "charErrors": 14,
+        "outputWords": 61,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          22,
+          14,
+          22
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 2,
+        "namesPresent": 2,
+        "distractorCount": 16,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      },
+      "en8-balanced": {
+        "words": 69,
+        "wordErrors": 8,
+        "substitutions": 5,
+        "deletions": 1,
+        "insertions": 2,
+        "extraRepeatedBigrams": 0,
+        "chars": 355,
+        "charErrors": 20,
+        "outputWords": 70,
+        "tokenCapReached": false,
+        "matchesBySource": [
+          44,
+          19
+        ],
+        "deletionsWithinTwoWordsOfJoin": 0,
+        "nameCount": 6,
+        "namesPresent": 4,
+        "distractorCount": 12,
+        "falseMentions": 0,
+        "nonemptyRawOutput": true
+      }
+    }
+  }
+}

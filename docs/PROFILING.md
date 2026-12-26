@@ -49,6 +49,8 @@ The compute lab emits **hydra:benchmark** on stage changes. Its JSON includes de
 
 [Headless evidence](lab/decoder-wasm.json) shows that the verified 1,815,335,624-byte merged decoder loaded alone in Chromium on WASM with one thread. A local mirror served the exact pinned file. Streaming into a preallocated Uint8Array took about 151 seconds and session creation a further 149 seconds under heavy host contention. ORT reported 131 inputs and 129 outputs and released the session. These times are diagnostic only. This experiment did not run inference, test the combined encoder and decoder or reproduce the owner's WebGPU path.
 
+The successful run used disabled graph optimizations. [Repeating with all optimizations](lab/decoder-wasm-all.json) in a fresh Chromium process, same SHA-256, runtime and streaming method, received all bytes, then failed during session creation with ORT code 6, `std::bad_alloc`. No Linux cgroup OOM kill occurred. Reproduce with `python research/decoder_check.py PATH_TO_VERIFIED_DECODER stream all`. Host pressure was uncontrolled. The comparison suggests testing graph optimization and peak allocation before blaming download size or GPU precision support.
+
 The optional second button in the lab runs this diagnostic separately and may download 1.82 GB. Keep the first attempt on WebGPU with streaming and disabled optimization, then vary one field at a time. Compare response allocation, byte count and session creation. The browser reads the previous cache if accessible. A size check is not a cryptographic integrity check. A worker exit or navigation can prevent export. Use the same input and build for comparisons. The earlier series 3 failures do not identify their underlying cause.
 
 Reproduce locally with npm ci --ignore-scripts, npm test and npm run build. Serve site over localhost and supply the device-profiler demo's built module at /device-profiler/device-profiler.js. Use python research/test_lab.py with the resulting /parallel/probe.html URL. For decoder-only reproduction run python research/decoder_check.py PATH_TO_VERIFIED_DECODER stream disabled. Python harnesses require Playwright and Chromium. Model metadata and upstream SHA-256 are in [precision-assets.json](precision-assets.json).
@@ -69,3 +71,33 @@ Choose **Single configuration** on the parallel benchmark or open the [standard 
 The initial Windows six-utterance pilot has a 41.6 dB RMS range within its English window and 3.9 dB in Dutch. In the extended set five of eight English windows span more than 30 dB. A low combined WER can hide a lost quiet turn. Keep unmodified and level-matched results separate and inspect deletions. A new gain policy for actual meetings belongs in the audio evaluation with audio-fusion.
 
 [Q4 targeted run](lab/synthetic-q4.json) completed in 38.92 s in a separate live-page check with no ONNX weight requests. A targeted request avoids losing lower-priority measurements to the shared deadline. The 42 recordings total 390.58 seconds and 972 normalized reference words. The loader check verifies sample order and denominators using simulated ASR and must be kept separate from quality results.
+
+## Turbo export history
+
+[Revision audit](lab/revisions.json) uses Hugging Face LFS content IDs for encoder and merged decoder files plus canonical JSON hashes. Run `python research/revisions.py` from the repository root. Across 2782fd2 → 2f3ff54 only the FP16 and Q4F16 merged decoders changed among those graphs. Results for the current versions cannot establish the quality of those older decoders. Across 2f3ff54 → 360ebcd the files have the same content IDs. Only the Transformers.js external-data setting for the unquantized encoder changed in the checked JSON. Count identical assets once, and recheck loading when the loader configuration changes. This is a file comparison. No earlier decoder was scored.
+
+## Browser checks against the synthetic projection
+
+The [eight matched runs](lab/projection-check.json) compare Turbo Q8 WASM 1T with a fixed assumption of three steps per audio second and the previously recorded component medians. Real RTF spanned 11.55–54.95 on the shared Linux host while native tests were running. The projection differed by −4.4% to +135.7% relative to the measured inference time. The same 12 s dialogue yielded 54.95 and 32.00 with different decoding. These data confound contention, warm-up, decoding and changes in generated token count. They provide no safe universal correction. Use the synthetic run to order trials, preserve unknowns on timeout, and validate the shortlisted profile on real speech. No physical GPU calibration exists yet.
+
+Reproduce with `python research/browser_quality.py WORK large-v3-turbo q8 dialogue nl1 en1 overlap >run.jsonl` after building the site and staging the fixtures and pinned local mirror (see [native setup](quality/README.md)). Run `python research/check_projection.py run.jsonl`. A cold start is separate from the per-clip time. The browser test uses the direct worker with localhost model URLs and a timestamp switch. Each recording runs without and then with segment timestamps in the same worker. These paired tests share audio and are unsuitable for timing causal effects.
+
+[Both real Chromium batches](lab/browser-quality.json) contain only metrics. The second uses `en1-balanced silence noise` in a fresh worker. Each row pair below lists word errors without / with segment timestamps.
+
+| Input | Words | Errors |
+|---|---:|---:|
+| Synthetic dialogue | 28 | 3 / 3 |
+| NL joined | 65 | 1 / 1 |
+| EN joined | 62 | 49 / 6 |
+| Dialogue overlap | 28 | 4 / 3 |
+| EN gain-matched | 62 | 5 / 5 |
+| Digital silence | 0 | 0 / 0 |
+| Dialogue plus noise | 28 | 5 / 6 |
+
+The balanced English result was replicated in a browser. Timing tokens helped the unbalanced English recording but added an edit on the noisy sample. The dialogue, overlap and noise rows reuse the same words and recovered one of two exact names in each run. The names field only applies to these three inputs. Silence has no WER. Do not assign voice activity or hallucination rates from one silent test.
+
+## Selection after the paired trials
+
+[Seven complete profiles](quality/INDEX.md) cover the 972-word level-matched set. Large V3 FP16 has the lowest mean language WER (5.89%) and the most exact vocabulary hits (17/23). It remains first when excluding the four initial windows. Its advantage over Turbo Q4F16 is only 0.19 percentage points with a paired interval spanning zero. The order of Turbo Q4F16 and Turbo FP16 reverses in the sensitivity check. Give these close candidates real-device trials. Keep the ranking attached to the corpus, frontend and decode policy. Do not copy native tiers into a browser capability record without replication.
+
+For the owner’s laptop prioritize direct Transformers.js with Turbo FP16 and Q4F16 on WebGPU, and Turbo Q8 WASM when the GPU is busy. Compare the same audio with the LLM active before assigning a session. Revisit full FP16 after session creation works. The mixed full model is worth retesting with long windows only. For role-play the glossary improved exact name recall on every tested profile with zero observed distractor insertions. Verify glossary retention, invented names and quiet interruptions on independent real sessions. The synthetic scripts cannot settle the choice.

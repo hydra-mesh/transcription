@@ -2,6 +2,31 @@
 
 [Run the benchmark](https://hydra-mesh.github.io/transcription/) · [Machine-readable results](results.json) · [Verified model manifest](models.json)
 
+## Follow-up on the owner’s laptop
+
+[Paired quality index](quality/INDEX.md) · [Quality and profiling](PROFILING.md) · [Windows observations by configuration](lab/browser-index.json) · [Synthetic benchmark](https://hydra-mesh.github.io/transcription/parallel/probe.html)
+
+On Windows, Edge 159, Core i7-1360P with integrated graphics, the following direct adapter runs used the same six FLEURS utterances (53 NL words, 55 EN). All are short idle trials. Threads are requested WASM limits, including for CPU work on a GPU path. Ranges cover repeats. WER counts the same recordings only once per condition.
+
+| Window policy | Model and precision | Path | NL WER | EN WER | RTF |
+|---|---|---|---:|---:|---:|
+| Joined | Turbo Q8 | WASM 4 | 3.77% | 7.27% | 0.644–0.945 |
+| Joined | Turbo Q8 | WASM 8 | 3.77% | 7.27% | 0.674 |
+| Joined | Turbo Q8 | WebGPU 4 | 3.77% | 7.27% | 1.269 |
+| Joined | Large V3 Q8 | WASM 4 | 3.77% | 9.09% | 1.150 |
+| Joined | Turbo FP16 | WebGPU 4 | 3.77% | 9.09% | 0.375–0.433 |
+| Joined | Turbo Q4F16 | WebGPU 4 | 3.77% | 10.91% | 0.283–0.404 |
+| Joined | Large V3 Q4F16 | WebGPU 4 | 5.66% | 10.91% | 0.516 |
+| Joined | Large V3 FP16 → Q4F16 | WebGPU 4 | 5.66% | 9.09% | 0.883 |
+| Paced individual | Large V3 FP16 → Q4F16 | WebGPU 4 | 3.77% | 7.27% | 1.436 |
+| Paced individual | Large V3 Q4F16 | WebGPU 4 | 5.66% | 9.09% | 1.264 |
+| Paced individual | Turbo FP16 | WebGPU 4 | 3.77% | 9.09% | 0.882 |
+| Paced individual | Turbo Q4F16 | WebGPU 4 | 3.77% | 9.09% | 0.665 |
+
+A single edit changes one language score by about 1.8 percentage points. Neither a universal quality ordering nor a causal hardware explanation follows. Recheck Turbo Q8 on CPU and Turbo FP16 on GPU for long windows. For short windows recheck Turbo Q4F16 alongside FP16. Test sustained performance while the LLM runs, on actual meeting audio. Full FP16 decoder loads failed on this GPU path. WebNN and full FP32 have no inference scores. No production choice has been made.
+
+## Original Linux feasibility run
+
 **Decision pending. No profile qualified.** On this Linux VM, direct Transformers.js / ONNX Runtime Web with Turbo Q8 was fastest across the two public clips. Even this configuration needed 121.24 seconds to process 17.04 seconds of audio at idle with four threads. No physical GPU was available. Do not assign this device a live session based on these results.
 
 **Recommendation for the next hardware screen.** Use the direct runtime first, Turbo Q8 as the first CPU candidate, full Q8 as a quality reference. Keep one thread for ordinary Pages and try four where isolated. Compare the same profiles on physical WebGPU, then check alternative precision only on devices with headroom. There is no measured GPU winner. The explicit WASM provider avoids ASR WebGPU dispatch and can leave the GPU for the LLM, but CPU, memory bandwidth, power and thermal contention remain. Require actual output on both paths, acceptable meeting quality, bounded lag and sustained loaded RTF below 1 (preferably ≤0.7) before recommending deployment. Wait for the owner's explicit runtime and configuration selection before phase 2.
@@ -46,7 +71,7 @@ Only one device was available. Debian Linux x86-64 cloud VM, Intel Xeon Platinum
 ## Failures and missing measurements
 
 * **Linux WebGPU BLOCKED** for both models, both direct and cpp. [Pages deployment](https://github.com/hydra-mesh/transcription/actions/runs/51841504514) was verified over HTTPS, HTTP 200, no isolation. On open only HTML and two scripts loaded. The public feasibility path read both test clips, started the worker and rejected all four GPU selections before downloading weights. JSON export and early cancellation passed. The cpp WASM module loaded on the live site. This smoke test did not fetch multi-GB weights over public CORS or verify full on-site inference. ASR measurements used a local static mirror, including non-isolated tests. The browser code measured was abf56ff with local asset paths. a634f88 added cache reporting, formatting and GPU checks. Its deployed worker hash matched the source.
-* **Windows, macOS, owner laptops and other Linux machines UNTESTED** across all combinations. Chrome, Edge, Firefox, Safari, mobile, forced CPU on a GPU-equipped machine and software GPU inference were not measured. Wrapper full is unavailable in the stock catalogue. Wrapper GPU cannot be forced through the tested API. Only direct profiles received LLM load. No physical GPU, GPU allocation or per-operator placement evidence.
+* **In the original run only, Windows, macOS, owner laptops and other Linux machines were untested** across all combinations. Chrome, Edge, Firefox, Safari, mobile, forced CPU on a GPU-equipped machine and software GPU inference were not measured. Wrapper full is unavailable in the stock catalogue. Wrapper GPU cannot be forced through the tested API. Only direct profiles received LLM load. No physical GPU, GPU allocation or per-operator placement evidence.
 * **No sustained test admitted.** All completed clip screens exceeded RTF 1, including the longer 12 s dialogue. A short padded Whisper window penalizes short inputs. These data do not establish throughput for other window sizes. No measured streaming p50/p95, backlog trace, boundary omissions, duplication, silence hallucination rate or dropped-sample counts. No four-hour simulation, device loss, offline repeat, cache corruption, handoff or restart qualification. The page offers a paced experimental replay for stronger hardware. Live microphone, consumer API, production tests and installation are outside this phase.
 * **cpp full FAIL** at both settings with “Failed to initialize whisper context”. The host recorded no cgroup OOM kill. The exact root cause is unknown. One-thread cpp Turbo was stopped at about 150 s total with no first transcript after over 120 s inference. Four-thread cpp Turbo completed NL and EN, then hit the 620 s process cap during the synthetic probe. The one-thread direct full run completed NL and EN before the 340 s cap cut off an extra dialogue attempt. Discarded incomplete utterances have no score.
 * **Cache PARTIAL.** Direct Chromium Cache API writes reported internal errors or quota failures. Wrapper OPFS reported a quota failure. In a separate single-thread cpp Turbo trial startup took 8.67 s and 12.50 s after terminating the worker and waiting two seconds. Both were cache misses with separate GETs. A repetition using the checked-in replay script took 11.28 s and 8.05 s, again both misses. No validated warm-cache time. Browser disk quota and cache state can vary across contexts. Peak RSS includes setup and any partial calls.

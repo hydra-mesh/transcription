@@ -1,0 +1,71 @@
+{
+  "note": "Illustrative only. Same VM under changing contention. Neither fixed token rate nor scaled layer times are calibrated.",
+  "fixedMs": 539031.6000007465,
+  "perTokenMs": 2540.785183104377,
+  "comparisons": [
+    {
+      "case": "dialogue",
+      "timestamps": false,
+      "assumedSteps": 36,
+      "componentRtf": 52.54165554937534,
+      "actualRtf": 54.9477729166667,
+      "relativeError": -0.04378916996218307
+    },
+    {
+      "case": "dialogue",
+      "timestamps": true,
+      "assumedSteps": 36,
+      "componentRtf": 52.54165554937534,
+      "actualRtf": 31.996736250000076,
+      "relativeError": 0.6420942166992178
+    },
+    {
+      "case": "nl1",
+      "timestamps": false,
+      "assumedSteps": 74,
+      "componentRtf": 29.41139577469541,
+      "actualRtf": 14.14393669093852,
+      "relativeError": 1.0794349138693589
+    },
+    {
+      "case": "nl1",
+      "timestamps": true,
+      "assumedSteps": 74,
+      "componentRtf": 29.41139577469541,
+      "actualRtf": 16.563332726537254,
+      "relativeError": 0.7756931084028393
+    },
+    {
+      "case": "en1",
+      "timestamps": false,
+      "assumedSteps": 82,
+      "componentRtf": 27.21689675947944,
+      "actualRtf": 11.547598871085196,
+      "relativeError": 1.3569312601972734
+    },
+    {
+      "case": "en1",
+      "timestamps": true,
+      "assumedSteps": 82,
+      "componentRtf": 27.21689675947944,
+      "actualRtf": 12.56141842680258,
+      "relativeError": 1.166705688380393
+    },
+    {
+      "case": "overlap",
+      "timestamps": false,
+      "assumedSteps": 33,
+      "componentRtf": 56.62522827665372,
+      "actualRtf": 36.22534045454555,
+      "relativeError": 0.5631386086682975
+    },
+    {
+      "case": "overlap",
+      "timestamps": true,
+      "assumedSteps": 33,
+      "componentRtf": 56.62522827665372,
+      "actualRtf": 39.75938818181814,
+      "relativeError": 0.42419767672753794
+    }
+  ]
+}

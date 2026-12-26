@@ -1,0 +1,96 @@
+{
+  "360ebcde2559d60bb474678be3c1de9ef347d01a": {
+    "weights": {
+      "onnx/decoder_model_merged.onnx": "7f4f078c567a125f91f1fa907a340c82acb74bbb870f6c69068902dbd0984060",
+      "onnx/decoder_model_merged_bnb4.onnx": "b815d44da896eb1a5ade5adc85c8f59bea56f02efb98597a0fb608b6abe714f6",
+      "onnx/decoder_model_merged_fp16.onnx": "fdf10afca73a0c7bf87286cfb96cf7028a9edbc9bb02512509a526f95b126c9d",
+      "onnx/decoder_model_merged_int8.onnx": "61481bd3be3a445d5a4b9070e8f8b2c6cc4fbbbbdc9f0e7ed048a132b8b84e0d",
+      "onnx/decoder_model_merged_q4.onnx": "8b933ac24074a24a1635084d06a4ed37e387ef22d980f184a5fc27418e9ceeb8",
+      "onnx/decoder_model_merged_q4f16.onnx": "45981cdd958a4c8e1447839850d2e6e27e30974ccbe31b4a1e5ebe9ad8965a5f",
+      "onnx/decoder_model_merged_quantized.onnx": "61481bd3be3a445d5a4b9070e8f8b2c6cc4fbbbbdc9f0e7ed048a132b8b84e0d",
+      "onnx/decoder_model_merged_uint8.onnx": "a82ff99d0b3fd72c3fba969e7b6b02908a4f59535da6979e4581b8b0ae2cc29d",
+      "onnx/encoder_model.onnx": "67241dccb6b4023e3e56b87e89a44077577f84c4f6fe3f629e3447dd27eabb59",
+      "onnx/encoder_model.onnx_data": "c87f74d17ea85478cd563a614215868eff35a8a7ec4ff692d1edd49413f56f86",
+      "onnx/encoder_model_bnb4.onnx": "043740046629277aab60c3bec71028a84d16a951be9017a4033850adedee0299",
+      "onnx/encoder_model_fp16.onnx": "fdadc70836e6b028fd5e580417c312208dad073d2d01e509e2d127c1373399d8",
+      "onnx/encoder_model_int8.onnx": "e44c0d5cfcc6ad283011602a738fa28dfa1ad7f7540c9503205479072a9cc1ef",
+      "onnx/encoder_model_q4.onnx": "7e64b20dd7b556cb7a2c1c65d9fbf31af985323c006f993d2a9dd10083547d78",
+      "onnx/encoder_model_q4f16.onnx": "aafd3383f1aa372db0825a885730ebbbae7e34871ec0460428663c69641a63d0",
+      "onnx/encoder_model_quantized.onnx": "d2f853dc3254fdc0079f55dd4433ea716ac98ec5574d3b475f288f2a77cebba9",
+      "onnx/encoder_model_uint8.onnx": "d2f853dc3254fdc0079f55dd4433ea716ac98ec5574d3b475f288f2a77cebba9"
+    },
+    "config": {
+      "config": "b8e32be7b42a40896920c85619232774702613f94b0b6cef4633e910dcf57886",
+      "generation_config": "ef13762fef125cefb341dd9ec8f88c93e8c8bbbcd6b87c1e144b3420dfcb0b4b",
+      "preprocessor_config": "410c12124945d7ebea6623c3dfe70f2bb21d447da9e71dee30dac7042bc2cacd",
+      "tokenizer_config": "560c9fa3ae8ab18aec1b947ab8b0af6a8c7162fb73e71a5553e4b50ed25777ec",
+      "tokenizer": "acd2c026a3022734416fbe0ab71016617aeb0bdde50acb73172fde3b1b68b31e"
+    },
+    "runtimeConfig": {
+      "use_external_data_format": {
+        "encoder_model.onnx": true
+      }
+    },
+    "baseConfigHash": "efaebb402335c11a32c0fcee68483575456838c937cad78bd3cf9db728a55e94"
+  },
+  "2f3ff544dec10f61ab7bcc7ba538766300ab5f91": {
+    "weights": {
+      "onnx/decoder_model_merged.onnx": "7f4f078c567a125f91f1fa907a340c82acb74bbb870f6c69068902dbd0984060",
+      "onnx/decoder_model_merged_bnb4.onnx": "b815d44da896eb1a5ade5adc85c8f59bea56f02efb98597a0fb608b6abe714f6",
+      "onnx/decoder_model_merged_fp16.onnx": "fdf10afca73a0c7bf87286cfb96cf7028a9edbc9bb02512509a526f95b126c9d",
+      "onnx/decoder_model_merged_int8.onnx": "61481bd3be3a445d5a4b9070e8f8b2c6cc4fbbbbdc9f0e7ed048a132b8b84e0d",
+      "onnx/decoder_model_merged_q4.onnx": "8b933ac24074a24a1635084d06a4ed37e387ef22d980f184a5fc27418e9ceeb8",
+      "onnx/decoder_model_merged_q4f16.onnx": "45981cdd958a4c8e1447839850d2e6e27e30974ccbe31b4a1e5ebe9ad8965a5f",
+      "onnx/decoder_model_merged_quantized.onnx": "61481bd3be3a445d5a4b9070e8f8b2c6cc4fbbbbdc9f0e7ed048a132b8b84e0d",
+      "onnx/decoder_model_merged_uint8.onnx": "a82ff99d0b3fd72c3fba969e7b6b02908a4f59535da6979e4581b8b0ae2cc29d",
+      "onnx/encoder_model.onnx": "67241dccb6b4023e3e56b87e89a44077577f84c4f6fe3f629e3447dd27eabb59",
+      "onnx/encoder_model.onnx_data": "c87f74d17ea85478cd563a614215868eff35a8a7ec4ff692d1edd49413f56f86",
+      "onnx/encoder_model_bnb4.onnx": "043740046629277aab60c3bec71028a84d16a951be9017a4033850adedee0299",
+      "onnx/encoder_model_fp16.onnx": "fdadc70836e6b028fd5e580417c312208dad073d2d01e509e2d127c1373399d8",
+      "onnx/encoder_model_int8.onnx": "e44c0d5cfcc6ad283011602a738fa28dfa1ad7f7540c9503205479072a9cc1ef",
+      "onnx/encoder_model_q4.onnx": "7e64b20dd7b556cb7a2c1c65d9fbf31af985323c006f993d2a9dd10083547d78",
+      "onnx/encoder_model_q4f16.onnx": "aafd3383f1aa372db0825a885730ebbbae7e34871ec0460428663c69641a63d0",
+      "onnx/encoder_model_quantized.onnx": "d2f853dc3254fdc0079f55dd4433ea716ac98ec5574d3b475f288f2a77cebba9",
+      "onnx/encoder_model_uint8.onnx": "d2f853dc3254fdc0079f55dd4433ea716ac98ec5574d3b475f288f2a77cebba9"
+    },
+    "config": {
+      "config": "efaebb402335c11a32c0fcee68483575456838c937cad78bd3cf9db728a55e94",
+      "generation_config": "ef13762fef125cefb341dd9ec8f88c93e8c8bbbcd6b87c1e144b3420dfcb0b4b",
+      "preprocessor_config": "410c12124945d7ebea6623c3dfe70f2bb21d447da9e71dee30dac7042bc2cacd",
+      "tokenizer_config": "560c9fa3ae8ab18aec1b947ab8b0af6a8c7162fb73e71a5553e4b50ed25777ec",
+      "tokenizer": "acd2c026a3022734416fbe0ab71016617aeb0bdde50acb73172fde3b1b68b31e"
+    },
+    "runtimeConfig": null,
+    "baseConfigHash": "efaebb402335c11a32c0fcee68483575456838c937cad78bd3cf9db728a55e94"
+  },
+  "2782fd2056a95fc7290f367e608d3da49e2e804a": {
+    "weights": {
+      "onnx/decoder_model_merged.onnx": "7f4f078c567a125f91f1fa907a340c82acb74bbb870f6c69068902dbd0984060",
+      "onnx/decoder_model_merged_bnb4.onnx": "b815d44da896eb1a5ade5adc85c8f59bea56f02efb98597a0fb608b6abe714f6",
+      "onnx/decoder_model_merged_fp16.onnx": "419032bfbf43cd71f7ec45b12001a581533b53bbc3e92c7249f3ebf946cf71dc",
+      "onnx/decoder_model_merged_int8.onnx": "61481bd3be3a445d5a4b9070e8f8b2c6cc4fbbbbdc9f0e7ed048a132b8b84e0d",
+      "onnx/decoder_model_merged_q4.onnx": "8b933ac24074a24a1635084d06a4ed37e387ef22d980f184a5fc27418e9ceeb8",
+      "onnx/decoder_model_merged_q4f16.onnx": "a865004e064a40749c437e4b2cb86334c8b5c752f8b3a2d0e31a1b83952c5423",
+      "onnx/decoder_model_merged_quantized.onnx": "61481bd3be3a445d5a4b9070e8f8b2c6cc4fbbbbdc9f0e7ed048a132b8b84e0d",
+      "onnx/decoder_model_merged_uint8.onnx": "a82ff99d0b3fd72c3fba969e7b6b02908a4f59535da6979e4581b8b0ae2cc29d",
+      "onnx/encoder_model.onnx": "67241dccb6b4023e3e56b87e89a44077577f84c4f6fe3f629e3447dd27eabb59",
+      "onnx/encoder_model.onnx_data": "c87f74d17ea85478cd563a614215868eff35a8a7ec4ff692d1edd49413f56f86",
+      "onnx/encoder_model_bnb4.onnx": "043740046629277aab60c3bec71028a84d16a951be9017a4033850adedee0299",
+      "onnx/encoder_model_fp16.onnx": "fdadc70836e6b028fd5e580417c312208dad073d2d01e509e2d127c1373399d8",
+      "onnx/encoder_model_int8.onnx": "e44c0d5cfcc6ad283011602a738fa28dfa1ad7f7540c9503205479072a9cc1ef",
+      "onnx/encoder_model_q4.onnx": "7e64b20dd7b556cb7a2c1c65d9fbf31af985323c006f993d2a9dd10083547d78",
+      "onnx/encoder_model_q4f16.onnx": "aafd3383f1aa372db0825a885730ebbbae7e34871ec0460428663c69641a63d0",
+      "onnx/encoder_model_quantized.onnx": "d2f853dc3254fdc0079f55dd4433ea716ac98ec5574d3b475f288f2a77cebba9",
+      "onnx/encoder_model_uint8.onnx": "d2f853dc3254fdc0079f55dd4433ea716ac98ec5574d3b475f288f2a77cebba9"
+    },
+    "config": {
+      "config": "efaebb402335c11a32c0fcee68483575456838c937cad78bd3cf9db728a55e94",
+      "generation_config": "ef13762fef125cefb341dd9ec8f88c93e8c8bbbcd6b87c1e144b3420dfcb0b4b",
+      "preprocessor_config": "410c12124945d7ebea6623c3dfe70f2bb21d447da9e71dee30dac7042bc2cacd",
+      "tokenizer_config": "560c9fa3ae8ab18aec1b947ab8b0af6a8c7162fb73e71a5553e4b50ed25777ec",
+      "tokenizer": "acd2c026a3022734416fbe0ab71016617aeb0bdde50acb73172fde3b1b68b31e"
+    },
+    "runtimeConfig": null,
+    "baseConfigHash": "efaebb402335c11a32c0fcee68483575456838c937cad78bd3cf9db728a55e94"
+  }
+}

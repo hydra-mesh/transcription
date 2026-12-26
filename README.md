@@ -10,7 +10,7 @@ Turn timestamped mono PCM into accurate, committed transcript segments locally, 
 
 ## Status
 
-**Phase 1 • [Benchmark report](docs/BENCHMARK-REPORT.md).** Browser experiments only. Hardware qualification is incomplete and the runtime and profiles await the owner’s decision.
+**Phase 1 • [Benchmark report](docs/BENCHMARK-REPORT.md).** Browser experiments and native quality controls only. Hardware qualification is incomplete and the runtime and profiles await the owner’s decision.
 
 - [Implementation assignment and candidate libraries](docs/IMPLEMENTATION-NOTES.md)
 - Experimental benchmark: https://hydra-mesh.github.io/transcription/
@@ -20,7 +20,7 @@ Start with [phase 1 of the implementation assignment](docs/IMPLEMENTATION-NOTES.
 
 ## Phase 1 • choosing for quality
 
-[Run the compute lab](https://hydra-mesh.github.io/transcription/parallel/probe.html) · [Profiling experiments](docs/PROFILING.md) · [Quality evidence](docs/quality/README.md) · [Proposed TypeScript contract](research/contract.ts)
+[Run the compute lab](https://hydra-mesh.github.io/transcription/parallel/probe.html) · [Profiling experiments](docs/PROFILING.md) · [Paired quality index](docs/quality/INDEX.md) · [Quality protocol](docs/quality/README.md) · [Proposed TypeScript contract](research/contract.ts)
 
 Rank configurations by recognition quality on matched, relevant speech. Let the scheduler set acceptable lag, uncertainty and real-time margin for the current workload. Compare speed within a quality tier after checking eligibility. Synthetic layers provide hints about relative compute costs. A device still needs to load the real model and demonstrate sustained throughput before qualification.
 
