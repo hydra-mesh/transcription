@@ -1,5 +1,22 @@
 # Browser experiments
 
+## Phase 1 integration worker
+
+[The worker](integration-worker.js) lets [integration-tests](https://github.com/hydra-mesh/integration-tests) compare AudioFusion output in a browser using a single loaded Whisper model. Tiny is a diagnostic control. Turbo is the multilingual candidate for quality experiments. Neither profile is a production default.
+
+Serve the module unchanged with Transformers.js 4.3.1 (`transformers.min.js`) and its matching ORT WASM and JS assets beside it. The host must verify and serve the model files under `/<repo>/resolve/<revision>/` on its own origin, including the `onnx/` subdirectory. The worker pins these paths even for implicit configuration reads and disables Transformers.js browser caching. The public Pages demo does not host model weights.
+
+| model | repo | revision |
+| --- | --- | --- |
+| tiny | Xenova/whisper-tiny | `5332fcc35e32a33b86612b9a57a89be7906102b1` |
+| large-v3-turbo | onnx-community/whisper-large-v3-turbo | `360ebcde2559d60bb474678be3c1de9ef347d01a` |
+
+1. Create a dedicated module worker. Send `{engine:'transformers', model:'large-v3-turbo', device:'wasm', threads:1, dtype:'q8', decoding:'plain'}` once. Use `'segments'` to enable segment timestamps by default. Ignore intermediate `{progress}` messages. The load reply contains `{value, ms}` with the settings, provider, repo and revision in `value`.
+2. Wait for each reply before sending another window. Send `{pcm, language:'nl', timestamps:true}` with 1–480000 finite mono Float32 samples at 16 kHz in [-1, 1]. Use `'nl'` or `'en'`. Omit the boolean `timestamps` to reuse the load default. Each reply contains `{value, audit, ms}` with the text, actual options passed to the pipeline and worker elapsed milliseconds. Timestamps affect decoding. Only text is scored and returned.
+3. Terminate after use, on timeout or on any error (including `{error, ms}`). The protocol has no request IDs. The host owns windowing, source identity, overlap reconciliation and end-to-end timing. This is a window-level benchmark boundary, separate from the [streaming design](../research/streaming/README.md).
+
+Run `npm test` on Node 24 for the worker contract checks with an instrumented pipeline. Real model and browser validation belongs in integration-tests.
+
 ## Series 7 · automated investigation
 
 [Start series 7](https://hydra-mesh.github.io/transcription/parallel/series7.html) for the automated follow-up to series 6. See [measurements, controls and limits](../research/series7/README.md).
