@@ -1,6 +1,8 @@
 # Transcription settings
 
-The [stream contract](../research/streaming/contract.ts) accepts one optional settings object when creating a recognizer. Series 7 runs the same resolver and decoding adapter today. The defaults reproduce the full Large V3 investigation. They are experimental and may reproduce bad Dutch output.
+The [stream contract](../research/streaming/contract.ts) accepts one optional settings object when creating a recognizer. Series 7 runs the same resolver and decoding adapter today. The experimental `large-v3-lab/2` defaults use **extended** encoder optimization and leave decoder optimization disabled for memory compatibility. Series 7 explicitly preserves its original disabled control so older runs remain comparable.
+
+The pinned opset 14 encoder can overflow during FP16 layer normalization. [ONNX Runtime #32294](https://github.com/microsoft/onnxruntime/pull/32294) enables WebGPU fusion at level 2. Our locked runtime includes the fix. Using `basic` or `disabled` bypasses it. Keep those overrides for diagnostics. Verify recognition on a known recording after changes to the model, runtime or device. A successful load alone does not establish accuracy or real-time performance.
 
 ```ts
 import { defaults, resolveSettings, version, type Overrides } from './index.js'
@@ -17,7 +19,7 @@ Pass just the runner's `transcription` section. An empty object resolves to the 
 | Setting | Default | Scope |
 | --- | --- | --- |
 | encoder, decoder | fp16 each | independently fp16 or q4f16 |
-| encoderOptimization, decoderOptimization | disabled each | disabled, basic, extended or all. Some settings exceed browser memory |
+| encoderOptimization, decoderOptimization | extended, disabled respectively | disabled, basic, extended or all. Some settings exceed browser memory |
 | order | decoder-first | or encoder-first. Reload for any graph change |
 | language | nl | or en. The pinned Transformers.js release defaults to English if omitted, so always pass the known language |
 | segmentTimestamps | false | return timed segments when true |

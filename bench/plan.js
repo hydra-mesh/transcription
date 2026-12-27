@@ -1,3 +1,12 @@
+/** Keep the original unfused control for every series 7 experiment unless explicitly varied. */
+export function series7Overrides(overrides = {}) {
+  return {
+    encoderOptimization: 'disabled',
+    decoderOptimization: 'disabled',
+    ...overrides,
+  }
+}
+
 /** Each row changes one graph setting relative to the named control. */
 export const controls = [
   ['baseline', {}],

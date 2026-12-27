@@ -1,5 +1,5 @@
 /** Versioned phase-one recipe for the pinned full Large V3 export. */
-export const version = 'large-v3-lab/1'
+export const version = 'large-v3-lab/2'
 export const revision = '3b6257ad5e67aa523c7c07f4fea04d445eecc4a6'
 const levels = ['disabled', 'basic', 'extended', 'all'] as const
 const formats = ['fp16', 'q4f16'] as const
@@ -21,7 +21,8 @@ export type Overrides = Partial<Settings>
 export const defaults: Settings = Object.freeze({
   encoder: 'fp16',
   decoder: 'fp16',
-  encoderOptimization: 'disabled',
+  // Opset 14 needs level 2 for WebGPU LayerNorm fusion (onnxruntime#32294).
+  encoderOptimization: 'extended',
   decoderOptimization: 'disabled',
   order: 'decoder-first',
   language: 'nl',

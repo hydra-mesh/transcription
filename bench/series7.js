@@ -1,11 +1,17 @@
 import { resolveSettings, version, revision } from './config/index.js'
 import { order, joinClips, matchLevel } from '../windows.js'
 import { digest } from './edits.js'
-import { controls, recipes, rank, prioritize } from './plan.js'
+import {
+  controls,
+  recipes,
+  rank,
+  prioritize,
+  series7Overrides,
+} from './plan.js?v=2'
 
 /** Find a control on the local benchmark page. */
 const el = (id) => document.getElementById(id)
-const storage = 'hydra.s7.1',
+const storage = 'hydra.s7.2',
   limit = 3600000
 let report,
   controller,
@@ -156,7 +162,7 @@ function call(message, ms, signal) {
 /** One worker per graph pair. Preserve every completed clip across reloads. */
 async function group([name, override, patch], tasks, signal) {
   signal.throwIfAborted()
-  const recipe = resolveSettings(override)
+  const recipe = resolveSettings(series7Overrides(override))
   const g = (report.groups[name] ??= {
     name,
     recipe,

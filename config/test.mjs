@@ -1,6 +1,27 @@
+import {
+  controls,
+  rank,
+  prioritize,
+  recipes,
+  series7Overrides,
+} from '../bench/plan.js'
 import assert from 'node:assert/strict'
 import { resolveSettings, defaults, decodeOptions } from './index.ts'
 assert.deepEqual(resolveSettings(), defaults)
+assert.equal(resolveSettings().encoderOptimization, 'extended')
+assert.equal(resolveSettings().decoderOptimization, 'disabled')
+assert.equal(
+  resolveSettings({ decoder: 'q4f16' }).encoderOptimization,
+  'extended',
+)
+for (const [name, overrides] of controls) {
+  const resolved = resolveSettings(series7Overrides(overrides))
+  const expected = ['basic', 'extended', 'all'].includes(name)
+    ? name
+    : 'disabled'
+  assert.equal(resolved.encoderOptimization, expected, name)
+  assert.equal(resolved.decoderOptimization, 'disabled', name)
+}
 const s = resolveSettings({
   language: 'nl',
   segmentTimestamps: true,
@@ -28,7 +49,7 @@ for (const bad of [
   JSON.parse('{"__proto__":1}'),
 ])
   assert.throws(() => resolveSettings(bad))
-import { controls, rank, prioritize, recipes } from '../bench/plan.js'
+
 for (const [, settings] of controls)
   for (const recipe of Object.values(recipes))
     resolveSettings({ ...settings, ...recipe })
